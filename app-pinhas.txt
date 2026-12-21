@@ -1,135 +1,284 @@
-// Pinhas the Octopus welcome/finish screens, UV coral flashlight animation & full-screen fireworks
+// app-pinhas.txt - Safe overrides for YouTube player, Reset modal, and Google Sheets Live Leaderboard
+const SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbzgJ5tqkQ1qPTBJQRpkl6WhotU1QP9d3R1LLU98O2ICY4uLTYBpdKMZNubof-MYhu_wHg/exec';
 
-function renderPinhasWelcomeHtml() {
-  return `
-    <section class="main-card" id="screenPinhasIntro" style="text-align:center;">
-      <div class="screen-logo-wrap">
-        <img src="logo.png" alt="אקווריום ישראל" />
-      </div>
-      <div class="pinhas-stage">
-        <div class="speech-bubble">
-          שלום, אני פנחס התמנון ואני המדריך שלכם היום.<br/>
-          אתם תשלחו אליי את התמונות והתשובות שלכם.
-        </div>
-        <div class="pinhas-anim-box">
-          <div class="pinhas-water-rays"></div>
-          <img src="pinhas.png" alt="פנחס התמנון המדריך" class="pinhas-real-img" />
-        </div>
-      </div>
-      <button class="btn btn-gold" onclick="enterTeamSetupScreen()">קדימה, בואו נתחיל! 🐙</button>
-    </section>
-  `;
+// 1. Reliable YouTube Player Initialization
+let ytCheckTimer = null;
+window.ensureYouTubeReady = function(num) {
+  clearInterval(ytCheckTimer);
+  const tryInit = () => {
+    const el = document.getElementById('player' + num);
+    if (!el) return true;
+    if (window.YT && window.YT.Player) {
+      if (!ytPlayers[num] || typeof ytPlayers[num].loadVideoById !== 'function') {
+        try {
+          ytPlayers[num] = new YT.Player('player' + num, {
+            videoId: STATIONS[num].videoId,
+            playerVars: { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 0 },
+            events: {
+              onReady: () => {
+                const btn = document.getElementById('s' + num + 'PlayBtn');
+                if (btn) btn.textContent = '▶️ הפעלת הסרטון';
+              },
+              onStateChange: (e) => handlePlayerState(num, e)
+            }
+          });
+        } catch (err) {}
+      }
+      return true;
+    }
+    return false;
+  };
+  if (!tryInit()) {
+    ytCheckTimer = setInterval(() => {
+      if (tryInit()) clearInterval(ytCheckTimer);
+    }, 300);
+  }
+};
+
+window.onYouTubeIframeAPIReady = function() {
+  if (typeof gameState !== 'undefined' && gameState.step >= 1 && gameState.step <= 9) {
+    window.ensureYouTubeReady(gameState.step);
+  }
+};
+
+const origInitSinglePlayer = window.initSinglePlayer;
+window.initSinglePlayer = function(num) {
+  window.ensureYouTubeReady(num);
+};
+
+// 2. Fixed Reset Confirmation Flow
+window.openResetConfirm = function() {
+  const modal = document.getElementById('resetConfirmOverlay');
+  if (modal) {
+    modal.classList.remove('hidden');
+  } else if (confirm('האם אתה בטוח שברצונך לאפס את נתוני הקבוצה?')) {
+    window.confirmResetYes();
+  }
+};
+
+window.closeResetConfirm = function() {
+  const modal = document.getElementById('resetConfirmOverlay');
+  if (modal) modal.classList.add('hidden');
+};
+
+window.confirmResetYes = function() {
+  clearInterval(activeTimerInterval);
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem('aquarium_live_teams_cache');
+  location.reload();
+};
+
+// 3. CORS-Safe Google Sheets Sync & Live Leaderboard
+function saveLocalCache(team, step, status) {
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem('aquarium_live_teams_cache') || '[]'); } catch (e) {}
+  const idx = list.findIndex(x => x.team === team);
+  const entry = { team, step, status, updatedAt: new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) };
+  if (idx >= 0) list[idx] = entry;
+  else list.push(entry);
+  localStorage.setItem('aquarium_live_teams_cache', JSON.stringify(list));
+  return list;
 }
 
-function enterTeamSetupScreen() {
-  gameState.pinhasSeen = true;
-  if (typeof saveState === 'function') saveState();
-  if (typeof renderScreen === 'function') renderScreen();
-}
+window.syncProgressToSheets = function(stepNum, statusText) {
+  if (!gameState || !gameState.teamName) return;
+  saveLocalCache(gameState.teamName, stepNum, statusText || ('תחנה ' + stepNum));
+  const payload = {
+    action: 'update',
+    team: gameState.teamName,
+    step: stepNum,
+    status: statusText || ('תחנה ' + stepNum),
+    timestamp: Date.now()
+  };
+  try {
+    fetch(SHEETS_API_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch (e) {}
+};
 
-function renderFinishScreen() {
-  setTimeout(startFullScreenFireworks, 120);
-  return `
-    <section class="main-card" style="text-align:center; position:relative; overflow:hidden;">
-      <div style="position:relative; z-index:2;">
-        <div class="screen-logo-wrap">
-          <img src="logo.png" alt="אקווריום ישראל" />
-        </div>
-        <div class="badge-pill">👑🏆 אלופי המירוץ 🏆👑</div>
-        <h2 class="glow-win-title">כל הכבוד! סיימתם את המרוץ!</h2>
-        <p class="desc" style="margin-bottom:8px;">
-          צוות <strong>${gameState.teamName}</strong>, השלמתם בהצלחה את כל 9 התחנות באקווריום ישראל!
-        </p>
+window.fetchLiveLeaderboard = async function() {
+  const controller = new AbortController();
+  const tid = setTimeout(() => controller.abort(), 5000);
+  try {
+    const res = await fetch(SHEETS_API_URL + '?action=list&t=' + Date.now(), {
+      method: 'GET',
+      redirect: 'follow',
+      signal: controller.signal
+    });
+    clearTimeout(tid);
+    const data = await res.json();
+    const rows = Array.isArray(data) ? data : (data.teams || data.rows || []);
+    if (rows.length > 0) {
+      localStorage.setItem('aquarium_live_teams_cache', JSON.stringify(rows));
+      return rows;
+    }
+  } catch (e) {
+    clearTimeout(tid);
+  }
+  try {
+    return JSON.parse(localStorage.getItem('aquarium_live_teams_cache') || '[]');
+  } catch (e) {
+    return [];
+  }
+};
 
-        <div class="rank-banner" id="finishRankBanner">מחשב את המיקום שלכם בטבלה...</div>
+window.refreshAdminLeaderboard = async function() {
+  const box = document.getElementById('adminTeamsTable');
+  if (!box) return;
+  box.innerHTML = '<div style="text-align:center; padding:8px; color:#64748b;">טוען נתונים...</div>';
+  const rows = await window.fetchLiveLeaderboard();
+  if (!rows || rows.length === 0) {
+    box.innerHTML = '<div style="text-align:center; padding:8px; color:#64748b;">עדיין אין קבוצות פעילות בטבלה.</div>';
+    return;
+  }
+  rows.sort((a, b) => (Number(b.step) || 0) - (Number(a.step) || 0));
+  box.innerHTML = rows.map((r, i) => `
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 8px; border-bottom:1px solid #e2e8f0; font-size:0.86rem;">
+      <span><strong>#${i + 1} ${r.team || r.teamName || 'קבוצה'}</strong></span>
+      <span style="background:#e0f2fe; color:#0369a1; padding:2px 8px; border-radius:12px; font-weight:700;">
+        ${Number(r.step) >= 10 ? '🏆 סיימו!' : 'תחנה ' + (r.step || 1)}
+      </span>
+    </div>
+  `).join('');
+};
 
-        <div class="uv-callout-banner">
-          🔦 האירו עם הפנסים שקיבלתם על תצוגת האלמוגים!
-        </div>
+window.updateFinishRank = async function() {
+  const rankEl = document.getElementById('finishRankText');
+  if (!rankEl) return;
+  window.syncProgressToSheets(10, 'הושלם');
+  const rows = await window.fetchLiveLeaderboard();
+  const finishers = rows.filter(r => Number(r.step) >= 10);
+  const myIdx = finishers.findIndex(r => (r.team || r.teamName) === gameState.teamName);
+  const place = myIdx >= 0 ? myIdx + 1 : Math.max(1, finishers.length);
+  rankEl.innerHTML = `🏅 סיימתם במקום ה-<strong>${place}</strong> בטבלת המירוץ!`;
+};
 
-        <div class="media-stage" style="border-color:#c084fc; box-shadow:0 0 22px rgba(168,85,247,0.45);">
-          <div class="aquarium-scene scene-uv-reef">
-            <div class="uv-torch-head"></div>
-            <div class="uv-beam"></div>
-            <svg class="uv-coral uv-c1" width="84" height="68" viewBox="0 0 85 70">
-              <path d="M24 70 L24 38 Q10 28 14 14 Q22 18 27 30 L34 10 Q42 8 42 28 L54 14 Q62 20 50 38 L50 70 Z" fill="#22d3ee"/>
-            </svg>
-            <svg class="uv-coral uv-c2" width="96" height="72" viewBox="0 0 96 72">
-              <path d="M22 72 Q20 38 48 32 Q76 38 74 72 Z" fill="#fb7185"/>
-              <path d="M28 50 Q48 40 68 50 M26 60 Q48 50 70 60" stroke="#ffe4e6" stroke-width="2.5" fill="none"/>
-            </svg>
-            <svg class="uv-coral uv-c3" width="82" height="66" viewBox="0 0 85 70">
-              <path d="M30 70 L30 42 Q16 34 18 20 Q26 24 32 34 L38 14 Q46 12 46 32 L58 18 Q66 24 54 42 L54 70 Z" fill="#4ade80"/>
-            </svg>
-            <div class="seabed"></div>
+// 4. Pinhas Welcome & Finish Screen Overrides + Hook into renderScreen
+const baseRenderScreen = window.renderScreen;
+window.renderScreen = function() {
+  if (typeof baseRenderScreen === 'function') {
+    baseRenderScreen();
+  }
+  if (gameState.step === 0) {
+    const root = document.getElementById('appRoot');
+    root.innerHTML = `
+      <section class="main-card" style="text-align:center; padding-top:16px;">
+        <div class="pinhas-hero-wrap">
+          <img src="pinhas.png" alt="פנחס התמנון המדריך" class="pinhas-animated-img" />
+          <div class="pinhas-speech-bubble">
+            שלום, אני <strong>פנחס התמנון</strong> ואני המדריך שלכם היום.<br/>
+            אתם תשלחו אליי את התמונות ואת התשובות שלכם.
           </div>
         </div>
-
-        <div class="pinhas-stage" style="margin-top:12px;">
-          <div class="speech-bubble" style="font-size:1.15rem;">כל הכבוד! 🎉</div>
-          <div class="pinhas-anim-box">
-            <div class="pinhas-water-rays"></div>
-            <img src="pinhas.png" alt="פנחס התמנון" class="pinhas-real-img" />
+        <div class="input-group" style="text-align:right; margin-top:10px;">
+          <label for="teamNameInput">הזינו את שם הקבוצה שלכם:</label>
+          <input type="text" id="teamNameInput" placeholder="לדוגמה: הכרישים של ירושלים" maxlength="30" />
+        </div>
+        <button class="btn btn-gold" onclick="startGame()">צאו לדרך! 🚀</button>
+        <div class="feedback-box feedback-error" id="startError">יש להזין שם קבוצה כדי להתחיל במירוץ.</div>
+      </section>
+    `;
+  } else if (gameState.step >= 1 && gameState.step <= 9) {
+    window.syncProgressToSheets(gameState.step, 'תחנה ' + gameState.step);
+    window.ensureYouTubeReady(gameState.step);
+  } else {
+    const root = document.getElementById('appRoot');
+    root.innerHTML = `
+      <section class="main-card" style="text-align:center; position:relative; overflow:hidden;">
+        <canvas id="fwCanvas" style="position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:999;"></canvas>
+        <div style="position:relative; z-index:2;">
+          <div class="pinhas-hero-wrap" style="margin-bottom:8px;">
+            <img src="pinhas.png" alt="פנחס התמנון" class="pinhas-animated-img" style="max-height:130px;" />
+            <div class="pinhas-speech-bubble" style="font-size:1.1rem; font-weight:800; color:#0369a1;">
+              🎉 כל הכבוד! 🎉
+            </div>
           </div>
+          <h2 class="glow-win-title">כל הכבוד! סיימתם את המרוץ!</h2>
+          <div id="finishRankText" style="background:#fef3c7; color:#92400e; padding:8px 14px; border-radius:12px; font-weight:700; margin:8px 0;">
+            🏅 מחשב את המיקום שלכם בטבלה...
+          </div>
+          <p class="desc" style="margin-bottom:8px;">
+            צוות <strong>${gameState.teamName}</strong>, השלמתם בהצלחה את כל 9 התחנות!
+          </p>
+          <div class="uv-callout-banner">
+            🔦 האירו עם הפנסים שקיבלתם על תצוגת האלמוגים!
+          </div>
+          <div class="media-stage" style="border-color:#c084fc; box-shadow:0 0 22px rgba(168,85,247,0.4);">
+            <div class="aquarium-scene scene-uv-reef">
+              <div class="uv-torch-head"></div>
+              <div class="uv-beam"></div>
+              <svg class="uv-coral uv-c1" width="84" height="68" viewBox="0 0 85 70">
+                <path d="M24 70 L24 38 Q10 28 14 14 Q22 18 27 30 L34 10 Q42 8 42 28 L54 14 Q62 20 50 38 L50 70 Z" fill="#22d3ee"/>
+              </svg>
+              <svg class="uv-coral uv-c2" width="96" height="72" viewBox="0 0 96 72">
+                <path d="M22 72 Q20 38 48 32 Q76 38 74 72 Z" fill="#fb7185"/>
+                <path d="M28 50 Q48 40 68 50 M26 60 Q48 50 70 60" stroke="#ffe4e6" stroke-width="2.5" fill="none"/>
+              </svg>
+              <svg class="uv-coral uv-c3" width="82" height="66" viewBox="0 0 85 70">
+                <path d="M30 70 L30 42 Q16 34 18 20 Q26 24 32 34 L38 14 Q46 12 46 32 L58 18 Q66 24 54 42 L54 70 Z" fill="#4ade80"/>
+              </svg>
+              <div class="seabed"></div>
+            </div>
+          </div>
+          <button class="btn btn-secondary" onclick="openResetConfirm()">🔄 התחלת משחק חדש מהתחלה</button>
         </div>
+      </section>
+    `;
+    window.updateFinishRank();
+    startFullScreenFireworks();
+  }
+};
 
-        <div class="live-board" style="text-align:right; margin-top:14px;">
-          <h4><span>🏆 דירוג המירוץ החי</span></h4>
-          <div id="finishBoardRows">טוען דירוג...</div>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-let fwInterval = null;
 function startFullScreenFireworks() {
-  const canvas = document.getElementById('fireworksCanvas');
-  if (!canvas) return;
-  canvas.classList.remove('hidden');
-  const ctx = canvas.getContext('2d');
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  let particles = [];
-  const colors = ['#ffb703', '#00b4d8', '#fb7185', '#4ade80', '#c084fc', '#fde047'];
-
+  const c = document.getElementById('fwCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth;
+  c.height = window.innerHeight;
+  const parts = [];
+  const colors = ['#facc15', '#38bdf8', '#f472b6', '#4ade80', '#c084fc', '#fb923c'];
   function burst() {
-    const cx = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
-    const cy = Math.random() * canvas.height * 0.5 + canvas.height * 0.1;
+    const x = Math.random() * c.width * 0.8 + c.width * 0.1;
+    const y = Math.random() * c.height * 0.45 + c.height * 0.1;
     const col = colors[Math.floor(Math.random() * colors.length)];
-    for (let i = 0; i < 34; i++) {
-      const ang = (Math.PI * 2 * i) / 34;
-      const spd = Math.random() * 3.5 + 1.5;
-      particles.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, alpha: 1, col });
+    for (let i = 0; i < 36; i++) {
+      const a = (Math.PI * 2 * i) / 36;
+      const sp = Math.random() * 4 + 2;
+      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, alpha: 1, col });
     }
   }
-
   burst();
-  clearInterval(fwInterval);
-  fwInterval = setInterval(burst, 900);
-
-  function loop() {
-    if (gameState.step !== 10) {
-      canvas.classList.add('hidden');
-      clearInterval(fwInterval);
-      return;
-    }
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(p => {
+  const iv = setInterval(() => {
+    if (!document.getElementById('fwCanvas')) { clearInterval(iv); return; }
+    burst();
+  }, 1100);
+  function anim() {
+    if (!document.getElementById('fwCanvas')) return;
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.04;
-      p.alpha -= 0.016;
-      if (p.alpha > 0) {
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.col;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    });
-    particles = particles.filter(p => p.alpha > 0);
-    requestAnimationFrame(loop);
+      p.vy += 0.06;
+      p.alpha -= 0.018;
+      if (p.alpha <= 0) { parts.splice(i, 1); continue; }
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.col;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(anim);
   }
-  loop();
+  anim();
+}
+
+// Re-render current screen immediately after loading overrides
+if (typeof renderScreen === 'function') {
+  renderScreen();
 }
