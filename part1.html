@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>המירוץ לאקווריום - תחנות 1 עד 5</title>
+  <title>המירוץ לאקווריום - תחנות 1–5</title>
   <style>
     :root {
       --ocean-deep: #041e36;
@@ -31,14 +31,14 @@
     }
     .ambient-ocean { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .side-wave {
-      position: absolute; top: 0; bottom: 0; width: 85px;
-      background: linear-gradient(180deg, rgba(0,180,216,0.18), rgba(144,224,239,0.03), rgba(0,180,216,0.16));
+      position: absolute; top: 0; bottom: 0; width: 95px;
+      background: linear-gradient(180deg, rgba(0,180,216,0.2), rgba(144,224,239,0.04), rgba(0,180,216,0.18));
       filter: blur(12px);
       animation: sidePulse 5s ease-in-out infinite alternate;
     }
     .side-wave.left { left: -20px; }
     .side-wave.right { right: -20px; animation-delay: 2.5s; }
-    @keyframes sidePulse { 0% { opacity: 0.4; transform: scaleY(1); } 100% { opacity: 0.95; transform: scaleY(1.06); } }
+    @keyframes sidePulse { 0% { opacity: 0.45; transform: scaleY(1); } 100% { opacity: 0.95; transform: scaleY(1.06); } }
     .bg-bubble {
       position: absolute; bottom: -30px;
       background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(144,224,239,0.1));
@@ -64,37 +64,19 @@
     .brand-group { display: flex; align-items: center; gap: 10px; }
     .logo-wrap { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; cursor: pointer; flex-shrink: 0; border: 2px solid #bae6fd; background: #fff; display: flex; align-items: center; justify-content: center; }
     .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-titles h1 { font-size: 1.1rem; font-weight: 800; color: var(--ocean-mid); }
-    .brand-titles span { font-size: 0.75rem; color: var(--ocean-bright); font-weight: 600; display: block; }
+    .brand-titles h1 { font-size: 1.12rem; font-weight: 800; color: var(--ocean-mid); }
+    .brand-titles span { font-size: 0.76rem; color: var(--ocean-bright); font-weight: 600; display: block; }
     .team-badge { background: #e0f4ff; color: var(--ocean-mid); padding: 6px 10px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; max-width: 125px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #bae6fd; }
     .progress-wrapper { background: rgba(255,255,255,0.16); backdrop-filter: blur(6px); border-radius: 14px; padding: 9px 14px; color: #fff; }
     .progress-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; }
     .progress-track { height: 8px; background: rgba(255,255,255,0.25); border-radius: 99px; overflow: hidden; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--aqua-accent), var(--gold-race)); width: 0%; transition: width 0.4s ease; }
-    .main-card { background: var(--surface-white); border-radius: 24px; padding: 20px 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.32); }
+    .main-card { background: var(--surface-white); border-radius: 24px; padding: 20px 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.32); animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .badge-pill { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1a1200; font-weight: 800; font-size: 0.8rem; padding: 5px 12px; border-radius: 99px; margin-bottom: 10px; }
-    h2 { font-size: 1.24rem; color: var(--ocean-deep); margin-bottom: 8px; line-height: 1.3; }
-    p.desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
-    .media-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #03192e; margin-bottom: 12px; border: 2px solid #bae6fd; }
-    #videoContainer, #ytPlayerMount, #ytPlayerMount iframe, #aquariumStage { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-    .video-shield { position: absolute; inset: 0; z-index: 4; cursor: pointer; background: transparent; }
-    .video-lock-notice { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 9px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; text-align: center; }
-    .aquarium-scene { width: 100%; height: 100%; position: relative; overflow: hidden; }
-    .scene-clownfish { background: linear-gradient(180deg, #0077b6, #023e8a 65%, #03045e); }
-    .scene-big-tank { background: linear-gradient(180deg, #062846, #031729 65%, #010b14); }
-    .scene-shark-night { background: linear-gradient(180deg, #031324, #06213d 65%, #020a14); }
-    .scene-kinneret { background: linear-gradient(180deg, #1b6ca8, #145374 65%, #0b3954); }
-    .scene-sleep { background: linear-gradient(180deg, #07192e, #040f1d 70%, #02070f); }
-    .seabed { position: absolute; bottom: 0; left: 0; right: 0; height: 22px; background: linear-gradient(180deg, #1e3a52, #0f2336); border-top-left-radius: 50% 10px; border-top-right-radius: 50% 10px; }
-    .swim-right { position: absolute; animation: swimRight linear infinite; }
-    .swim-left { position: absolute; animation: swimLeft linear infinite; }
-    @keyframes swimRight { 0% { left: -170px; } 100% { left: calc(100% + 170px); } }
-    @keyframes swimLeft { 0% { right: -170px; } 100% { right: calc(100% + 170px); } }
-    .sleep-bob { position: absolute; animation: sleepFloat 3s ease-in-out infinite alternate; }
-    @keyframes sleepFloat { 0% { transform: translateY(0px) rotate(-2deg); } 100% { transform: translateY(-6px) rotate(2deg); } }
-    .zzz-float { position: absolute; color: #90e0ef; font-weight: 900; opacity: 0; animation: zzzRise 3s infinite ease-out; }
-    @keyframes zzzRise { 0% { transform: translate(0,0) scale(0.7); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(14px,-32px) scale(1.2); opacity: 0; } }
-    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 14px; font-size: 0.96rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s; }
+    h2 { font-size: 1.26rem; color: var(--ocean-deep); margin-bottom: 8px; line-height: 1.3; }
+    p.desc { font-size: 0.93rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
+    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 14px; font-size: 0.98rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s; }
     .btn:active:not(:disabled) { transform: scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, var(--ocean-bright), var(--ocean-mid)); color: #fff; }
@@ -102,7 +84,26 @@
     .btn-secondary { background: #e2e8f0; color: var(--text-dark); font-size: 0.88rem; padding: 10px 14px; }
     .btn-danger { background: #ef4444; color: #fff; }
     .btn-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
-    .pinhas-mini { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1.5px solid #fff; }
+    .pinhas-mini { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid #fff; flex-shrink: 0; }
+    .media-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #03192e; margin-bottom: 12px; border: 2px solid #bae6fd; }
+    #videoContainer, #videoContainer iframe, #aquariumStage { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+    .video-shield { position: absolute; inset: 0; z-index: 3; cursor: pointer; }
+    .video-lock-notice { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 9px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; text-align: center; }
+    .aquarium-scene { width: 100%; height: 100%; position: relative; overflow: hidden; }
+    .scene-clownfish { background: linear-gradient(180deg, #0077b6, #023e8a 65%, #03045e); }
+    .scene-big-tank { background: linear-gradient(180deg, #062138, #031322 65%, #010912); }
+    .scene-shark-night { background: linear-gradient(180deg, #031324, #06213d 65%, #020a14); }
+    .scene-kinneret { background: linear-gradient(180deg, #1b6ca8, #145374 65%, #0b3954); }
+    .scene-sleep { background: linear-gradient(180deg, #07172b, #030c18 70%, #01050b); }
+    .seabed { position: absolute; bottom: 0; left: 0; right: 0; height: 24px; background: linear-gradient(180deg, #1e3a52, #0f2336); border-top-left-radius: 50% 10px; border-top-right-radius: 50% 10px; }
+    .swim-right { position: absolute; animation: swimRight linear infinite; }
+    .swim-left { position: absolute; animation: swimLeft linear infinite; }
+    @keyframes swimRight { 0% { left: -170px; } 100% { left: calc(100% + 170px); } }
+    @keyframes swimLeft { 0% { right: -170px; } 100% { right: calc(100% + 170px); } }
+    .sleep-bob { position: absolute; animation: sleepFloat 3s ease-in-out infinite alternate; }
+    @keyframes sleepFloat { 0% { transform: translateY(0px) rotate(-1.5deg); } 100% { transform: translateY(-6px) rotate(1.5deg); } }
+    .zzz-float { position: absolute; color: #90e0ef; font-weight: 900; opacity: 0; animation: zzzRise 3.2s infinite ease-out; }
+    @keyframes zzzRise { 0% { transform: translate(0,0) scale(0.7); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(16px,-36px) scale(1.25); opacity: 0; } }
     .options-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
     .option-btn { width: 100%; text-align: right; padding: 12px 14px; background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 0.94rem; font-weight: 700; color: var(--text-dark); cursor: pointer; }
     .option-btn.selected { border-color: var(--ocean-bright); background: #bae6fd; }
@@ -115,21 +116,21 @@
     .stopwatch-card { background: linear-gradient(135deg, #041e36, #0a365c); color: #fff; border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 12px; border: 2px solid var(--aqua-accent); }
     .pulse-instruction { display: inline-block; font-size: 0.96rem; font-weight: 800; color: var(--gold-race); padding: 4px 12px; border-radius: 99px; background: rgba(255,183,3,0.16); margin-bottom: 6px; animation: pulseGlow 1.4s infinite alternate; }
     @keyframes pulseGlow { 0% { opacity: 1; } 100% { opacity: 0.5; } }
-    .timer-digits { font-size: 2.3rem; font-weight: 900; font-variant-numeric: tabular-nums; }
-    .locked-question-box { opacity: 0.55; pointer-events: none; margin-top: 10px; }
+    .timer-digits { font-size: 2.4rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .locked-question-box { opacity: 0.5; pointer-events: none; }
     .locked-question-box.unlocked { opacity: 1; pointer-events: auto; }
     .feedback-box { padding: 11px 13px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; margin-top: 10px; display: none; }
     .feedback-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .live-board { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 12px; margin-top: 14px; }
-    .live-board h4 { font-size: 0.88rem; color: var(--ocean-mid); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .live-board h4 { font-size: 0.9rem; color: var(--ocean-mid); margin-bottom: 8px; display: flex; justify-content: space-between; }
     .board-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem; }
     .board-row:last-child { border-bottom: none; }
     .board-row.me { background: #e0f2fe; border-radius: 8px; font-weight: 800; }
-    .admin-modal-overlay { position: fixed; inset: 0; background: rgba(2,16,30,0.85); z-index: 99; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .admin-modal-overlay { position: fixed; inset: 0; background: rgba(2,16,30,0.84); z-index: 99; display: flex; align-items: center; justify-content: center; padding: 14px; }
     .admin-modal { background: #fff; border-radius: 22px; padding: 18px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; }
     .admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-    .hidden-reset-zone { text-align: center; margin-top: 26px; opacity: 0.22; }
-    .hidden-reset-zone button { background: none; border: none; color: #cbd5e1; font-size: 0.68rem; cursor: pointer; }
+    .hidden-reset-zone { text-align: center; margin-top: 26px; opacity: 0.25; }
+    .hidden-reset-zone button { background: none; border: none; color: #94a3b8; font-size: 0.7rem; cursor: pointer; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -161,7 +162,7 @@
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
 
-    <section class="main-card">
+    <section class="main-card" id="screenStation">
       <div class="badge-pill" id="stBadge"></div>
       <h2 id="stTitle"></h2>
       <p class="desc" id="stDesc"></p>
@@ -184,7 +185,7 @@
       <div class="feedback-box feedback-error" id="stationError"></div>
 
       <div class="live-board">
-        <h4><span>📊 טבלת הקבוצות החיה</span><span style="font-size:0.74rem; color:#64748b;">מתעדכן בזמן אמת</span></h4>
+        <h4><span>📊 טבלת הקבוצות החיה</span><span style="font-size:0.75rem; color:#64748b;">מתעדכן אוטומטית</span></h4>
         <div id="stationBoardRows">טוען נתונים...</div>
       </div>
     </section>
@@ -209,7 +210,8 @@
     <div class="admin-modal">
       <h3 style="color:var(--ocean-deep); margin-bottom:8px;">🔐 לוח בקרה ומנהלים</h3>
       <div id="adminLoginView">
-        <input type="password" id="adminCodeInput" placeholder="הזינו קוד מנהל" inputmode="numeric" autocomplete="off" />
+        <label style="display:block;font-weight:700;margin-bottom:6px;">הזינו קוד מנהל:</label>
+        <input type="password" id="adminCodeInput" placeholder="••••" inputmode="numeric" autocomplete="off" />
         <div class="btn-stack">
           <button class="btn btn-primary" onclick="verifyAdminCode()">כניסה</button>
           <button class="btn btn-secondary" onclick="closeAdminModal()">סגירה</button>
@@ -232,6 +234,7 @@
         <div class="btn-stack">
           <button class="btn btn-gold" onclick="adminUnlockCurrent()">🔓 פתח נעילה נוכחית</button>
           <button class="btn btn-secondary" onclick="syncSheet('get')">🔄 רענן טבלת קבוצות</button>
+          <button class="btn btn-danger" onclick="adminResetSheetAll()">🗑️ איפוס כל הטבלה בענן</button>
         </div>
         <div class="live-board" style="margin-top:12px;">
           <h4><span>📋 כל הקבוצות הפעילות</span></h4>
@@ -245,531 +248,428 @@
   </div>
 
   <script>
-    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzgJ5tqkQ1qPTBJQRpkl6WhotU1QP9d3R1LLU98O2ICY4uLTYBpdKMZNubof-MYhu_wHg/exec';
-    const STORAGE_KEY = 'aquarium_race_v3';
-    const params = new URLSearchParams(window.location.search);
-    let saved = {};
-    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) {}
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbzgJ5tqkQ1qPTBJQRpkl6WhotU1QP9d3R1LLU98O2ICY4uLTYBpdKMZNubof-MYhu_wHg/exec";
+    const ADMIN_CODE = "1919";
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramTeam = urlParams.get("team");
+    if (paramTeam) localStorage.setItem("aq_team", paramTeam);
+    const teamName = (localStorage.getItem("aq_team") || "צוות אורח").trim();
+    document.getElementById("headerTeamBadge").textContent = "👥 " + teamName;
 
-    let state = {
-      teamName: params.get('team') || saved.teamName || 'קבוצת האקווריום',
-      step: parseInt(params.get('step') || saved.step || '1', 10),
-      videoDone: false,
-      taskOpen: false,
-      selectedOpt: null,
-      photoOk: false,
-      video20Ok: false,
-      timerLeft: 180,
-      timerDone: false,
-      timerRunning: false
-    };
-    if (state.step < 1 || state.step > 5) state.step = 1;
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ teamName: state.teamName, step: state.step })); } catch(e) {}
-    }
-    saveState();
+    let currentStation = parseInt(urlParams.get("st") || localStorage.getItem("aq_step") || "1", 10);
+    if (currentStation < 1 || currentStation > 5) currentStation = 1;
+
+    let ytPlayer = null;
+    let ytReady = false;
+    let videoFinished = false;
+    let taskOpen = false;
+    let selectedOption = null;
+    let photoVerified = false;
+    let videoVerified = false;
+    let timerInterval = null;
+    let remainingSec = 180;
+    let timerFinished = false;
+    let logoTaps = 0;
+    let logoTapTimer = null;
+
+    const svgClown = '<svg width="56" height="36" viewBox="0 0 80 50"><ellipse cx="40" cy="25" rx="28" ry="16" fill="#ff6b00"/><path d="M26 10 Q32 25 26 40" stroke="#fff" stroke-width="6" fill="none"/><path d="M44 9 Q50 25 44 41" stroke="#fff" stroke-width="6" fill="none"/><polygon points="12,25 2,13 2,37" fill="#ff6b00"/><circle cx="56" cy="21" r="3" fill="#000"/></svg>';
+    const svgShark = '<svg width="130" height="52" viewBox="0 0 180 70"><path d="M15,38 Q65,12 135,32 L172,14 L158,38 L174,58 L135,44 Q65,58 15,38 Z" fill="#475569"/><path d="M72,22 L88,4 L98,25 Z" fill="#334155"/><path d="M35,42 Q80,54 130,43 Q80,47 35,42 Z" fill="#cbd5e1"/><circle cx="32" cy="34" r="2.8" fill="#0f172a"/><path d="M52,33 L52,41 M57,33 L57,41 M62,33 L62,41" stroke="#1e293b" stroke-width="1.5"/></svg>';
+    const svgRay = '<svg width="115" height="46" viewBox="0 0 160 65"><path d="M20,32 Q75,5 125,32 Q75,55 20,32 Z" fill="#52606d"/><path d="M122,32 L158,28 L156,33 L122,35 Z" fill="#3e4c59"/><path d="M35,34 Q75,48 115,34 Q75,42 35,34 Z" fill="#cbd2d9"/><circle cx="36" cy="28" r="2.5" fill="#000"/></svg>';
+    const svgTilapia = '<svg width="86" height="44" viewBox="0 0 120 60"><ellipse cx="62" cy="30" rx="40" ry="20" fill="#4f6d7a"/><polygon points="22,30 4,14 8,30 4,46" fill="#38515c"/><path d="M40,12 L82,10 L76,18 Z" fill="#6b8e9b"/><path d="M50,15 L50,45 M62,13 L62,47 M74,15 L74,45" stroke="#2c3e50" stroke-width="2" opacity="0.45"/><circle cx="88" cy="25" r="3.2" fill="#fff"/><circle cx="89" cy="25" r="1.8" fill="#000"/></svg>';
+    const svgCatfish = '<svg width="115" height="42" viewBox="0 0 160 55"><path d="M25,28 Q75,14 135,26 Q146,30 135,36 Q75,44 25,32 L6,18 L10,30 L6,42 Z" fill="#3d405b"/><path d="M135,30 Q152,22 158,16 M135,33 Q152,38 158,44 M132,35 Q145,45 150,50" stroke="#94a3b8" stroke-width="2" fill="none"/><circle cx="124" cy="25" r="2.5" fill="#fbbf24"/></svg>';
+    const svgSleepFish = '<svg width="78" height="42" viewBox="0 0 110 55"><ellipse cx="56" cy="28" rx="34" ry="17" fill="#3b82f6"/><polygon points="22,28 6,15 6,41" fill="#1d4ed8"/><path d="M72,25 Q78,29 84,25" stroke="#0f172a" stroke-width="2.5" fill="none"/></svg>';
 
     const STATIONS = {
       1: {
-        badge: 'תחנה 1 מתוך 9 • שונית האלמוגים',
-        title: 'צפו בסרטון וגלו את סוד השושנון',
-        desc: 'צפו בסרטון עד סופו כדי לפתוח את משימת השושנון!',
-        videoId: 'I8s3Y3rQ41U',
-        cta: 'למשימת השושנון 🐠',
-        scene: 'clownfish',
-        qText: 'מה הסיבה להתנהגות של דגי השושנון (נמו)?',
+        badge: "תחנה 1 מתוך 9 • שונית האלמוגים",
+        title: "צפו בסרטון וגלו את סוד השושנון",
+        desc: "צפו בסרטון המצורף עד סופו, לאחר מכן ענו על השאלה וצלמו את דגי השושנון בתצוגה!",
+        yt: "6L0zIddx_MM",
+        btnText: "פתח משימת תחנה 1 🐠",
+        scene: '<div class="aquarium-scene scene-clownfish"><div class="swim-right" style="top:24%;animation-duration:11s;">' + svgClown + '</div><div class="swim-left" style="top:54%;animation-duration:14s;">' + svgClown + '</div><div class="seabed"></div></div>',
+        q: "מה הסיבה להתנהגות של דגי השושנון (נמו)?",
         options: [
-          'מכיוון שהמים קרים מדי עבורם.',
-          'מכיוון שהם מחפשים מזון בקרקעית.',
-          'מכיוון שאין להם שושנה',
-          'מכיוון שהם מפחדים מכרישים.'
+          "מכיוון שהמים קרים מדי עבורם",
+          "מכיוון שהם מחפשים מזון בקרקעית",
+          "מכיוון שאין להם שושנה",
+          "מכיוון שהם מפחדים מכרישים"
         ],
         correctIdx: 2,
         needPhoto: true,
-        photoLabel: 'צלמו את דגי השושנון 📷'
+        photoLabel: "📸 צלמו את דגי השושנון באקווריום (מומלץ לרוחב):"
       },
       2: {
-        badge: 'תחנה 2 מתוך 9 • האקווריום הגדול',
-        title: 'הכרישים, הטריגונים והדגים הגדולים',
-        desc: 'צפו בסרטון ולאחר מכן צלמו תמונה של האקווריום הגדול!',
-        videoId: 'v84B5_C5bS0',
-        cta: 'למשימת הצילום 📸',
-        scene: 'big-tank',
-        needPhoto: true,
-        photoLabel: 'צלמו את האקווריום הגדול 📷'
+        badge: "תחנה 2 מתוך 9 • האקווריום הגדול",
+        title: "צפו בסרטון וגלו מי שוחה במעמקים",
+        desc: "צפו בסרטון עד סופו ולאחר מכן ענו על השאלה הבאה.",
+        yt: "HByYRMDAYbo",
+        btnText: "פתח שאלת תחנה 2 🦈",
+        scene: '<div class="aquarium-scene scene-big-tank"><div class="swim-right" style="top:16%;animation-duration:13s;">' + svgShark + '</div><div class="swim-left" style="top:45%;animation-duration:15s;">' + svgRay + '</div><div class="swim-right" style="top:64%;animation-duration:18s;animation-delay:3s;">' + svgRay + '</div><div class="seabed"></div></div>',
+        q: "איזה סוג של בעלי חיים ימיים בולט במיוחד בתצוגת האקווריום הגדול?",
+        options: [
+          "דגי זהב וקרפיונים",
+          "כרישים וטריגונים גדולים",
+          "פינגווינים וכלבי ים",
+          "סרטני נהרות בלבד"
+        ],
+        correctIdx: 1
       },
       3: {
-        badge: 'תחנה 3 מתוך 9 • תצפית כרישים',
-        title: 'עקבו אחרי הכרישים במשך 3 דקות',
-        desc: 'צפו בסרטון וגלו מה קורה לכרישים בשעות הלילה.',
-        videoId: '7dC1C3L7x_g',
-        cta: 'למשימת התצפית ⏱️',
-        scene: 'shark-night',
-        hasCountdown: true,
-        qText: 'הכרישים פעילים יותר או פחות בלילה?',
-        openCheck: val => val.includes('יותר'),
-        wrongMsg: 'הסתכלו שוב בתצוגה! נסו שוב!'
+        badge: "תחנה 3 מתוך 9 • תצפית לילה",
+        title: "צפייה מודרכת של 3 דקות בתצוגת הכרישים",
+        desc: "צפו בסרטון ההסבר, ולאחר מכן הפעילו את שעון העצר ל-3 דקות של תצפית שקטה באקווריום.",
+        yt: "AyYFR_G7tpM",
+        btnText: "פתח משימת תצפית (3 דקות) ⏱️",
+        scene: '<div class="aquarium-scene scene-shark-night"><div class="swim-right" style="top:28%;animation-duration:10s;">' + svgShark + '</div><div class="swim-left" style="top:55%;animation-duration:12s;">' + svgShark + '</div><div class="seabed"></div></div>',
+        isTimer3Min: true,
+        q: "הכרישים פעילים יותר או פחות בלילה?"
       },
       4: {
-        badge: 'תחנה 4 מתוך 9 • אגם הכנרת',
-        title: 'דגי המים המתוקים של ישראל',
-        desc: 'צפו בסרטון וגלו מאיזה אגם מגיעים דגי האמנון והשפמנון.',
-        videoId: '4x58kM3_B2Q',
-        cta: 'למשימת האגם 🌊',
-        scene: 'kinneret',
-        qText: 'מאיזה אגם בישראל מגיעים הדגים שבתצוגה זו?',
-        openCheck: val => ['כנרת', 'כינרת', 'הכנרת', 'הכינרת', 'ים כנרת', 'ים כינרת', 'ים הכנרת', 'ים הכינרת'].some(k => val.includes(k)),
-        wrongMsg: 'רמז: זהו אגם המים המתוקים היחיד בישראל. נסו שוב!'
+        badge: "תחנה 4 מתוך 9 • אגם מים מתוקים",
+        title: "הכירו את דגי האמנון והשפמנון",
+        desc: "צפו בסרטון המצורף ולאחר מכן כתבו את שם האגם המפורסם בישראל שאליו שייכת התצוגה.",
+        yt: "gN1O02P8J7Y",
+        btnText: "פתח שאלת תחנה 4 🐟",
+        scene: '<div class="aquarium-scene scene-kinneret"><div class="swim-right" style="top:26%;animation-duration:12s;">' + svgTilapia + '</div><div class="swim-left" style="top:44%;animation-duration:15s;">' + svgTilapia + '</div><div class="swim-right" style="top:66%;animation-duration:16s;">' + svgCatfish + '</div><div class="seabed"></div></div>',
+        isKinneretText: true,
+        q: "איזה אגם בישראל מדמה תצוגת דגי האמנון והשפמנון?"
       },
       5: {
-        badge: 'תחנה 5 מתוך 9 • שנת הדגים',
-        title: 'איך דגים ישנים במים?',
-        desc: 'צפו בסרטון ולאחר מכן צלמו סרטון וידאו באורך 20 שניות לפחות!',
-        videoId: 'g-mB1x3qL7E',
-        cta: 'למשימת הווידאו 🎥',
-        scene: 'sleep',
+        badge: "תחנה 5 מתוך 9 • מנוחת הדגים",
+        title: "איך דגים ישנים בלילה?",
+        desc: "צפו בסרטון ולאחר מכן צלמו סרטון של לפחות 20 שניות של דגים נחים בתצוגה!",
+        yt: "9AMba-oe_KI",
+        btnText: "פתח משימת צילום וידאו (20 שניות) 🎥",
+        scene: '<div class="aquarium-scene scene-sleep"><div class="sleep-bob" style="top:36%;left:22%;">' + svgSleepFish + '</div><div class="zzz-float" style="top:28%;left:34%;">Z</div><div class="zzz-float" style="top:22%;left:38%;animation-delay:0.8s;">Z</div><div class="sleep-bob" style="top:55%;left:56%;animation-delay:1s;">' + svgSleepFish + '</div><div class="zzz-float" style="top:46%;left:68%;animation-delay:0.4s;">Z</div><div class="zzz-float" style="top:40%;left:72%;animation-delay:1.2s;">Z</div><div class="seabed"></div></div>',
         needVideo20: true
       }
     };
 
-    const PINHAS_BTN = `<img src="pinhas.png" class="pinhas-mini" alt="פנחס" onerror="this.style.display='none'" />`;
-
-    function buildScene(type) {
-      if (type === 'clownfish') {
-        return `<div class="aquarium-scene scene-clownfish"><div class="seabed"></div>
-          <svg class="swim-right" style="top:28%; width:90px; animation-duration:9s;" viewBox="0 0 120 60">
-            <ellipse cx="60" cy="30" rx="34" ry="18" fill="#fb8500"/><polygon points="26,30 8,16 8,44" fill="#fb8500"/>
-            <path d="M52 13 Q58 30 52 47" stroke="#fff" stroke-width="7" fill="none"/><path d="M72 15 Q77 30 72 45" stroke="#fff" stroke-width="6" fill="none"/>
-            <circle cx="80" cy="26" r="3.5" fill="#111"/>
-          </svg>
-          <svg class="swim-left" style="top:54%; width:75px; animation-duration:11s;" viewBox="0 0 120 60">
-            <ellipse cx="60" cy="30" rx="34" ry="18" fill="#ff7b00"/><polygon points="94,30 112,16 112,44" fill="#ff7b00"/>
-            <path d="M48 15 Q43 30 48 45" stroke="#fff" stroke-width="6" fill="none"/><circle cx="40" cy="26" r="3.5" fill="#111"/>
-          </svg></div>`;
+    function initAmbient() {
+      const box = document.getElementById("ambientOcean");
+      for (let i = 0; i < 16; i++) {
+        const b = document.createElement("div");
+        b.className = "bg-bubble";
+        const s = 6 + Math.random() * 14;
+        b.style.width = s + "px"; b.style.height = s + "px";
+        b.style.left = (Math.random() * 100) + "%";
+        b.style.animationDuration = (7 + Math.random() * 9) + "s";
+        b.style.animationDelay = (Math.random() * 6) + "s";
+        box.appendChild(b);
       }
-      if (type === 'big-tank') {
-        return `<div class="aquarium-scene scene-big-tank"><div class="seabed"></div>
-          <svg class="swim-right" style="top:18%; width:155px; animation-duration:11s;" viewBox="0 0 220 90">
-            <path d="M25,48 Q75,20 155,34 Q190,40 208,48 Q185,58 150,60 Q75,66 25,48 Z" fill="#475569"/>
-            <polygon points="105,30 122,8 134,32" fill="#334155"/><polygon points="28,48 4,24 14,48 4,70" fill="#334155"/>
-            <path d="M135,44 L135,54 M142,44 L142,54 M149,44 L149,54" stroke="#1e293b" stroke-width="2"/>
-            <circle cx="182" cy="44" r="3" fill="#0f172a"/>
-          </svg>
-          <svg class="swim-left" style="top:52%; width:135px; animation-duration:13s;" viewBox="0 0 200 85">
-            <ellipse cx="105" cy="46" rx="62" ry="16" fill="#64748b"/>
-            <path d="M55,44 Q105,18 155,44 Q105,58 55,44 Z" fill="#94a3b8"/>
-            <path d="M165,46 Q185,48 198,42" stroke="#475569" stroke-width="4" fill="none"/>
-            <circle cx="62" cy="40" r="3" fill="#0f172a"/>
-          </svg>
-          <svg class="swim-right" style="top:68%; width:95px; animation-duration:9s;" viewBox="0 0 140 65">
-            <ellipse cx="75" cy="34" rx="44" ry="19" fill="#0284c7"/><polygon points="32,34 10,18 10,50" fill="#0369a1"/>
-            <circle cx="102" cy="29" r="3" fill="#fff"/>
-          </svg></div>`;
-      }
-      if (type === 'shark-night') {
-        return `<div class="aquarium-scene scene-shark-night"><div class="seabed"></div>
-          <svg class="swim-right" style="top:34%; width:150px; animation-duration:8s;" viewBox="0 0 220 90">
-            <path d="M25,48 Q75,20 155,34 Q190,40 208,48 Q185,58 150,60 Q75,66 25,48 Z" fill="#64748b"/>
-            <polygon points="105,30 122,8 134,32" fill="#475569"/><polygon points="28,48 4,24 14,48 4,70" fill="#475569"/>
-            <circle cx="182" cy="44" r="3" fill="#f8fafc"/>
-          </svg></div>`;
-      }
-      if (type === 'kinneret') {
-        return `<div class="aquarium-scene scene-kinneret"><div class="seabed"></div>
-          <svg class="swim-right" style="top:28%; width:105px; animation-duration:10s;" viewBox="0 0 150 75">
-            <ellipse cx="78" cy="38" rx="45" ry="24" fill="#94a3b8"/><polygon points="34,38 12,18 12,58" fill="#64748b"/>
-            <path d="M55,16 L102,16 L96,24 L58,24 Z" fill="#475569"/><circle cx="108" cy="33" r="3.5" fill="#0f172a"/>
-          </svg>
-          <svg class="swim-left" style="top:64%; width:130px; animation-duration:12s;" viewBox="0 0 190 70">
-            <path d="M35,38 Q85,22 155,34 Q172,38 155,46 Q85,54 35,38 Z" fill="#475569"/>
-            <polygon points="152,38 182,24 176,38 182,52" fill="#334155"/>
-            <path d="M38,40 Q18,52 8,56 M40,42 Q22,58 14,64" stroke="#cbd5e1" stroke-width="2.5" fill="none"/>
-            <circle cx="48" cy="34" r="3" fill="#f8fafc"/>
-          </svg></div>`;
-      }
-      return `<div class="aquarium-scene scene-sleep"><div class="seabed"></div>
-        <div class="sleep-bob" style="top:34%; left:22%;">
-          <svg width="95" height="50" viewBox="0 0 130 65"><ellipse cx="68" cy="34" rx="40" ry="18" fill="#38bdf8"/><polygon points="28,34 10,20 10,48" fill="#0284c7"/><path d="M90,32 Q96,36 102,32" stroke="#0f172a" stroke-width="2.5" fill="none"/></svg>
-          <span class="zzz-float" style="top:-10px; right:5px; font-size:15px;">Z</span>
-          <span class="zzz-float" style="top:-22px; right:-8px; font-size:19px; animation-delay:1s;">Z</span>
-        </div>
-        <div class="sleep-bob" style="top:56%; left:54%; animation-delay:1.2s;">
-          <svg width="85" height="45" viewBox="0 0 130 65"><ellipse cx="68" cy="34" rx="40" ry="18" fill="#f59e0b"/><polygon points="28,34 10,20 10,48" fill="#d97706"/><path d="M90,32 Q96,36 102,32" stroke="#0f172a" stroke-width="2.5" fill="none"/></svg>
-          <span class="zzz-float" style="top:-10px; right:5px; font-size:14px; animation-delay:0.5s;">Z</span>
-          <span class="zzz-float" style="top:-22px; right:-8px; font-size:18px; animation-delay:1.5s;">Z</span>
-        </div></div>`;
     }
 
-    let ytPlayer = null, ytReady = false, ytPoll = null, countdownInt = null;
-    const tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
-    window.onYouTubeIframeAPIReady = () => { ytReady = true; loadStation(state.step); };
-
-    function togglePlay() {
-      if (!ytPlayer || !ytPlayer.getPlayerState) return;
-      if (ytPlayer.getPlayerState() === 1) ytPlayer.pauseVideo();
-      else ytPlayer.playVideo();
+    function onYouTubeIframeAPIReady() {
+      ytReady = true;
+      loadStation(currentStation);
     }
 
     function loadStation(num) {
-      state.step = num;
-      state.videoDone = false;
-      state.taskOpen = false;
-      state.selectedOpt = null;
-      state.photoOk = false;
-      state.video20Ok = false;
-      state.timerLeft = 180;
-      state.timerDone = false;
-      state.timerRunning = false;
-      clearInterval(ytPoll);
-      clearInterval(countdownInt);
-      saveState();
+      currentStation = num;
+      localStorage.setItem("aq_step", String(num));
+      videoFinished = false;
+      taskOpen = false;
+      selectedOption = null;
+      photoVerified = false;
+      videoVerified = false;
+      timerFinished = false;
+      clearInterval(timerInterval);
+
+      const pct = Math.round(((num - 1) / 9) * 100);
+      document.getElementById("progressLabel").textContent = "תחנה " + num + " מתוך 9";
+      document.getElementById("progressPercent").textContent = pct + "%";
+      document.getElementById("progressFill").style.width = pct + "%";
 
       const st = STATIONS[num];
-      document.getElementById('headerTeamBadge').textContent = state.teamName;
-      document.getElementById('progressLabel').textContent = `תחנה ${num} מתוך 9`;
-      const pct = Math.round(((num - 1) / 9) * 100);
-      document.getElementById('progressPercent').textContent = pct + '%';
-      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById("stBadge").textContent = st.badge;
+      document.getElementById("stTitle").textContent = st.title;
+      document.getElementById("stDesc").textContent = st.desc;
+      document.getElementById("openTaskBtn").textContent = st.btnText;
 
-      document.getElementById('stBadge').textContent = st.badge;
-      document.getElementById('stTitle').textContent = st.title;
-      document.getElementById('stDesc').textContent = st.desc;
+      document.getElementById("videoContainer").classList.remove("hidden");
+      document.getElementById("aquariumStage").classList.add("hidden");
+      document.getElementById("aquariumStage").innerHTML = st.scene;
+      document.getElementById("videoControlsArea").classList.remove("hidden");
+      document.getElementById("videoLockNotice").classList.remove("hidden");
+      document.getElementById("openTaskBtn").classList.add("hidden");
+      document.getElementById("taskArea").classList.add("hidden");
+      document.getElementById("taskArea").innerHTML = "";
+      hideErr();
 
-      document.getElementById('videoContainer').classList.remove('hidden');
-      document.getElementById('aquariumStage').classList.add('hidden');
-      document.getElementById('videoControlsArea').classList.remove('hidden');
-      document.getElementById('videoLockNotice').classList.remove('hidden');
-      const openBtn = document.getElementById('openTaskBtn');
-      openBtn.classList.add('hidden');
-      openBtn.textContent = st.cta;
-      document.getElementById('taskArea').classList.add('hidden');
-      document.getElementById('stationError').style.display = 'none';
-
-      if (ytReady) {
-        if (ytPlayer && ytPlayer.loadVideoById) {
-          ytPlayer.loadVideoById(st.videoId);
-        } else {
-          ytPlayer = new YT.Player('ytPlayerMount', {
-            videoId: st.videoId,
-            playerVars: { controls: 0, disablekb: 1, modestbranding: 1, rel: 0, playsinline: 1 },
-            events: {
-              onStateChange: e => {
-                if (e.data === 0) unlockVideoBtn();
-                if (e.data === 1) startYtWatcher();
-              }
+      if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+        ytPlayer.loadVideoById(st.yt);
+      } else if (ytReady) {
+        ytPlayer = new YT.Player("ytPlayerMount", {
+          videoId: st.yt,
+          playerVars: { controls: 0, disablekb: 1, modestbranding: 1, rel: 0, playsinline: 1 },
+          events: {
+            onStateChange: function(e) {
+              if (e.data === YT.PlayerState.ENDED) unlockTaskButton();
             }
-          });
-        }
+          }
+        });
       }
-      syncSheet('update', num);
+      syncSheet("update", num);
     }
 
-    function startYtWatcher() {
-      clearInterval(ytPoll);
-      ytPoll = setInterval(() => {
-        if (!ytPlayer || !ytPlayer.getDuration) return;
-        const d = ytPlayer.getDuration();
-        const c = ytPlayer.getCurrentTime();
-        if (d > 0 && d - c <= 1.2) unlockVideoBtn();
-      }, 600);
+    function togglePlay() {
+      if (!ytPlayer || typeof ytPlayer.getPlayerState !== "function") return;
+      const s = ytPlayer.getPlayerState();
+      if (s === YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
     }
 
-    function unlockVideoBtn() {
-      clearInterval(ytPoll);
-      state.videoDone = true;
-      document.getElementById('videoLockNotice').classList.add('hidden');
-      document.getElementById('openTaskBtn').classList.remove('hidden');
+    function unlockTaskButton() {
+      videoFinished = true;
+      document.getElementById("videoLockNotice").classList.add("hidden");
+      document.getElementById("openTaskBtn").classList.remove("hidden");
     }
 
     function openStationTask() {
-      if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
-      state.taskOpen = true;
-      const st = STATIONS[state.step];
-      document.getElementById('videoContainer').classList.add('hidden');
-      document.getElementById('videoControlsArea').classList.add('hidden');
-      const aq = document.getElementById('aquariumStage');
-      aq.innerHTML = buildScene(st.scene);
-      aq.classList.remove('hidden');
+      taskOpen = true;
+      if (ytPlayer && typeof ytPlayer.pauseVideo === "function") ytPlayer.pauseVideo();
+      document.getElementById("videoContainer").classList.add("hidden");
+      document.getElementById("videoControlsArea").classList.add("hidden");
+      document.getElementById("aquariumStage").classList.remove("hidden");
 
-      let html = '';
-      if (st.hasCountdown) {
-        html += `<div class="stopwatch-card">
-          <div class="pulse-instruction">הסתכלו על הכרישים 3 דקות</div>
-          <div class="timer-digits" id="timerDisplay">03:00</div>
-          <button class="btn btn-gold" id="startTimerBtn" style="margin-top:8px;" onclick="startCountdown()">▶️ הפעל טיימר 3 דקות</button>
-        </div>`;
-      }
+      const st = STATIONS[currentStation];
+      const area = document.getElementById("taskArea");
+      area.classList.remove("hidden");
+      let html = "";
 
-      const lockClass = st.hasCountdown ? 'locked-question-box' : '';
-      html += `<div id="qLockWrap" class="${lockClass}">`;
-
-      if (st.needPhoto) {
-        html += `<div class="camera-box">
-          <p style="font-weight:800; color:var(--ocean-mid); margin-bottom:8px;">${st.photoLabel}</p>
-          <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden" onchange="verifyAquariumPhoto(this)" />
-          <button class="btn btn-primary" onclick="document.getElementById('photoInput').click()">📷 פתיחת מצלמה</button>
-          <div class="photo-preview-wrap" id="photoPrevWrap">
-            <img id="photoPrevImg" alt="תצוגה" />
-            <div class="photo-verified-tag">✅ התמונה אומתה בהצלחה!</div>
-          </div>
-        </div>`;
-      }
-
-      if (st.needVideo20) {
-        html += `<div class="camera-box">
-          <p style="font-weight:800; color:var(--ocean-mid); margin-bottom:8px;">צלמו סרטון של הדגים הישנים (לפחות 20 שניות) 🎥</p>
-          <input type="file" id="video20Input" accept="video/*" capture="environment" class="hidden" onchange="verifyVideo20(this)" />
-          <button class="btn btn-primary" onclick="document.getElementById('video20Input').click()">🎥 פתיחת מצלמת וידאו</button>
-          <div class="photo-preview-wrap" id="videoPrevWrap">
-            <video id="videoPrevEl" controls playsinline></video>
-            <div class="photo-verified-tag">✅ סרטון של 20+ שניות אומת!</div>
-          </div>
-        </div>`;
-      }
-
-      if (st.qText) {
-        html += `<p style="font-weight:800; font-size:1rem; margin-bottom:10px;">${st.qText}</p>`;
+      if (st.isTimer3Min) {
+        remainingSec = 180;
+        html += '<div class="stopwatch-card"><div class="pulse-instruction">👀 צפו בדגים במשך 3 דקות</div><div class="timer-digits" id="timerDigits">03:00</div><button class="btn btn-gold" id="startTimerBtn" style="margin-top:8px;" onclick="start3MinTimer()">▶️ התחילו שעון עצר (3 דקות)</button></div>';
+        html += '<div id="timerQuestionWrap" class="locked-question-box"><p style="font-weight:800;margin-bottom:8px;">' + st.q + '</p><input type="text" id="openTextAnswer" placeholder="כתבו כאן את תשובתכם..." /><button class="btn btn-gold" onclick="submitStation()"><img src="pinhas.png" class="pinhas-mini" onerror="this.style.display='none'"/> שלחו תשובה לפנחס 🐙</button></div>';
+      } else if (st.needVideo20) {
+        html += '<div class="camera-box"><p style="font-weight:800;color:var(--ocean-mid);margin-bottom:8px;">🎥 צלמו סרטון של לפחות 20 שניות של דגים נחים בתצוגה:</p><input type="file" id="videoInput" accept="video/*" capture="environment" class="hidden" onchange="handleVideoUpload(event)" /><button class="btn btn-primary" onclick="document.getElementById('videoInput').click()">📹 פתיחת מצלמת וידאו</button><div class="photo-preview-wrap" id="videoPreviewWrap"><video id="videoPreview" controls playsinline></video><div class="photo-verified-tag">✅ סרטון של 20+ שניות אומת בהצלחה!</div></div></div>';
+        html += '<button class="btn btn-gold" id="submitVideoBtn" disabled onclick="submitStation()"><img src="pinhas.png" class="pinhas-mini" onerror="this.style.display='none'"/> שלחו סרטון לפנחס 🐙</button>';
+      } else {
         if (st.options) {
-          html += `<div class="options-list">` + st.options.map((o, i) =>
-            `<button class="option-btn" onclick="pickOption(${i}, this)">${o}</button>`).join('') + `</div>`;
-        } else {
-          html += `<input type="text" id="openAnsInput" placeholder="הקלידו את תשובתכם כאן..." />`;
+          html += '<p style="font-weight:800;margin-bottom:8px;">' + st.q + '</p><div class="options-list">';
+          st.options.forEach(function(opt, idx) {
+            html += '<button class="option-btn" onclick="selectOpt(' + idx + ', this)">' + opt + '</button>';
+          });
+          html += '</div>';
+        } else if (st.isKinneretText) {
+          html += '<p style="font-weight:800;margin-bottom:8px;">' + st.q + '</p><input type="text" id="openTextAnswer" placeholder="הקלידו את שם האגם..." />';
         }
+        if (st.needPhoto) {
+          html += '<div class="camera-box"><p style="font-weight:800;color:var(--ocean-mid);margin-bottom:8px;">' + st.photoLabel + '</p><input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)" /><button class="btn btn-primary" onclick="document.getElementById('photoInput').click()">📷 פתיחת מצלמה לצילום</button><div class="photo-preview-wrap" id="photoPreviewWrap"><img id="photoPreview" /><div class="photo-verified-tag">✅ תמונת אקווריום אומתה!</div></div></div>';
+        }
+        html += '<button class="btn btn-gold" onclick="submitStation()"><img src="pinhas.png" class="pinhas-mini" onerror="this.style.display='none'"/> שלחו תשובה לפנחס 🐙</button>';
       }
-
-      html += `<button class="btn btn-gold" onclick="submitStation()">${PINHAS_BTN} שליחה לפנחס והמשך ➡️</button></div>`;
-      const ta = document.getElementById('taskArea');
-      ta.innerHTML = html;
-      ta.classList.remove('hidden');
+      area.innerHTML = html;
     }
 
-    function startCountdown() {
-      if (state.timerRunning || state.timerDone) return;
-      state.timerRunning = true;
-      document.getElementById('startTimerBtn').disabled = true;
-      countdownInt = setInterval(() => {
-        state.timerLeft--;
-        const m = String(Math.floor(state.timerLeft / 60)).padStart(2, '0');
-        const s = String(state.timerLeft % 60).padStart(2, '0');
-        document.getElementById('timerDisplay').textContent = `${m}:${s}`;
-        if (state.timerLeft <= 0) {
-          clearInterval(countdownInt);
-          state.timerDone = true;
-          document.getElementById('qLockWrap').classList.add('unlocked');
+    function selectOpt(idx, btn) {
+      selectedOption = idx;
+      document.querySelectorAll(".option-btn").forEach(function(b) { b.classList.remove("selected"); });
+      btn.classList.add("selected");
+      hideErr();
+    }
+
+    function start3MinTimer() {
+      const btn = document.getElementById("startTimerBtn");
+      if (btn) btn.disabled = true;
+      clearInterval(timerInterval);
+      timerInterval = setInterval(function() {
+        remainingSec--;
+        const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+        const s = String(remainingSec % 60).padStart(2, "0");
+        const dig = document.getElementById("timerDigits");
+        if (dig) dig.textContent = m + ":" + s;
+        if (remainingSec <= 0) {
+          clearInterval(timerInterval);
+          timerFinished = true;
+          const wrap = document.getElementById("timerQuestionWrap");
+          if (wrap) wrap.classList.add("unlocked");
         }
       }, 1000);
     }
 
-    function pickOption(idx, btn) {
-      state.selectedOpt = idx;
-      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-    }
-
-    function verifyAquariumPhoto(input) {
-      const file = input.files && input.files[0];
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
       if (!file) return;
-      const err = document.getElementById('stationError');
-      err.style.display = 'none';
       const reader = new FileReader();
-      reader.onload = e => {
+      reader.onload = function(ev) {
         const img = new Image();
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          c.width = 80; c.height = 80;
-          const ctx = c.getContext('2d');
-          ctx.drawImage(img, 0, 0, 80, 80);
-          const data = ctx.getImageData(0, 0, 80, 80).data;
-          let sumLuma = 0, blueDom = 0, colorful = 0, lumaSq = 0;
-          const total = 6400;
+        img.onload = function() {
+          const c = document.createElement("canvas");
+          c.width = 96; c.height = 96;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, 96, 96);
+          const data = ctx.getImageData(0, 0, 96, 96).data;
+          let sumLuma = 0, blueDominant = 0, darkPixels = 0;
+          const total = 96 * 96;
           for (let i = 0; i < data.length; i += 4) {
-            const r = data[i], g = data[i+1], b = data[i+2];
-            const luma = 0.299*r + 0.587*g + 0.114*b;
+            const r = data[i], g = data[i + 1], b = data[i + 2];
+            const luma = 0.299 * r + 0.587 * g + 0.114 * b;
             sumLuma += luma;
-            lumaSq += luma * luma;
-            if (b > r + 14 && b > 45) blueDom++;
-            if (Math.max(r,g,b) - Math.min(r,g,b) > 38) colorful++;
+            if (b > r + 15 && b >= g - 10) blueDominant++;
+            if (luma < 115) darkPixels++;
           }
           const avgLuma = sumLuma / total;
-          const stdDev = Math.sqrt(Math.max(0, (lumaSq / total) - (avgLuma * avgLuma)));
-          const blueRatio = blueDom / total;
-          const colorRatio = colorful / total;
-
-          const isValidAquarium = (avgLuma >= 12 && avgLuma <= 148) && (stdDev >= 16) && (blueRatio >= 0.14 || colorRatio >= 0.22);
-          if (!isValidAquarium) {
-            state.photoOk = false;
-            document.getElementById('photoPrevWrap').style.display = 'none';
-            err.textContent = '❌ התמונה מוארת מדי או לא נראית כמו תצוגת אקווריום כחולה/כהה עם דגים. כוונו את המצלמה לתוך התצוגה וצלמו שוב!';
-            err.style.display = 'block';
+          const blueRatio = blueDominant / total;
+          const darkRatio = darkPixels / total;
+          if (avgLuma > 155 || (blueRatio < 0.22 && darkRatio < 0.55)) {
+            photoVerified = false;
+            document.getElementById("photoPreviewWrap").style.display = "none";
+            showErr("❌ התמונה מוארת מדי או שאינה נראית מתוך תצוגת האקווריום! צלמו מקרוב את המים והדגים.");
+            e.target.value = "";
             return;
           }
-          state.photoOk = true;
-          document.getElementById('photoPrevImg').src = e.target.result;
-          document.getElementById('photoPrevWrap').style.display = 'block';
+          photoVerified = true;
+          hideErr();
+          document.getElementById("photoPreview").src = ev.target.result;
+          document.getElementById("photoPreviewWrap").style.display = "block";
         };
-        img.src = e.target.result;
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function verifyVideo20(input) {
-      const file = input.files && input.files[0];
+    function handleVideoUpload(e) {
+      const file = e.target.files[0];
       if (!file) return;
-      const err = document.getElementById('stationError');
-      err.style.display = 'none';
       const url = URL.createObjectURL(file);
-      const vid = document.createElement('video');
-      vid.preload = 'metadata';
-      vid.onloadedmetadata = () => {
-        if (vid.duration < 19.5) {
-          state.video20Ok = false;
-          document.getElementById('videoPrevWrap').style.display = 'none';
-          err.textContent = `❌ הסרטון שצילמתם קצר מדי (${Math.round(vid.duration)} שניות). חובה לצלם סרטון של 20 שניות לפחות!`;
-          err.style.display = 'block';
-          return;
-        }
-        state.video20Ok = true;
-        document.getElementById('videoPrevEl').src = url;
-        document.getElementById('videoPrevWrap').style.display = 'block';
-      };
+      const vid = document.getElementById("videoPreview");
       vid.src = url;
+      vid.onloadedmetadata = function() {
+        if (vid.duration < 20) {
+          videoVerified = false;
+          document.getElementById("videoPreviewWrap").style.display = "none";
+          document.getElementById("submitVideoBtn").disabled = true;
+          showErr("❌ הסרטון קצר מדי (" + Math.floor(vid.duration) + " שניות). חובה לצלם סרטון של לפחות 20 שניות!");
+          e.target.value = "";
+        } else {
+          videoVerified = true;
+          hideErr();
+          document.getElementById("videoPreviewWrap").style.display = "block";
+          document.getElementById("submitVideoBtn").disabled = false;
+        }
+      };
     }
 
     function submitStation() {
-      const st = STATIONS[state.step];
-      const err = document.getElementById('stationError');
-      err.style.display = 'none';
+      const st = STATIONS[currentStation];
+      hideErr();
 
-      if (st.hasCountdown && !state.timerDone) {
-        err.textContent = '⏳ יש להמתין לסיום 3 דקות התצפית לפני שליחת התשובה.';
-        err.style.display = 'block';
-        return;
-      }
-      if (st.needPhoto && !state.photoOk) {
-        err.textContent = '📷 חובה לצלם תמונה תקינה של התצוגה לפני שממשיכים!';
-        err.style.display = 'block';
-        return;
-      }
-      if (st.needVideo20 && !state.video20Ok) {
-        err.textContent = '🎥 חובה לצלם סרטון וידאו באורך 20 שניות לפחות!';
-        err.style.display = 'block';
-        return;
-      }
-      if (st.options) {
-        if (state.selectedOpt === null) {
-          err.textContent = 'בחרו אחת מהתשובות לפני השליחה לפנחס.';
-          err.style.display = 'block';
-          return;
-        }
-        if (state.selectedOpt !== st.correctIdx) {
-          err.textContent = '❌ תשובה לא נכונה — צפו שוב בתצוגה ונסו שוב!';
-          err.style.display = 'block';
-          return;
-        }
-      }
-      if (st.openCheck) {
-        const val = (document.getElementById('openAnsInput').value || '').trim();
-        if (!val || !st.openCheck(val)) {
-          err.textContent = '❌ ' + st.wrongMsg;
-          err.style.display = 'block';
-          return;
-        }
-      }
-
-      if (state.step < 5) {
-        loadStation(state.step + 1);
+      if (st.isTimer3Min) {
+        if (!timerFinished) return showErr("⏳ המתינו לסיום 3 הדקות בשעון העצר לפני השליחה.");
+        const ans = (document.getElementById("openTextAnswer").value || "").trim();
+        if (!ans.includes("יותר")) return showErr("🦈 הסתכלו שוב בתצוגה! נסו שוב!");
+      } else if (st.needVideo20) {
+        if (!videoVerified) return showErr("🎥 יש לצלם סרטון של לפחות 20 שניות כדי להמשיך.");
       } else {
-        window.location.href = `part2.html?team=${encodeURIComponent(state.teamName)}&step=6`;
+        if (st.options) {
+          if (selectedOption === null) return showErr("בחרו תשובה לפני השליחה.");
+          if (selectedOption !== st.correctIdx) return showErr("❌ תשובה לא נכונה – צפו שוב או בדקו בתצוגה ונסו שוב!");
+        }
+        if (st.isKinneretText) {
+          const ans = (document.getElementById("openTextAnswer").value || "").trim();
+          const valid = ["כנרת", "כינרת", "הכנרת", "הכינרת", "ים כנרת", "ים כינרת", "ים הכנרת", "ים הכינרת"];
+          if (!valid.includes(ans)) return showErr("❌ נסו שוב! כתבו את שם האגם המפורסם בצפון הארץ.");
+        }
+        if (st.needPhoto && !photoVerified) {
+          return showErr("📷 חובה לצלם ולהעלות תמונה מאומתת של דגי השושנון לפני המעבר הלאה!");
+        }
+      }
+
+      if (currentStation < 5) {
+        loadStation(currentStation + 1);
+      } else {
+        localStorage.setItem("aq_step", "6");
+        window.location.href = "part2.html?team=" + encodeURIComponent(teamName) + "&st=6";
       }
     }
 
-    function syncSheet(action, stepNum) {
-      const url = `${SHEET_URL}?action=${action}&team=${encodeURIComponent(state.teamName)}&step=${stepNum || state.step}`;
-      fetch(url).then(r => r.json()).then(res => {
-        if (!res || !res.teams) return;
-        const sorted = [...res.teams].sort((a, b) => b.step - a.step);
-        const rowsHtml = sorted.map(t => {
-          const isMe = t.team === state.teamName;
-          const status = t.step >= 10 ? '🏆 סיימו!' : `תחנה ${t.step} / 9`;
-          return `<div class="board-row ${isMe ? 'me' : ''}"><span>${isMe ? '👉 ' : ''}${t.team}</span><span>${status}</span></div>`;
-        }).join('') || 'אין קבוצות פעילות עדיין';
-        document.getElementById('stationBoardRows').innerHTML = rowsHtml;
-        document.getElementById('adminTeamsList').innerHTML = rowsHtml;
+    function showErr(msg) {
+      const el = document.getElementById("stationError");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+    function hideErr() { document.getElementById("stationError").style.display = "none"; }
+
+    function syncSheet(action, step) {
+      let url = SHEET_URL + "?action=" + encodeURIComponent(action) + "&team=" + encodeURIComponent(teamName);
+      if (step) url += "&step=" + encodeURIComponent(step);
+      fetch(url).then(r => r.json()).then(data => {
+        if (data && data.teams) renderBoards(data.teams);
       }).catch(() => {});
     }
 
-    let logoTaps = 0, tapTimer = null;
+    function renderBoards(teams) {
+      const sorted = teams.slice().sort((a, b) => b.step - a.step);
+      let html = "";
+      sorted.forEach(t => {
+        const isMe = t.team === teamName;
+        const status = t.step >= 10 ? "🏆 סיימו!" : "תחנה " + t.step + " / 9";
+        html += '<div class="board-row ' + (isMe ? "me" : "") + '"><span>' + t.team + '</span><span>' + status + '</span></div>';
+      });
+      document.getElementById("stationBoardRows").innerHTML = html || "אין קבוצות פעילות עדיין";
+      const adminList = document.getElementById("adminTeamsList");
+      if (adminList) adminList.innerHTML = html || "אין קבוצות";
+    }
+
     function handleLogoTap() {
       logoTaps++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { logoTaps = 0; }, 1600);
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 1800);
       if (logoTaps >= 5) {
         logoTaps = 0;
-        document.getElementById('adminCodeInput').value = '';
-        document.getElementById('adminError').style.display = 'none';
-        document.getElementById('adminLoginView').classList.remove('hidden');
-        document.getElementById('adminControlsView').classList.add('hidden');
-        document.getElementById('adminModalOverlay').classList.remove('hidden');
+        document.getElementById("adminCodeInput").value = "";
+        document.getElementById("adminLoginView").classList.remove("hidden");
+        document.getElementById("adminControlsView").classList.add("hidden");
+        document.getElementById("adminError").style.display = "none";
+        document.getElementById("adminModalOverlay").classList.remove("hidden");
       }
     }
     function verifyAdminCode() {
-      const inp = document.getElementById('adminCodeInput');
-      const code = inp.value.trim();
-      inp.value = '';
-      if (code === '1919') {
-        document.getElementById('adminLoginView').classList.add('hidden');
-        document.getElementById('adminControlsView').classList.remove('hidden');
-        syncSheet('get');
+      const inp = document.getElementById("adminCodeInput");
+      const val = inp.value.trim();
+      inp.value = "";
+      if (val === ADMIN_CODE) {
+        document.getElementById("adminLoginView").classList.add("hidden");
+        document.getElementById("adminControlsView").classList.remove("hidden");
+        syncSheet("get");
       } else {
-        document.getElementById('adminError').style.display = 'block';
+        document.getElementById("adminError").style.display = "block";
       }
     }
     function closeAdminModal() {
-      document.getElementById('adminCodeInput').value = '';
-      document.getElementById('adminModalOverlay').classList.add('hidden');
+      document.getElementById("adminCodeInput").value = "";
+      document.getElementById("adminModalOverlay").classList.add("hidden");
     }
     function adminUnlockCurrent() {
-      closeAdminModal();
-      if (!state.videoDone) unlockVideoBtn();
-      else if (!state.taskOpen) openStationTask();
-      else if (STATIONS[state.step].hasCountdown && !state.timerDone) {
-        clearInterval(countdownInt);
-        state.timerDone = true;
-        document.getElementById('timerDisplay').textContent = '00:00';
-        document.getElementById('qLockWrap').classList.add('unlocked');
+      unlockTaskButton();
+      if (!taskOpen) openStationTask();
+      if (currentStation === 3) {
+        clearInterval(timerInterval);
+        timerFinished = true;
+        const wrap = document.getElementById("timerQuestionWrap");
+        if (wrap) wrap.classList.add("unlocked");
       }
-    }
-    function adminJump(target) {
       closeAdminModal();
-      if (target <= 5) loadStation(target);
-      else window.location.href = `part2.html?team=${encodeURIComponent(state.teamName)}&step=${target}`;
     }
-
-    function askResetConfirm() { document.getElementById('resetConfirmModal').classList.remove('hidden'); }
-    function closeResetConfirm() { document.getElementById('resetConfirmModal').classList.add('hidden'); }
+    function adminJump(st) {
+      closeAdminModal();
+      if (st <= 5) loadStation(st);
+      else window.location.href = "part2.html?team=" + encodeURIComponent(teamName) + "&st=" + st;
+    }
+    function adminResetSheetAll() {
+      if (confirm("לאפס את כל הקבוצות בטבלת Google Sheets?")) syncSheet("resetAll");
+    }
+    function askResetConfirm() { document.getElementById("resetConfirmModal").classList.remove("hidden"); }
+    function closeResetConfirm() { document.getElementById("resetConfirmModal").classList.add("hidden"); }
     function confirmResetYes() {
-      try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
-      window.location.href = 'index.html';
+      localStorage.clear();
+      window.location.href = "index.html";
     }
 
-    (function initBubbles() {
-      const oc = document.getElementById('ambientOcean');
-      for (let i = 0; i < 16; i++) {
-        const b = document.createElement('div');
-        b.className = 'bg-bubble';
-        const sz = 8 + Math.random() * 18;
-        b.style.width = sz + 'px'; b.style.height = sz + 'px';
-        b.style.left = Math.random() * 100 + '%';
-        b.style.animationDuration = (7 + Math.random() * 9) + 's';
-        b.style.animationDelay = (Math.random() * 6) + 's';
-        oc.appendChild(b);
-      }
-    })();
-
-    setInterval(() => syncSheet('get'), 12000);
-    setTimeout(() => { if (!ytPlayer) loadStation(state.step); }, 1200);
+    initAmbient();
+    setInterval(() => syncSheet("get"), 15000);
   </script>
+  <script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
