@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>המירוץ לאקווריום - תחנות 6-9 וסיום</title>
+  <title>המירוץ לאקווריום - חלק 2 (תחנות 6-9)</title>
   <style>
     :root {
       --ocean-deep: #041e36;
@@ -32,25 +32,33 @@
     .ambient-ocean { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .side-wave {
       position: absolute; top: 0; bottom: 0; width: 95px;
-      background: linear-gradient(180deg, rgba(0,180,216,0.2), rgba(144,224,239,0.03), rgba(0,180,216,0.18));
+      background: linear-gradient(180deg, rgba(0,180,216,0.2), rgba(144,224,239,0.04), rgba(0,180,216,0.18));
       filter: blur(12px);
       animation: sidePulse 4.5s ease-in-out infinite alternate;
     }
-    .side-wave.left { left: -20px; }
-    .side-wave.right { right: -20px; animation-delay: 2.2s; }
-    @keyframes sidePulse { 0% { opacity: 0.4; transform: scaleY(1); } 100% { opacity: 0.95; transform: scaleY(1.07); } }
+    .side-wave.left { left: -18px; }
+    .side-wave.right { right: -18px; animation-delay: 2.2s; }
+    @keyframes sidePulse { 0% { opacity: 0.45; transform: scaleY(1); } 100% { opacity: 0.98; transform: scaleY(1.08); } }
     .bg-bubble {
       position: absolute; bottom: -30px;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(144,224,239,0.12));
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.48), rgba(144,224,239,0.1));
       border-radius: 50%;
       animation: rise linear infinite;
     }
     @keyframes rise {
-      0% { transform: translateY(0) scale(0.85); opacity: 0; }
-      20% { opacity: 0.75; }
+      0% { transform: translateY(0) scale(0.9); opacity: 0; }
+      20% { opacity: 0.8; }
       100% { transform: translateY(-108vh) scale(1.25); opacity: 0; }
     }
-    #fireworksCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; }
+    #fireworksCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
+    .confetti-piece {
+      position: fixed; top: -30px; z-index: 61; pointer-events: none; font-size: 22px;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(108vh) rotate(720deg); opacity: 0.85; }
+    }
     .app-container { width: 100%; max-width: 480px; z-index: 2; display: flex; flex-direction: column; gap: 12px; }
     .header-card {
       background: rgba(255,255,255,0.96);
@@ -63,48 +71,68 @@
       border-bottom: 4px solid var(--gold-race);
     }
     .brand-group { display: flex; align-items: center; gap: 10px; }
-    .logo-wrap { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; cursor: pointer; flex-shrink: 0; border: 2px solid #bae6fd; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .logo-wrap { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; cursor: pointer; flex-shrink: 0; border: 2px solid #bae6fd; background: #fff; display: flex; align-items: center; justify-content: center; }
     .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-titles h1 { font-size: 1.1rem; font-weight: 800; color: var(--ocean-mid); }
-    .brand-titles span { font-size: 0.75rem; color: var(--ocean-bright); font-weight: 600; display: block; }
+    .brand-titles h1 { font-size: 1.12rem; font-weight: 800; color: var(--ocean-mid); }
+    .brand-titles span { font-size: 0.76rem; color: var(--ocean-bright); font-weight: 600; display: block; }
     .team-badge { background: #e0f4ff; color: var(--ocean-mid); padding: 6px 10px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; max-width: 125px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #bae6fd; }
     .progress-wrapper { background: rgba(255,255,255,0.16); backdrop-filter: blur(6px); border-radius: 14px; padding: 9px 14px; color: #fff; }
     .progress-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; }
     .progress-track { height: 8px; background: rgba(255,255,255,0.25); border-radius: 99px; overflow: hidden; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--aqua-accent), var(--gold-race)); width: 55%; transition: width 0.4s ease; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--aqua-accent), var(--gold-race)); width: 0%; transition: width 0.4s ease; }
     .main-card { background: var(--surface-white); border-radius: 24px; padding: 20px 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.32); animation: fadeIn 0.3s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .badge-pill { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1a1200; font-weight: 800; font-size: 0.8rem; padding: 5px 12px; border-radius: 99px; margin-bottom: 10px; }
-    h2 { font-size: 1.25rem; color: var(--ocean-deep); margin-bottom: 8px; line-height: 1.3; }
-    p.desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
-    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 14px; font-size: 0.96rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s; }
+    h2 { font-size: 1.26rem; color: var(--ocean-deep); margin-bottom: 8px; line-height: 1.3; }
+    p.desc { font-size: 0.93rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: var(--ocean-mid); }
+    input[type="text"], input[type="password"] { width: 100%; padding: 13px 15px; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 1rem; outline: none; background: #f8fafc; }
+    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 14px; font-size: 0.98rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s; }
     .btn:active:not(:disabled) { transform: scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, var(--ocean-bright), var(--ocean-mid)); color: #fff; }
     .btn-gold { background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1f1400; }
-    .btn-secondary { background: #e2e8f0; color: var(--text-dark); font-size: 0.86rem; padding: 10px 14px; }
+    .btn-secondary { background: #e2e8f0; color: var(--text-dark); font-size: 0.88rem; padding: 10px 14px; }
     .btn-danger { background: #ef4444; color: #fff; }
     .btn-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
-    .mini-pinhas { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid #fff; flex-shrink: 0; }
+    .pinhas-mini { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1.5px solid #fff; flex-shrink: 0; }
     .media-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #03192e; margin-bottom: 12px; border: 2px solid #bae6fd; }
     #videoContainer, #videoContainer iframe, #aquariumStage { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
     .video-shield { position: absolute; inset: 0; z-index: 3; cursor: pointer; }
     .video-lock-notice { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 9px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; text-align: center; }
     .aquarium-scene { width: 100%; height: 100%; position: relative; overflow: hidden; }
-    .scene-reef-sharks { background: linear-gradient(180deg, #031120, #051c33 65%, #020912); }
+    .scene-reef-sharks { background: linear-gradient(180deg, #031324, #062542 65%, #020c17); }
     .scene-coral-hide { background: linear-gradient(180deg, #006d77, #023e8a 70%, #03045e); }
-    .scene-uv { background: radial-gradient(circle at 50% 25%, #1e0844, #09021a 75%, #020008); }
-    .seabed { position: absolute; bottom: 0; left: 0; right: 0; height: 22px; background: linear-gradient(180deg, #1e3a52, #0f2336); border-top-left-radius: 50% 10px; border-top-right-radius: 50% 10px; }
+    .scene-uv { background: radial-gradient(circle at 50% 25%, #1e0845, #0a021c 75%, #03000a); }
+    .seabed { position: absolute; bottom: 0; left: 0; right: 0; height: 24px; background: linear-gradient(180deg, #1e3a52, #0f2336); border-top-left-radius: 50% 10px; border-top-right-radius: 50% 10px; }
     .swim-right { position: absolute; animation: swimRight linear infinite; }
     .swim-left { position: absolute; animation: swimLeft linear infinite; }
-    @keyframes swimRight { 0% { left: -140px; } 100% { left: calc(100% + 140px); } }
-    @keyframes swimLeft { 0% { right: -140px; } 100% { right: calc(100% + 140px); } }
+    @keyframes swimRight { 0% { left: -170px; } 100% { left: calc(100% + 170px); } }
+    @keyframes swimLeft { 0% { right: -170px; } 100% { right: calc(100% + 170px); } }
     .reef-fish-hide { position: absolute; animation: hideAndSeek 6s ease-in-out infinite; }
-    @keyframes hideAndSeek { 0%, 100% { transform: translate(0,0) scale(1); opacity: 1; } 45%, 60% { transform: translate(var(--hx), var(--hy)) scale(0.2); opacity: 0; } }
-    .uv-beam { position: absolute; top: -15%; width: 145px; height: 145%; background: linear-gradient(180deg, rgba(216,180,254,0.85), rgba(168,85,247,0.38) 60%, transparent); clip-path: polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%); filter: blur(3px); animation: uvSweep 4.5s ease-in-out infinite alternate; pointer-events: none; z-index: 3; }
-    @keyframes uvSweep { 0% { left: 2%; transform: rotate(-16deg); } 100% { left: 54%; transform: rotate(16deg); } }
-    .uv-coral { position: absolute; bottom: 18px; animation: uvGlowPulse 4.5s ease-in-out infinite alternate; }
-    @keyframes uvGlowPulse { 0% { filter: brightness(0.4); } 50% { filter: brightness(2.1) drop-shadow(0 0 14px var(--glow)); } 100% { filter: brightness(0.45); } }
+    @keyframes hideAndSeek { 0%, 100% { transform: translate(0,0) scale(1); opacity: 1; } 45%, 60% { transform: translate(var(--hx), var(--hy)) scale(0.25); opacity: 0; } }
+    .uv-flashlight-head {
+      position: absolute; top: 4px; width: 34px; height: 18px; background: #1e293b; border: 2px solid #a855f7; border-radius: 6px; z-index: 5;
+      animation: uvHeadMove 5.5s ease-in-out infinite alternate;
+    }
+    @keyframes uvHeadMove { 0% { left: 16%; transform: rotate(-18deg); } 100% { left: 74%; transform: rotate(18deg); } }
+    .uv-beam {
+      position: absolute; top: 14px; width: 150px; height: 110%;
+      background: linear-gradient(180deg, rgba(192,132,252,0.82), rgba(147,51,234,0.34) 65%, transparent);
+      clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+      filter: blur(3px);
+      animation: uvBeamSweep 5.5s ease-in-out infinite alternate;
+      pointer-events: none; z-index: 4;
+    }
+    @keyframes uvBeamSweep { 0% { left: 2%; transform: rotate(-18deg); } 100% { left: 56%; transform: rotate(18deg); } }
+    .uv-coral { position: absolute; bottom: 18px; z-index: 2; }
+    .uv-c1 { left: 10%; animation: uvGlow1 5.5s ease-in-out infinite alternate; }
+    .uv-c2 { left: 36%; animation: uvGlow2 5.5s ease-in-out infinite alternate; }
+    .uv-c3 { left: 62%; animation: uvGlow3 5.5s ease-in-out infinite alternate; }
+    @keyframes uvGlow1 { 0%, 35% { filter: brightness(1.9) drop-shadow(0 0 14px #f43f5e); } 60%, 100% { filter: brightness(0.32); } }
+    @keyframes uvGlow2 { 0%, 20% { filter: brightness(0.32); } 40%, 65% { filter: brightness(1.95) drop-shadow(0 0 14px #22d3ee); } 85%, 100% { filter: brightness(0.32); } }
+    @keyframes uvGlow3 { 0%, 60% { filter: brightness(0.32); } 78%, 100% { filter: brightness(1.95) drop-shadow(0 0 14px #a3e635); } }
     .options-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
     .option-btn { width: 100%; text-align: right; padding: 12px 14px; background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 0.94rem; font-weight: 700; color: var(--text-dark); cursor: pointer; }
     .option-btn.selected { border-color: var(--ocean-bright); background: #bae6fd; }
@@ -112,32 +140,26 @@
     .photo-preview-wrap { display: none; margin-top: 10px; border-radius: 12px; overflow: hidden; border: 3px solid var(--success); }
     .photo-preview-wrap img { width: 100%; max-height: 200px; object-fit: cover; display: block; background: #000; }
     .photo-verified-tag { background: var(--success); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 5px; text-align: center; }
-    .stopwatch-card { background: linear-gradient(135deg, #041e36, #0a365c); color: #fff; border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 12px; border: 2px solid var(--aqua-accent); }
-    .pulse-instruction { display: inline-block; font-size: 0.98rem; font-weight: 800; color: var(--gold-race); padding: 4px 12px; border-radius: 99px; background: rgba(255,183,3,0.16); margin-bottom: 6px; animation: pulseGlow 1.4s infinite alternate; }
-    @keyframes pulseGlow { 0% { opacity: 1; } 100% { opacity: 0.5; } }
-    .timer-digits { font-size: 2.3rem; font-weight: 900; font-variant-numeric: tabular-nums; }
-    .locked-question-box { opacity: 0.5; pointer-events: none; margin-top: 10px; }
-    .locked-question-box.unlocked { opacity: 1; pointer-events: auto; }
-    input[type="text"], input[type="password"] { width: 100%; padding: 13px 15px; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 1rem; outline: none; background: #f8fafc; margin-bottom: 10px; }
+    .sub-question-card { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 13px; margin-bottom: 12px; }
     .feedback-box { padding: 11px 13px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; margin-top: 10px; display: none; }
     .feedback-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .pinhas-finish-box { display: flex; flex-direction: column; align-items: center; background: linear-gradient(180deg, #e0f7fa, #f0f9ff); border: 2px solid #7dd3fc; border-radius: 20px; padding: 14px; margin: 12px 0; }
-    .speech-bubble { position: relative; background: #fff; border: 2px solid var(--ocean-bright); border-radius: 18px; padding: 10px 16px; font-size: 1.15rem; font-weight: 900; color: var(--ocean-deep); margin-bottom: 12px; }
-    .speech-bubble::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); border-width: 10px 10px 0; border-style: solid; border-color: var(--ocean-bright) transparent transparent; }
-    .pinhas-photo-anim { width: 145px; height: 175px; object-fit: cover; border-radius: 22px; border: 3px solid #38bdf8; box-shadow: 0 10px 24px rgba(0,119,182,0.3); animation: pinhasAlive 3.2s ease-in-out infinite alternate; }
-    @keyframes pinhasAlive { 0% { transform: translateY(0) scale(1) rotate(-1.5deg); } 100% { transform: translateY(-7px) scale(1.03) rotate(1.5deg); } }
-    .glow-finish-title { font-size: 1.55rem; font-weight: 900; color: var(--ocean-deep); text-shadow: 0 0 14px rgba(255,183,3,0.8); margin: 8px 0; }
-    .rank-banner { background: linear-gradient(135deg, #fef08a, #fde047); border: 2px solid #eab308; color: #713f12; padding: 12px; border-radius: 16px; font-size: 1.15rem; font-weight: 900; margin: 10px 0; }
-    .uv-hint-box { background: #2e1065; color: #f3e8ff; border: 2px solid #a855f7; border-radius: 14px; padding: 12px; font-weight: 800; font-size: 0.95rem; margin: 10px 0; box-shadow: 0 0 18px rgba(168,85,247,0.45); }
-    .live-board { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 12px; margin-top: 14px; text-align: right; }
+    .live-board { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 12px; margin-top: 14px; }
     .live-board h4 { font-size: 0.9rem; color: var(--ocean-mid); margin-bottom: 8px; display: flex; justify-content: space-between; }
     .board-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem; }
     .board-row:last-child { border-bottom: none; }
     .board-row.me { background: #e0f2fe; border-radius: 8px; font-weight: 800; }
+    .rank-banner { background: linear-gradient(135deg, #fef08a, #fde047); border: 2px solid #eab308; color: #713f12; padding: 12px; border-radius: 16px; font-size: 1.15rem; font-weight: 900; margin: 12px 0; }
+    .glow-finish-title { font-size: 1.55rem; font-weight: 900; color: var(--ocean-deep); text-shadow: 0 0 14px rgba(255,183,3,0.75); margin: 8px 0; }
+    .uv-hint-box { background: #2e1065; color: #f3e8ff; border: 2px solid #a855f7; border-radius: 14px; padding: 12px; font-weight: 800; font-size: 0.95rem; margin: 10px 0; box-shadow: 0 0 18px rgba(168,85,247,0.45); }
+    .pinhas-finish-stage { display: flex; flex-direction: column; align-items: center; background: linear-gradient(180deg, #e0f7fa, #f0f9ff); border: 2px solid #7dd3fc; border-radius: 20px; padding: 14px; margin-top: 12px; }
+    .speech-bubble { position: relative; background: #fff; border: 2px solid var(--ocean-bright); border-radius: 18px; padding: 10px 16px; font-size: 1.1rem; font-weight: 800; color: var(--ocean-deep); margin-bottom: 12px; }
+    .speech-bubble::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); border-width: 10px 10px 0; border-style: solid; border-color: var(--ocean-bright) transparent transparent; }
+    .pinhas-bob { width: 150px; height: 150px; border-radius: 22px; object-fit: cover; border: 3px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.2); animation: pinhasSwim 2.8s ease-in-out infinite alternate; }
+    @keyframes pinhasSwim { 0% { transform: translateY(0px) rotate(-2deg) scale(1); } 100% { transform: translateY(-7px) rotate(2deg) scale(1.03); } }
     .admin-modal-overlay { position: fixed; inset: 0; background: rgba(2,16,30,0.84); z-index: 99; display: flex; align-items: center; justify-content: center; padding: 14px; }
     .admin-modal { background: #fff; border-radius: 22px; padding: 18px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; }
     .admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-    .hidden-reset-zone { text-align: center; margin-top: 26px; opacity: 0.25; }
+    .hidden-reset-zone { text-align: center; margin-top: 28px; opacity: 0.22; }
     .hidden-reset-zone button { background: none; border: none; color: #94a3b8; font-size: 0.7rem; cursor: pointer; }
     .hidden { display: none !important; }
   </style>
@@ -166,7 +188,7 @@
     <div class="progress-wrapper" id="progressWrapper">
       <div class="progress-top">
         <span id="progressLabel">תחנה 6 מתוך 9</span>
-        <span id="progressPercent">56%</span>
+        <span id="progressPercent">55%</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
@@ -209,12 +231,16 @@
       <div class="rank-banner" id="finishRankBanner">מחשב את המיקום שלכם...</div>
       <div class="uv-hint-box">🔦 האירו עם הפנסים שקיבלתם על תצוגת האלמוגים!</div>
 
-      <div class="pinhas-finish-box">
-        <div class="speech-bubble">כל הכבוד! 🎉</div>
-        <img src="pinhas.png" alt="פנחס התמנון" class="pinhas-photo-anim" />
+      <div class="media-stage" style="margin-top:12px;">
+        <div id="finishUvStage" style="width:100%; height:100%;"></div>
       </div>
 
-      <div class="live-board">
+      <div class="pinhas-finish-stage">
+        <div class="speech-bubble">כל הכבוד! 🎉</div>
+        <img src="pinhas.png" alt="פנחס התמנון" class="pinhas-bob" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="live-board" style="text-align:right;">
         <h4><span>🏆 דירוג המירוץ החי</span></h4>
         <div id="finishBoardRows"></div>
       </div>
@@ -240,7 +266,10 @@
     <div class="admin-modal">
       <h3 style="color:var(--ocean-deep); margin-bottom:8px;">🔐 לוח בקרה ומנהלים</h3>
       <div id="adminLoginView">
-        <input type="password" id="adminCodeInput" placeholder="קוד מנהל (1919)" inputmode="numeric" />
+        <div class="input-group">
+          <label for="adminCodeInput">הזינו קוד מנהל:</label>
+          <input type="password" id="adminCodeInput" placeholder="••••" inputmode="numeric" autocomplete="off" />
+        </div>
         <div class="btn-stack">
           <button class="btn btn-primary" onclick="verifyAdminCode()">כניסה</button>
           <button class="btn btn-secondary" onclick="closeAdminModal()">סגירה</button>
@@ -250,15 +279,15 @@
       <div id="adminControlsView" class="hidden">
         <p style="font-size:0.85rem; font-weight:700; color:var(--ocean-mid);">קפיצה מהירה לתחנה:</p>
         <div class="admin-grid">
-          <button class="btn btn-secondary" onclick="jumpToPart1(1)">תחנה 1</button>
-          <button class="btn btn-secondary" onclick="jumpToPart1(2)">תחנה 2</button>
-          <button class="btn btn-secondary" onclick="jumpToPart1(3)">תחנה 3</button>
-          <button class="btn btn-secondary" onclick="jumpToPart1(4)">תחנה 4</button>
-          <button class="btn btn-secondary" onclick="jumpToPart1(5)">תחנה 5</button>
-          <button class="btn btn-secondary" onclick="loadStation(6)">תחנה 6</button>
-          <button class="btn btn-secondary" onclick="loadStation(7)">תחנה 7</button>
-          <button class="btn btn-secondary" onclick="loadStation(8)">תחנה 8</button>
-          <button class="btn btn-secondary" onclick="loadStation(9)">תחנה 9</button>
+          <button class="btn btn-secondary" onclick="adminJump(1)">תחנה 1</button>
+          <button class="btn btn-secondary" onclick="adminJump(2)">תחנה 2</button>
+          <button class="btn btn-secondary" onclick="adminJump(3)">תחנה 3</button>
+          <button class="btn btn-secondary" onclick="adminJump(4)">תחנה 4</button>
+          <button class="btn btn-secondary" onclick="adminJump(5)">תחנה 5</button>
+          <button class="btn btn-secondary" onclick="adminJump(6)">תחנה 6</button>
+          <button class="btn btn-secondary" onclick="adminJump(7)">תחנה 7</button>
+          <button class="btn btn-secondary" onclick="adminJump(8)">תחנה 8</button>
+          <button class="btn btn-secondary" onclick="adminJump(9)">תחנה 9</button>
         </div>
         <div class="btn-stack">
           <button class="btn btn-gold" onclick="adminUnlockCurrent()">🔓 פתח נעילה נוכחית</button>
@@ -276,403 +305,404 @@
     </div>
   </div>
 
-  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzgJ5tqkQ1qPTBJQRpkl6WhotU1QP9d3R1LLU98O2ICY4uLTYBpdKMZNubof-MYhu_wHg/exec';
-    const urlParams = new URLSearchParams(window.location.search);
-    const paramTeam = urlParams.get('team');
-    const paramSt = parseInt(urlParams.get('st') || '0', 10);
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbzgJ5tqkQ1qPTBJQRpkl6WhotU1QP9d3R1LLU98O2ICY4uLTYBpdKMZNubof-MYhu_wHg/exec";
+    const ADMIN_CODE = "1919";
+    const params = new URLSearchParams(window.location.search);
+    let teamName = params.get("team") || localStorage.getItem("aq_team") || "צוות האקווריום";
+    localStorage.setItem("aq_team", teamName);
+    let currentStep = parseInt(params.get("step") || localStorage.getItem("aq_step") || "6", 10);
+    if (currentStep < 6) currentStep = 6;
+    let ytPlayer = null;
+    let ytReady = false;
+    let pendingVideoId = null;
+    let videoWatcher = null;
+    let selectedOption = null;
+    let photoVerified = false;
+    let logoTaps = 0;
+    let logoTapTimer = null;
+    let cachedTeams = [];
 
-    let state = {
-      team: (paramTeam && paramTeam.trim()) ? paramTeam.trim() : (localStorage.getItem('aq_team') || 'צוות החוקרים'),
-      step: (paramSt >= 6 && paramSt <= 10) ? paramSt : (parseInt(localStorage.getItem('aq_step') || '6', 10)),
-      admin: localStorage.getItem('aq_admin') === 'true'
-    };
-    if (state.step < 6) state.step = 6;
-    localStorage.setItem('aq_team', state.team);
-    localStorage.setItem('aq_step', String(state.step));
+    const pinhasIcon = `<img src="pinhas.png" class="pinhas-mini" onerror="this.style.display='none'" />`;
 
-    let player = null, ytReady = false, endTimer = null, swTimer = null;
-    let photoOk = false, selectedOpt = -1, teamsCache = [];
+    function svgBlacktip(scale = 1) {
+      return `<svg width="${135*scale}" height="${54*scale}" viewBox="0 0 150 60">
+        <path d="M18 32 Q48 16 95 24 Q122 28 142 32 Q122 38 95 40 Q48 44 18 32 Z" fill="#64748b"/>
+        <path d="M18 32 Q48 39 95 39 Q122 36 142 32 Q115 34 75 34 Q38 34 18 32 Z" fill="#e2e8f0"/>
+        <polygon points="68,21 82,4 89,23" fill="#64748b"/>
+        <polygon points="75,13 82,4 85,14" fill="#0f172a"/>
+        <polygon points="18,32 2,14 10,32 4,48" fill="#64748b"/>
+        <polygon points="8,21 2,14 6,23" fill="#0f172a"/>
+        <polygon points="82,38 94,52 98,37" fill="#64748b"/>
+        <polygon points="90,47 94,52 96,46" fill="#0f172a"/>
+        <circle cx="126" cy="30" r="2.2" fill="#0f172a"/>
+      </svg>`;
+    }
+
+    function svgZebraShark(scale = 1) {
+      return `<svg width="${150*scale}" height="${56*scale}" viewBox="0 0 170 60">
+        <path d="M8 34 Q35 30 70 23 Q105 18 145 26 Q160 30 165 35 Q145 41 105 41 Q65 40 8 34 Z" fill="#d9a05b"/>
+        <path d="M25 36 Q75 40 145 38 Q158 36 165 35 Q130 35 75 35 Z" fill="#fef3c7"/>
+        <path d="M8 34 L2,26 L4,36 Z" fill="#b47b38"/>
+        <polygon points="88,20 100,8 107,21" fill="#d9a05b"/>
+        <polygon points="110,39 122,52 126,38" fill="#d9a05b"/>
+        <circle cx="95" cy="26" r="2.2" fill="#451a03"/><circle cx="106" cy="24" r="2.5" fill="#451a03"/>
+        <circle cx="118" cy="26" r="2.2" fill="#451a03"/><circle cx="130" cy="28" r="2.4" fill="#451a03"/>
+        <circle cx="82" cy="29" r="2.2" fill="#451a03"/><circle cx="70" cy="31" r="2" fill="#451a03"/>
+        <circle cx="56" cy="32" r="2" fill="#451a03"/><circle cx="151" cy="31" r="2" fill="#0f172a"/>
+      </svg>`;
+    }
+
+    function buildUvCoralScene() {
+      return `<div class="aquarium-scene scene-uv">
+        <div class="uv-flashlight-head"></div>
+        <div class="uv-beam"></div>
+        <div class="uv-coral uv-c1">
+          <svg width="86" height="72" viewBox="0 0 90 75">
+            <path d="M45 72 L45 35 M45 50 L25 26 M45 45 L66 22 M33 36 L20 42 M57 34 L72 40" stroke="#fb7185" stroke-width="9" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="uv-coral uv-c2">
+          <svg width="92" height="68" viewBox="0 0 95 70">
+            <path d="M15 68 Q22 25 48 25 Q74 25 80 68 Z" fill="#06b6d4"/>
+            <path d="M24 55 Q48 38 72 55 M30 42 Q48 30 66 42" stroke="#cffafe" stroke-width="3.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="uv-coral uv-c3">
+          <svg width="86" height="72" viewBox="0 0 90 75">
+            <path d="M35 72 L30 22 M45 72 L45 16 M55 72 L62 24 M25 72 L18 34 M65 72 L74 36" stroke="#84cc16" stroke-width="8" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="seabed"></div>
+      </div>`;
+    }
 
     const STATIONS = {
       6: {
-        badge: 'תחנה 6 מתוך 9 • מעבר לתצוגה עם 5 כרישים',
-        title: '🦈 צילום בתצוגה עם 5 כרישים',
-        desc: 'צפו בסרטון. בסיומו תיפתח משימת צילום של התצוגה עם 5 כרישים.',
-        videoId: 'I5dj-ZEdEh0',
-        btnText: '📸 פתיחת משימת הצילום',
-        type: 'photo',
-        camLabel: 'צלמו את התצוגה עם 5 כרישים',
-        submitLabel: 'שלחו את התמונה לפנחס! 🐙',
-        scene: 'sharks5'
+        badge: "תחנה 6 מתוך 9 • מעבר לתצוגה עם 5 כרישים",
+        title: "הכירו את 5 הכרישים שבתצוגה",
+        desc: "צפו בסרטון המלא כדי לפתוח את משימת הזיהוי ואימות המיקום.",
+        videoId: "fC6-pT9S7M4",
+        openBtn: "🦈 פתחו את משימת הכרישים",
+        sceneHtml: () => `<div class="aquarium-scene scene-reef-sharks">
+          <div class="swim-right" style="top:14%; animation-duration:9s;">${svgBlacktip(0.95)}</div>
+          <div class="swim-left" style="top:34%; animation-duration:11s; animation-delay:1.5s;">${svgBlacktip(0.85)}</div>
+          <div class="swim-right" style="top:54%; animation-duration:10.5s; animation-delay:3s;">${svgBlacktip(0.9)}</div>
+          <div class="swim-left" style="top:68%; animation-duration:13s;">${svgZebraShark(0.95)}</div>
+          <div class="swim-right" style="top:76%; animation-duration:14s; animation-delay:2.5s;">${svgZebraShark(0.9)}</div>
+          <div class="seabed"></div>
+        </div>`,
+        renderTask: () => `
+          <div class="sub-question-card">
+            <div class="input-group" style="margin-bottom:0;">
+              <label for="jellyInput">📍 שאלת אימות מיקום – הסתכלו סביבכם: מרכז רבייה של איזה בעל חיים נמצא קרוב אליכם?</label>
+              <input type="text" id="jellyInput" placeholder="הקלידו את שם בעל החיים..." />
+            </div>
+          </div>
+          <div class="sub-question-card" style="margin-bottom:0;">
+            <p style="font-weight:800; font-size:0.95rem; margin-bottom:8px;">🦈 כמה כרישים שוחים בתצוגה שלפניכם?</p>
+            <div class="options-list" style="margin-bottom:0;">
+              <button class="option-btn" onclick="selectOpt(this, 0)">2 כרישים בלבד</button>
+              <button class="option-btn" onclick="selectOpt(this, 1)">5 כרישים (3 שחור-סנפירים ו-2 זנבתן מנומר)</button>
+              <button class="option-btn" onclick="selectOpt(this, 2)">12 כרישים</button>
+            </div>
+          </div>
+          <div class="btn-stack">
+            <button class="btn btn-gold" onclick="submitSt6()">${pinhasIcon} שליחת התשובות לפנחס ➡️</button>
+          </div>`
       },
       7: {
-        badge: 'תחנה 7 מתוך 9 • שונית האלמוגים',
-        title: '🪸 ספירת הדגים המסתתרים באלמוג',
-        desc: 'צפו בסרטון. בסיומו יופיע סטופר של 30 שניות לספירת הדגים!',
-        videoId: 'iazqz5Bta6A',
-        btnText: '⏱️ פתיחת סטופר ספירת הדגים',
-        type: 'stopwatch_count',
-        scene: 'coral_hide'
+        badge: "תחנה 7 מתוך 9 • שונית האלמוגים",
+        title: "סופרים את הדגים המסתתרים באלמוג",
+        desc: "צפו בסרטון המלא כדי לגלות כמה דגים מסתתרים בתוך האלמוג.",
+        videoId: "f124124124",
+        openBtn: "🐠 פתחו את משימת הספירה",
+        sceneHtml: () => `<div class="aquarium-scene scene-coral-hide">
+          <svg style="position:absolute; bottom:18px; left:34%; z-index:3;" width="130" height="90" viewBox="0 0 130 90">
+            <path d="M65 88 L65 35 M65 60 L30 25 M65 55 L100 22 M45 45 L20 50 M85 45 L110 50" stroke="#f97316" stroke-width="11" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div class="reef-fish-hide" style="top:25%; left:22%; --hx:55px; --hy:28px;"><svg width="36" height="20" viewBox="0 0 40 22"><ellipse cx="22" cy="11" rx="14" ry="8" fill="#fde047"/><polygon points="8,11 0,4 0,18" fill="#facc15"/></svg></div>
+          <div class="reef-fish-hide" style="top:30%; left:64%; --hx:-55px; --hy:24px; animation-delay:0.8s;"><svg width="36" height="20" viewBox="0 0 40 22"><ellipse cx="18" cy="11" rx="14" ry="8" fill="#38bdf8"/><polygon points="32,11 40,4 40,18" fill="#0284c7"/></svg></div>
+          <div class="reef-fish-hide" style="top:52%; left:26%; --hx:50px; --hy:10px; animation-delay:1.6s;"><svg width="34" height="18" viewBox="0 0 40 22"><ellipse cx="22" cy="11" rx="14" ry="8" fill="#fb7185"/><polygon points="8,11 0,4 0,18" fill="#e11d48"/></svg></div>
+          <div class="seabed"></div>
+        </div>`,
+        renderTask: () => `
+          <p style="font-weight:800; font-size:0.95rem; margin-bottom:8px;">כמה דגים הסתתרו בתוך האלמוג בסרטון?</p>
+          <div class="options-list">
+            <button class="option-btn" onclick="selectOpt(this, 0)">דג 1</button>
+            <button class="option-btn" onclick="selectOpt(this, 1)">3 דגים</button>
+            <button class="option-btn" onclick="selectOpt(this, 2)">9 דגים</button>
+            <button class="option-btn" onclick="selectOpt(this, 3)">15 דגים</button>
+          </div>
+          <button class="btn btn-gold" onclick="submitMcq(2, 'נסו שוב! ספרו היטב את הדגים שנכנסים לאלמוג.')">${pinhasIcon} שליחת התשובה לפנחס ➡️</button>`
       },
       8: {
-        badge: 'תחנה 8 מתוך 9 • תצוגת האלמוגים',
-        title: '🪸 חידת האלמוג הזוהר',
-        desc: 'צפו בסרטון. בסיומו צלמו את אקווריום האלמוגים החשוך וענו על השאלה!',
-        videoId: 'u6GG8VP50qg',
-        btnText: '📸 פתיחת משימת האלמוגים',
-        type: 'photo_mcq',
-        camLabel: 'צלמו את אקווריום האלמוגים החשוך',
-        question: 'מי מהבאים הוא בעל חיים?',
-        options: ['חסה', 'מספריים', 'אלמוג', 'משרוקית'],
-        correct: 2,
-        submitLabel: 'שלחו את התמונה והתשובה לפנחס! 🐙',
-        scene: 'coral_hide'
+        badge: "תחנה 8 מתוך 9 • עולם האלמוגים החשוך",
+        title: "צילום אלמוגים ושאלת הידע",
+        desc: "צפו בסרטון המלא כדי לפתוח את המצלמה ואת השאלה.",
+        videoId: "u6GG8VP50qg",
+        openBtn: "📸 פתחו את משימת האלמוגים",
+        sceneHtml: () => buildUvCoralScene(),
+        renderTask: () => `
+          <div class="camera-box">
+            <p style="font-weight:800; font-size:0.92rem; margin-bottom:8px;">📸 צלמו את האקווריום החשוך עם האלמוגים</p>
+            <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden" onchange="verifyAquariumPhoto(this)" />
+            <button class="btn btn-primary" onclick="document.getElementById('photoInput').click()">📷 פתיחת מצלמה לצילום אלמוגים</button>
+            <div class="photo-preview-wrap" id="photoPreviewWrap">
+              <img id="photoPreviewImg" alt="תצוגת אלמוגים" />
+              <div class="photo-verified-tag">✅ צילום האלמוגים אומת בהצלחה!</div>
+            </div>
+          </div>
+          <p style="font-weight:800; font-size:0.95rem; margin-bottom:8px;">מי מהבאים הוא בעל חיים?</p>
+          <div class="options-list">
+            <button class="option-btn" onclick="selectOpt(this, 0)">חסה</button>
+            <button class="option-btn" onclick="selectOpt(this, 1)">מספריים</button>
+            <button class="option-btn" onclick="selectOpt(this, 2)">אלמוג</button>
+            <button class="option-btn" onclick="selectOpt(this, 3)">משרוקית</button>
+          </div>
+          <button class="btn btn-gold" onclick="submitSt8()">${pinhasIcon} שליחת התמונה והתשובה לפנחס ➡️</button>`
       },
       9: {
-        badge: 'תחנה 9 מתוך 9 • קו הסיום!',
-        title: '🔦 סוד האלמוגים וקו הסיום',
-        desc: 'צפו בסרטון הסיום! מיד בסיומו מחכה לכם הפתעת סיום זוהרת.',
-        videoId: 'MIkgEBRPDRU',
-        btnText: '🎉 סיום המירוץ והדלקת הפנסים!',
-        type: 'finish_uv',
-        scene: 'uv_reef'
+        badge: "תחנה 9 מתוך 9 • התחנה האחרונה!",
+        title: "סוד האור האולטרה-סגול (UV)",
+        desc: "צפו בסרטון הסיום כדי לגלות את הפתעת האלמוגים הזוהרים!",
+        videoId: "MIkgEBRPDRU",
+        openBtn: "🔦 גלו את הפתעת ה-UV!",
+        sceneHtml: () => buildUvCoralScene(),
+        renderTask: () => `
+          <div class="uv-hint-box" style="text-align:center;">
+            🔦 הביטו בהנפשה למעלה: אור ה-UV הסגול גורם לאלמוגים להחזיר אור ניאון זוהר!
+          </div>
+          <button class="btn btn-gold" onclick="completeRace()">${pinhasIcon} סיימו את המירוץ וקבלו את הדירוג! 🏆</button>`
       }
     };
 
-    function initBubbles() {
-      const box = document.getElementById('ambientOcean');
+    (function initAmbient() {
+      const box = document.getElementById("ambientOcean");
       for (let i = 0; i < 16; i++) {
-        const b = document.createElement('div');
-        b.className = 'bg-bubble';
-        const s = 6 + Math.random() * 14;
-        b.style.width = s + 'px'; b.style.height = s + 'px';
-        b.style.left = (Math.random() * 100) + '%';
-        b.style.animationDuration = (6 + Math.random() * 8) + 's';
-        b.style.animationDelay = (Math.random() * 5) + 's';
+        const b = document.createElement("div");
+        b.className = "bg-bubble";
+        const s = 6 + (i % 5) * 4;
+        b.style.width = s + "px";
+        b.style.height = s + "px";
+        b.style.left = ((i * 19) % 96) + "%";
+        b.style.animationDuration = (6 + (i % 6)) + "s";
+        b.style.animationDelay = (i * 0.45) + "s";
         box.appendChild(b);
       }
-    }
+    })();
 
-    function onYouTubeIframeAPIReady() { ytReady = true; }
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
 
-    function createYT(vid) {
-      clearInterval(endTimer);
-      const vc = document.getElementById('videoContainer');
-      const aq = document.getElementById('aquariumStage');
-      aq.classList.add('hidden');
-      vc.classList.remove('hidden');
-      vc.innerHTML = '<div class="video-shield" onclick="togglePlay()"></div><div id="ytPlayerMount"></div>';
-
-      if (!ytReady || typeof YT === 'undefined') {
-        setTimeout(() => createYT(vid), 300);
-        return;
-      }
-      player = new YT.Player('ytPlayerMount', {
-        videoId: vid,
-        playerVars: { autoplay: 1, controls: 0, disablekb: 1, rel: 0, playsinline: 1, modestbranding: 1 },
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player("ytPlayerMount", {
+        videoId: pendingVideoId || STATIONS[currentStep].videoId,
+        playerVars: { controls: 0, disablekb: 1, rel: 0, playsinline: 1, modestbranding: 1 },
         events: {
-          onReady: (e) => {
-            e.target.playVideo();
-            endTimer = setInterval(() => {
-              if (!player || typeof player.getDuration !== 'function') return;
-              const d = player.getDuration(), c = player.getCurrentTime();
-              if (d > 0 && d - c <= 1.2) { clearInterval(endTimer); unlockVideoBtn(); }
-            }, 600);
-          },
+          onReady: () => { ytReady = true; },
           onStateChange: (e) => {
-            if (e.data === YT.PlayerState.ENDED) { clearInterval(endTimer); unlockVideoBtn(); }
+            if (e.data === YT.PlayerState.PLAYING) startWatcher();
+            if (e.data === YT.PlayerState.ENDED) unlockTaskButton();
           }
         }
       });
+    };
+
+    function startWatcher() {
+      if (videoWatcher) clearInterval(videoWatcher);
+      videoWatcher = setInterval(() => {
+        if (!ytPlayer || !ytPlayer.getDuration) return;
+        const d = ytPlayer.getDuration();
+        const c = ytPlayer.getCurrentTime();
+        if (d > 0 && c >= d - 1.2) {
+          clearInterval(videoWatcher);
+          unlockTaskButton();
+        }
+      }, 600);
     }
 
     function togglePlay() {
-      if (!player || typeof player.getPlayerState !== 'function') return;
-      player.getPlayerState() === YT.PlayerState.PLAYING ? player.pauseVideo() : player.playVideo();
+      if (!ytReady || !ytPlayer) return;
+      const st = ytPlayer.getPlayerState();
+      if (st === YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
     }
 
-    function unlockVideoBtn() {
-      document.getElementById('videoLockNotice').classList.add('hidden');
-      document.getElementById('openTaskBtn').classList.remove('hidden');
+    function unlockTaskButton() {
+      document.getElementById("videoLockNotice").classList.add("hidden");
+      document.getElementById("openTaskBtn").classList.remove("hidden");
     }
 
-    function renderAquarium(type) {
-      const vc = document.getElementById('videoContainer');
-      const aq = document.getElementById('aquariumStage');
-      if (player && typeof player.stopVideo === 'function') player.stopVideo();
-      vc.classList.add('hidden');
-      aq.classList.remove('hidden');
+    function renderStation(step) {
+      currentStep = step;
+      localStorage.setItem("aq_step", String(step));
+      syncSheet("update", step);
 
-      if (type === 'sharks5') {
-        aq.innerHTML = `
-          <div class="aquarium-scene scene-reef-sharks">
-            <div class="swim-right" style="top:18%; animation-duration:10s; font-size:2rem;">🦈</div>
-            <div class="swim-left" style="top:34%; animation-duration:12s; font-size:1.8rem;">🦈</div>
-            <div class="swim-right" style="top:52%; animation-duration:9s; animation-delay:2s; font-size:2.1rem;">🦈</div>
-            <div class="swim-left" style="top:65%; animation-duration:11s; animation-delay:1s; font-size:1.7rem;">🦈</div>
-            <div class="swim-right" style="top:28%; animation-duration:14s; animation-delay:3s; font-size:1.9rem;">🦈</div>
-            <div class="seabed"></div>
-          </div>`;
-      } else if (type === 'coral_hide') {
-        aq.innerHTML = `
-          <div class="aquarium-scene scene-coral-hide">
-            <div style="position:absolute; bottom:18px; left:42%; font-size:3.2rem; z-index:2;">🪸</div>
-            <div class="reef-fish-hide" style="top:26%; left:22%; --hx:65px; --hy:45px; font-size:1.5rem;">🐠</div>
-            <div class="reef-fish-hide" style="top:32%; right:22%; --hx:-65px; --hy:40px; animation-delay:1.5s; font-size:1.5rem;">🐡</div>
-            <div class="reef-fish-hide" style="top:20%; left:46%; --hx:0px; --hy:55px; animation-delay:3s; font-size:1.4rem;">🐟</div>
-            <div class="seabed"></div>
-          </div>`;
-      } else if (type === 'uv_reef') {
-        aq.innerHTML = `
-          <div class="aquarium-scene scene-uv">
-            <div class="uv-beam"></div>
-            <div class="uv-coral" style="left:14%; --glow:#ff007f; font-size:2.7rem;">🪸</div>
-            <div class="uv-coral" style="left:38%; --glow:#00ff87; animation-delay:1.2s; font-size:3.1rem;">🪸</div>
-            <div class="uv-coral" style="left:64%; --glow:#00e5ff; animation-delay:2.4s; font-size:2.8rem;">🪸</div>
-            <div class="uv-coral" style="left:82%; --glow:#fde047; animation-delay:3.2s; font-size:2.4rem;">🪸</div>
-            <div class="seabed"></div>
-          </div>`;
+      if (step >= 10) {
+        showFinishScreen();
+        return;
       }
-    }
 
-    function loadStation(num) {
-      if (num < 6) { jumpToPart1(num); return; }
-      if (num >= 10) { showFinish(); return; }
-      state.step = num;
-      localStorage.setItem('aq_step', String(num));
-      syncSheet('update');
+      document.getElementById("screenFinish").classList.add("hidden");
+      document.getElementById("screenStation").classList.remove("hidden");
+      document.getElementById("progressWrapper").classList.remove("hidden");
 
-      document.getElementById('screenFinish').classList.add('hidden');
-      document.getElementById('screenStation').classList.remove('hidden');
-      document.getElementById('headerTeamBadge').textContent = state.team;
-      document.getElementById('progressLabel').textContent = `תחנה ${num} מתוך 9`;
-      const pct = Math.round(((num - 1) / 9) * 100);
-      document.getElementById('progressPercent').textContent = pct + '%';
-      document.getElementById('progressFill').style.width = pct + '%';
+      const st = STATIONS[step];
+      selectedOption = null;
+      photoVerified = false;
 
-      const st = STATIONS[num];
-      document.getElementById('stBadge').textContent = st.badge;
-      document.getElementById('stTitle').textContent = st.title;
-      document.getElementById('stDesc').textContent = st.desc;
-      document.getElementById('openTaskBtn').textContent = st.btnText;
-      document.getElementById('stationError').style.display = 'none';
-      document.getElementById('taskArea').classList.add('hidden');
-      document.getElementById('videoControlsArea').classList.remove('hidden');
+      document.getElementById("headerTeamBadge").textContent = teamName;
+      document.getElementById("progressLabel").textContent = `תחנה ${step} מתוך 9`;
+      const pct = Math.round(((step - 1) / 9) * 100);
+      document.getElementById("progressPercent").textContent = pct + "%";
+      document.getElementById("progressFill").style.width = pct + "%";
 
-      if (state.admin) {
-        document.getElementById('videoLockNotice').classList.add('hidden');
-        document.getElementById('openTaskBtn').classList.remove('hidden');
+      document.getElementById("stBadge").textContent = st.badge;
+      document.getElementById("stTitle").textContent = st.title;
+      document.getElementById("stDesc").textContent = st.desc;
+      document.getElementById("openTaskBtn").textContent = st.openBtn;
+
+      document.getElementById("videoContainer").classList.remove("hidden");
+      document.getElementById("aquariumStage").classList.add("hidden");
+      document.getElementById("videoControlsArea").classList.remove("hidden");
+      document.getElementById("videoLockNotice").classList.remove("hidden");
+      document.getElementById("openTaskBtn").classList.add("hidden");
+      document.getElementById("taskArea").classList.add("hidden");
+      hideError();
+
+      if (ytReady && ytPlayer && ytPlayer.loadVideoById) {
+        ytPlayer.loadVideoById(st.videoId);
       } else {
-        document.getElementById('videoLockNotice').classList.remove('hidden');
-        document.getElementById('openTaskBtn').classList.add('hidden');
+        pendingVideoId = st.videoId;
       }
-      createYT(st.videoId);
     }
 
     function openStationTask() {
-      const st = STATIONS[state.step];
-      if (st.type === 'finish_uv') {
-        showFinish();
-        return;
-      }
-      document.getElementById('videoControlsArea').classList.add('hidden');
-      renderAquarium(st.scene);
-      const area = document.getElementById('taskArea');
-      area.classList.remove('hidden');
-      photoOk = false;
-      selectedOpt = -1;
+      if (ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+      const st = STATIONS[currentStep];
+      document.getElementById("videoContainer").classList.add("hidden");
+      document.getElementById("videoControlsArea").classList.add("hidden");
+      const aq = document.getElementById("aquariumStage");
+      aq.innerHTML = st.sceneHtml();
+      aq.classList.remove("hidden");
 
-      if (st.type === 'photo') {
-        area.innerHTML = `
-          <div class="camera-box">
-            <p style="font-weight:800; color:var(--ocean-mid); margin-bottom:8px;">${st.camLabel}</p>
-            <input type="file" id="camInput" accept="image/*" capture="environment" class="hidden" onchange="verifyAquariumPhoto(this)" />
-            <button class="btn btn-primary" onclick="document.getElementById('camInput').click()">📷 פתיחת מצלמה לצילום</button>
-            <div class="photo-preview-wrap" id="photoWrap">
-              <img id="photoImg" />
-              <div class="photo-verified-tag">✅ תמונת התצוגה אומתה!</div>
-            </div>
-          </div>
-          <button class="btn btn-gold" onclick="submitTask()"><img src="pinhas.png" class="mini-pinhas" /> ${st.submitLabel}</button>
-        `;
-      } else if (st.type === 'stopwatch_count') {
-        area.innerHTML = `
-          <div class="stopwatch-card">
-            <div class="pulse-instruction" id="swHint">לחצו הפעל וספרו כמה דגים מתחבאים באלמוג</div>
-            <div class="timer-digits" id="swDigits">00:30</div>
-            <button class="btn btn-gold" id="swStartBtn" style="margin-top:8px;" onclick="run30SecStopwatch()">▶️ הפעל סטופר (30 שניות)</button>
-          </div>
-          <div class="locked-question-box ${state.admin ? 'unlocked' : ''}" id="countLockBox">
-            <label style="font-weight:800; display:block; margin-bottom:6px;">כמה דגים מצאתם?</label>
-            <input type="text" id="fishCountInput" placeholder="הקלידו מספר (לדוגמה: 5 או חמישה)" />
-            <button class="btn btn-gold" onclick="submitTask()"><img src="pinhas.png" class="mini-pinhas" /> שלחו את המספר לפנחס! 🐙</button>
-          </div>
-        `;
-      } else if (st.type === 'photo_mcq') {
-        const optsHtml = st.options.map((o, idx) => `<button class="option-btn" id="optBtn_${idx}" onclick="pickOpt(${idx})">${o}</button>`).join('');
-        area.innerHTML = `
-          <div class="camera-box">
-            <p style="font-weight:800; color:var(--ocean-mid); margin-bottom:8px;">${st.camLabel}</p>
-            <input type="file" id="camInput" accept="image/*" capture="environment" class="hidden" onchange="verifyAquariumPhoto(this)" />
-            <button class="btn btn-primary" onclick="document.getElementById('camInput').click()">📷 צילום אקווריום האלמוגים</button>
-            <div class="photo-preview-wrap" id="photoWrap">
-              <img id="photoImg" />
-              <div class="photo-verified-tag">✅ תמונת האקווריום אומתה!</div>
-            </div>
-          </div>
-          <p style="font-weight:800; margin-bottom:8px;">${st.question}</p>
-          <div class="options-list">${optsHtml}</div>
-          <button class="btn btn-gold" onclick="submitTask()"><img src="pinhas.png" class="mini-pinhas" /> ${st.submitLabel}</button>
-        `;
-      }
+      const taskArea = document.getElementById("taskArea");
+      taskArea.innerHTML = st.renderTask();
+      taskArea.classList.remove("hidden");
+    }
+
+    function selectOpt(btn, idx) {
+      document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedOption = idx;
+      hideError();
     }
 
     function verifyAquariumPhoto(input) {
-      const err = document.getElementById('stationError');
-      err.style.display = 'none';
-      if (!input.files || !input.files[0]) return;
+      const file = input.files && input.files[0];
+      if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = function (ev) {
         const img = new Image();
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          c.width = 64; c.height = 64;
-          const ctx = c.getContext('2d');
-          ctx.drawImage(img, 0, 0, 64, 64);
-          const d = ctx.getImageData(0, 0, 64, 64).data;
-          let sum = 0, blueBias = 0, darkPx = 0;
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const w = 90, h = 90;
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const d = ctx.getImageData(0, 0, w, h).data;
+          let sumLum = 0, darkOrBlue = 0, vivid = 0;
+          const total = w * h;
           for (let i = 0; i < d.length; i += 4) {
-            const r = d[i], g = d[i+1], b = d[i+2];
-            const lum = 0.299*r + 0.587*g + 0.114*b;
-            sum += lum;
-            if (lum < 115) darkPx++;
-            if (b >= r + 6 || g >= r + 8) blueBias++;
+            const r = d[i], g = d[i + 1], b = d[i + 2];
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            sumLum += lum;
+            if (lum < 115 || (b > r + 14 && b > 55)) darkOrBlue++;
+            if (Math.max(r, g, b) - Math.min(r, g, b) > 35) vivid++;
           }
-          const total = d.length / 4;
-          const avgLum = sum / total;
-          const darkRatio = darkPx / total;
-          const blueRatio = blueBias / total;
-
-          if (avgLum > 148 && blueRatio < 0.25) {
-            photoOk = false;
-            document.getElementById('photoWrap').style.display = 'none';
-            err.textContent = '⚠️ התמונה מוארת מדי (נראית כמו חדר או קיר). צלמו מקרוב את האקווריום החשוך / המים הכחולים!';
-            err.style.display = 'block';
-            return;
+          const avgLum = sumLum / total;
+          const aquaRatio = darkOrBlue / total;
+          const vividRatio = vivid / total;
+          if (avgLum < 138 && aquaRatio >= 0.52 && vividRatio >= 0.12) {
+            photoVerified = true;
+            document.getElementById("photoPreviewImg").src = ev.target.result;
+            document.getElementById("photoPreviewWrap").style.display = "block";
+            hideError();
+          } else {
+            photoVerified = false;
+            document.getElementById("photoPreviewWrap").style.display = "none";
+            showError("התמונה מוארת מדי או אינה מציגה אקווריום כחול/חשוך עם אלמוגים. התקרבו לזכוכית האקווריום וצלמו שוב!");
           }
-          if (darkRatio < 0.22 && blueRatio < 0.22) {
-            photoOk = false;
-            document.getElementById('photoWrap').style.display = 'none';
-            err.textContent = '⚠️ לא זוהו גווני מים כחולים או תצוגה חשוכה. כוונו את המצלמה אל תוך האקווריום!';
-            err.style.display = 'block';
-            return;
-          }
-          photoOk = true;
-          document.getElementById('photoImg').src = e.target.result;
-          document.getElementById('photoWrap').style.display = 'block';
         };
-        img.src = e.target.result;
+        img.src = ev.target.result;
       };
-      reader.readAsDataURL(input.files[0]);
+      reader.readAsDataURL(file);
     }
 
-    function run30SecStopwatch() {
-      const btn = document.getElementById('swStartBtn');
-      btn.disabled = true;
-      btn.textContent = '⏳ סופרים דגים באלמוג...';
-      let left = 30;
-      clearInterval(swTimer);
-      swTimer = setInterval(() => {
-        left--;
-        document.getElementById('swDigits').textContent = '00:' + String(left).padStart(2, '0');
-        if (left <= 0) {
-          clearInterval(swTimer);
-          document.getElementById('swHint').textContent = '✅ הזמן הסתיים! הזינו כמה דגים מצאתם';
-          btn.textContent = '✅ הספירה הושלמה';
-          document.getElementById('countLockBox').classList.add('unlocked');
-        }
-      }, 1000);
-    }
-
-    function pickOpt(idx) {
-      selectedOpt = idx;
-      document.querySelectorAll('.option-btn').forEach((b, i) => b.classList.toggle('selected', i === idx));
-    }
-
-    function isHebrewOrDigitNumber(val) {
-      const clean = val.trim().replace(/[^֐-׿0-9]/g, '');
-      if (!clean) return false;
-      if (/\d+/.test(clean)) return true;
-      const numWords = ['אפס','אחד','אחת','שניים','שתיים','שני','שתי','שלוש','שלושה','ארבע','ארבעה','חמש','חמישה','שש','שישה','שבע','שבעה','שמונה','תשע','תשעה','עשר','עשרה','אחת עשרה','שנים עשר','שתים עשרה','עשרים','שלושים','ארבעים','חמישים','הרבה'];
-      return numWords.some(w => clean.includes(w));
-    }
-
-    function submitTask() {
-      const st = STATIONS[state.step];
-      const err = document.getElementById('stationError');
-      err.style.display = 'none';
-
-      if (st.type === 'photo') {
-        if (!photoOk) { err.textContent = 'יש לצלם תחילה את תצוגת הכרישים!'; err.style.display = 'block'; return; }
-        loadStation(7);
-      } else if (st.type === 'stopwatch_count') {
-        const val = document.getElementById('fishCountInput').value || '';
-        if (!isHebrewOrDigitNumber(val)) {
-          err.textContent = 'כתבו את מספר הדגים!';
-          err.style.display = 'block';
-          return;
-        }
-        loadStation(8);
-      } else if (st.type === 'photo_mcq') {
-        if (!photoOk) { err.textContent = 'יש לצלם תחילה את אקווריום האלמוגים החשוך!'; err.style.display = 'block'; return; }
-        if (selectedOpt !== st.correct) { err.textContent = 'תשובה לא נכונה, נסו שוב! רמז: האלמוג חי וגדל בים.'; err.style.display = 'block'; return; }
-        loadStation(9);
+    function submitSt6() {
+      const ans = (document.getElementById("jellyInput").value || "").trim();
+      if (!ans.includes("מדוז")) {
+        showError("נסו שוב! חפשו שוב סביבכם!");
+        return;
       }
+      if (selectedOption !== 1) {
+        showError("תשובה לא נכונה לגבי מספר הכרישים — הביטו שוב בתצוגה שלפניכם!");
+        return;
+      }
+      renderStation(7);
     }
 
-    function showFinish() {
-      state.step = 10;
-      localStorage.setItem('aq_step', '10');
-      document.getElementById('screenStation').classList.add('hidden');
-      document.getElementById('progressWrapper').classList.add('hidden');
-      document.getElementById('screenFinish').classList.remove('hidden');
-      document.getElementById('finishTeamName').textContent = state.team;
+    function submitMcq(correctIdx, errMsg) {
+      if (selectedOption === null) { showError("בחרו תשובה לפני השליחה לפנחס."); return; }
+      if (selectedOption !== correctIdx) { showError(errMsg); return; }
+      renderStation(currentStep + 1);
+    }
+
+    function submitSt8() {
+      if (!photoVerified) { showError("חובה לצלם תמונה מאומתת של האקווריום החשוך עם האלמוגים!"); return; }
+      if (selectedOption !== 2) { showError("נסו שוב! איזה מהם הוא יצור חי שגדל בשונית?"); return; }
+      renderStation(9);
+    }
+
+    function completeRace() {
+      renderStation(10);
+    }
+
+    function showFinishScreen() {
+      document.getElementById("screenStation").classList.add("hidden");
+      document.getElementById("progressWrapper").classList.add("hidden");
+      document.getElementById("screenFinish").classList.remove("hidden");
+      document.getElementById("finishTeamName").textContent = teamName;
+      document.getElementById("finishUvStage").innerHTML = buildUvCoralScene();
       launchFullScreenFireworks();
-      syncSheet('update');
+      launchConfettiAndCrowns();
+      syncSheet("update", 10);
     }
 
     function launchFullScreenFireworks() {
-      const canvas = document.getElementById('fireworksCanvas');
-      canvas.classList.remove('hidden');
-      const ctx = canvas.getContext('2d');
-      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-      resize();
-      window.addEventListener('resize', resize);
-
+      const canvas = document.getElementById("fireworksCanvas");
+      canvas.classList.remove("hidden");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
       const particles = [];
-      const icons = ['👑', '🍬', '🍭', '✨', '🎉'];
-      const colors = ['#ffb703', '#00b4d8', '#ff007f', '#10b981', '#a855f7', '#fde047'];
+      const colors = ["#ffb703", "#00b4d8", "#fb7185", "#a855f7", "#34d399", "#fde047"];
 
       function burst() {
         const x = Math.random() * canvas.width;
-        const y = 60 + Math.random() * (canvas.height * 0.55);
-        for (let i = 0; i < 42; i++) {
-          const ang = (Math.PI * 2 * i) / 42;
-          const spd = 2 + Math.random() * 5.5;
-          particles.push({
-            x, y,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd,
-            alpha: 1,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            icon: i % 9 === 0 ? icons[Math.floor(Math.random() * icons.length)] : null
-          });
+        const y = Math.random() * (canvas.height * 0.65);
+        const col = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 48; i++) {
+          const ang = (Math.PI * 2 * i) / 48;
+          const spd = 1.8 + Math.random() * 4.5;
+          particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, alpha: 1, col });
         }
       }
       burst();
-      setInterval(burst, 1100);
+      const burstTimer = setInterval(burst, 650);
+      setTimeout(() => clearInterval(burstTimer), 14000);
 
       function loop() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -680,19 +710,14 @@
           const p = particles[i];
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.06;
-          p.alpha -= 0.014;
+          p.vy += 0.05;
+          p.alpha -= 0.015;
           if (p.alpha <= 0) { particles.splice(i, 1); continue; }
           ctx.globalAlpha = p.alpha;
-          if (p.icon) {
-            ctx.font = '22px Arial';
-            ctx.fillText(p.icon, p.x, p.y);
-          } else {
-            ctx.fillStyle = p.color;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          ctx.fillStyle = p.col;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+          ctx.fill();
         }
         ctx.globalAlpha = 1;
         requestAnimationFrame(loop);
@@ -700,91 +725,143 @@
       loop();
     }
 
-    async function syncSheet(action) {
-      try {
-        const u = `${SHEET_URL}?action=${action}&team=${encodeURIComponent(state.team)}&step=${state.step}`;
-        const res = await fetch(u);
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.teams)) {
-          teamsCache = data.teams;
-          renderBoards();
-        }
-      } catch (e) {}
+    function launchConfettiAndCrowns() {
+      const icons = ["👑", "🍬", "🍭", "🎉", "⭐", "🐠"];
+      for (let i = 0; i < 42; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.textContent = icons[i % icons.length];
+        el.style.left = Math.random() * 96 + "vw";
+        el.style.animationDuration = (3 + Math.random() * 3.5) + "s";
+        el.style.animationDelay = (Math.random() * 2.5) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 7500);
+      }
+    }
+
+    function showError(msg) {
+      const el = document.getElementById("stationError");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+    function hideError() { document.getElementById("stationError").style.display = "none"; }
+
+    function syncSheet(action, stepVal) {
+      let url = `${SHEET_URL}?action=${encodeURIComponent(action)}`;
+      if (action === "update") {
+        url += `&team=${encodeURIComponent(teamName)}&step=${encodeURIComponent(stepVal)}`;
+      }
+      fetch(url)
+        .then(r => r.json())
+        .then(res => {
+          if (res && Array.isArray(res.teams)) {
+            cachedTeams = res.teams;
+            renderBoards();
+          }
+        })
+        .catch(() => {});
     }
 
     function renderBoards() {
-      const sorted = [...teamsCache].sort((a, b) => {
+      const sorted = [...cachedTeams].sort((a, b) => {
         if (b.step !== a.step) return b.step - a.step;
-        if (a.finishedAt && b.finishedAt) return new Date(a.finishedAt) - new Date(b.finishedAt);
-        return new Date(a.lastUpdate) - new Date(b.lastUpdate);
+        if (a.finishedAt && b.finishedAt) return a.finishedAt.localeCompare(b.finishedAt);
+        return 0;
       });
+      const rowsHtml = sorted.length
+        ? sorted.map((t, i) => {
+            const isMe = t.team === teamName;
+            const stLabel = t.step >= 10 ? "🏆 סיימו!" : `תחנה ${t.step}/9`;
+            return `<div class="board-row ${isMe ? 'me' : ''}"><span>${i + 1}. ${t.team}</span><span>${stLabel}</span></div>`;
+          }).join("")
+        : `<div style="font-size:0.82rem; color:#64748b;">ממתין לקבוצות...</div>`;
 
-      const html = sorted.map((t, idx) => {
-        const stLabel = t.step >= 10 ? '🏆 סיימו!' : `תחנה ${t.step}/9`;
-        const isMe = t.team === state.team;
-        return `<div class="board-row ${isMe ? 'me' : ''}"><span>${idx+1}. ${t.team}</span><span>${stLabel}</span></div>`;
-      }).join('') || '<div style="font-size:0.82rem; color:#64748b;">אין נתונים עדיין</div>';
+      const sb = document.getElementById("stationBoardRows");
+      const fb = document.getElementById("finishBoardRows");
+      const ab = document.getElementById("adminTeamsList");
+      if (sb) sb.innerHTML = rowsHtml;
+      if (fb) fb.innerHTML = rowsHtml;
+      if (ab) ab.innerHTML = rowsHtml;
 
-      const sb = document.getElementById('stationBoardRows');
-      const fb = document.getElementById('finishBoardRows');
-      const ab = document.getElementById('adminTeamsList');
-      if (sb) sb.innerHTML = html;
-      if (fb) fb.innerHTML = html;
-      if (ab) ab.innerHTML = html;
-
-      const myIdx = sorted.findIndex(t => t.team === state.team);
-      const rb = document.getElementById('finishRankBanner');
-      if (rb && myIdx >= 0) {
-        rb.textContent = `🏅 סיימתם במקום ה-${myIdx + 1} מתוך ${sorted.length} קבוצות!`;
+      const finishers = sorted.filter(t => t.step >= 10);
+      const myRankIdx = finishers.findIndex(t => t.team === teamName);
+      const banner = document.getElementById("finishRankBanner");
+      if (banner) {
+        const place = myRankIdx >= 0 ? myRankIdx + 1 : sorted.findIndex(t => t.team === teamName) + 1;
+        banner.textContent = place > 0 ? `🏅 סיימתם במקום ה-${place}!` : "🏅 סיימתם בהצלחה!";
       }
     }
 
-    let logoTaps = 0, logoTapTimer = null;
     function handleLogoTap() {
       logoTaps++;
       clearTimeout(logoTapTimer);
-      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 1600);
+      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 2000);
       if (logoTaps >= 5) {
         logoTaps = 0;
-        document.getElementById('adminModalOverlay').classList.remove('hidden');
-        if (state.admin) {
-          document.getElementById('adminLoginView').classList.add('hidden');
-          document.getElementById('adminControlsView').classList.remove('hidden');
-          syncSheet('get');
-        }
+        openAdminModal();
       }
+    }
+
+    function openAdminModal() {
+      const inp = document.getElementById("adminCodeInput");
+      inp.value = "";
+      document.getElementById("adminError").style.display = "none";
+      document.getElementById("adminLoginView").classList.remove("hidden");
+      document.getElementById("adminControlsView").classList.add("hidden");
+      document.getElementById("adminModalOverlay").classList.remove("hidden");
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminCodeInput").value = "";
+      document.getElementById("adminModalOverlay").classList.add("hidden");
     }
 
     function verifyAdminCode() {
-      if (document.getElementById('adminCodeInput').value.trim() === '1919') {
-        state.admin = true;
-        localStorage.setItem('aq_admin', 'true');
-        document.getElementById('adminError').style.display = 'none';
-        document.getElementById('adminLoginView').classList.add('hidden');
-        document.getElementById('adminControlsView').classList.remove('hidden');
-        syncSheet('get');
+      const inp = document.getElementById("adminCodeInput");
+      const val = inp.value.trim();
+      inp.value = "";
+      if (val === ADMIN_CODE) {
+        document.getElementById("adminLoginView").classList.add("hidden");
+        document.getElementById("adminControlsView").classList.remove("hidden");
+        syncSheet("get");
       } else {
-        document.getElementById('adminError').style.display = 'block';
+        document.getElementById("adminError").style.display = "block";
       }
     }
 
-    function closeAdminModal() { document.getElementById('adminModalOverlay').classList.add('hidden'); }
-    function adminUnlockCurrent() { unlockVideoBtn(); closeAdminModal(); }
-    function jumpToPart1(st) { window.location.href = `part1.html?team=${encodeURIComponent(state.team)}&st=${st}`; }
-    async function adminResetSheetAll() { await syncSheet('resetAll'); alert('הטבלה בענן אופסה!'); }
-
-    function askResetConfirm() { document.getElementById('resetConfirmModal').classList.remove('hidden'); }
-    function closeResetConfirm() { document.getElementById('resetConfirmModal').classList.add('hidden'); }
-    function confirmResetYes() {
-      localStorage.removeItem('aq_team');
-      localStorage.removeItem('aq_step');
-      window.location.href = 'index.html';
+    function adminJump(st) {
+      closeAdminModal();
+      if (st <= 5) {
+        window.location.href = `part1.html?team=${encodeURIComponent(teamName)}&step=${st}`;
+      } else {
+        renderStation(st);
+      }
     }
 
-    initBubbles();
-    setInterval(() => syncSheet('get'), 12000);
-    if (state.step >= 10) showFinish();
-    else loadStation(state.step);
+    function adminUnlockCurrent() {
+      closeAdminModal();
+      unlockTaskButton();
+      openStationTask();
+    }
+
+    function adminResetSheetAll() {
+      syncSheet("resetAll");
+    }
+
+    function askResetConfirm() {
+      document.getElementById("resetConfirmModal").classList.remove("hidden");
+    }
+    function closeResetConfirm() {
+      document.getElementById("resetConfirmModal").classList.add("hidden");
+    }
+    function confirmResetYes() {
+      localStorage.removeItem("aq_team");
+      localStorage.removeItem("aq_step");
+      window.location.href = "index.html";
+    }
+
+    setInterval(() => syncSheet("get"), 12000);
+    renderStation(currentStep);
   </script>
 </body>
 </html>
