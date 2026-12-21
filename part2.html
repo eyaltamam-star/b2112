@@ -3,201 +3,275 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>המירוץ לאקווריום - תחנות 6-9</title>
+  <title>המירוץ לאקווריום - תחנות 6-9 וסיום</title>
   <style>
-    :root { --deep: #041e36; --mid: #0a4275; --bright: #0077b6; --aqua: #00b4d8; --gold: #ffb703; --dark: #0f2942; --muted: #4a6b82; --ok: #10b981; }
+    :root {
+      --ocean-deep: #041e36;
+      --ocean-mid: #0a4275;
+      --ocean-bright: #0077b6;
+      --aqua-accent: #00b4d8;
+      --gold-race: #ffb703;
+      --gold-dark: #fb8500;
+      --surface-white: rgba(255, 255, 255, 0.96);
+      --text-dark: #0f2942;
+      --text-muted: #4a6b82;
+      --success: #10b981;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-    body { background: radial-gradient(circle at 50% 15%, #0b538c 0%, #052c4e 55%, #021324 100%); color: var(--dark); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 14px; position: relative; overflow-x: hidden; }
-    .ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .side-wave { position: absolute; top: 0; bottom: 0; width: 85px; background: linear-gradient(180deg, rgba(0,180,216,0.18), rgba(144,224,239,0.03), rgba(0,180,216,0.16)); filter: blur(12px); animation: pulseSide 5s ease-in-out infinite alternate; }
-    .side-wave.l { left: -20px; } .side-wave.r { right: -20px; animation-delay: 2.5s; }
-    @keyframes pulseSide { 0% { opacity: 0.4; } 100% { opacity: 0.95; } }
-    .bg-bubble { position: absolute; bottom: -25px; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(144,224,239,0.1)); border-radius: 50%; animation: rise linear infinite; }
-    @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 0.8; } 100% { transform: translateY(-108vh); opacity: 0; } }
-    #fwCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
-    .wrap { width: 100%; max-width: 480px; z-index: 2; display: flex; flex-direction: column; gap: 12px; }
-    .header { background: rgba(255,255,255,0.96); border-radius: 20px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 8px 24px rgba(0,0,0,0.28); border-bottom: 4px solid var(--gold); }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo-btn { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; cursor: pointer; border: 2px solid #bae6fd; background: #fff; flex-shrink: 0; }
-    .logo-btn img { width: 100%; height: 100%; object-fit: cover; }
-    .brand h1 { font-size: 1.08rem; font-weight: 800; color: var(--mid); }
-    .brand span { font-size: 0.75rem; color: var(--bright); font-weight: 600; display: block; }
-    .team-pill { background: #e0f4ff; color: var(--mid); padding: 6px 10px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; max-width: 125px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #bae6fd; }
-    .prog-box { background: rgba(255,255,255,0.16); backdrop-filter: blur(6px); border-radius: 14px; padding: 9px 14px; color: #fff; }
-    .prog-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; }
-    .prog-track { height: 8px; background: rgba(255,255,255,0.25); border-radius: 99px; overflow: hidden; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--aqua), var(--gold)); transition: width 0.4s; }
-    .card { background: rgba(255,255,255,0.97); border-radius: 24px; padding: 20px 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.32); }
-    .pill { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--gold), #fb8500); color: #1a1200; font-weight: 800; font-size: 0.8rem; padding: 5px 12px; border-radius: 99px; margin-bottom: 10px; }
-    h2 { font-size: 1.25rem; color: var(--deep); margin-bottom: 8px; }
-    p.desc { font-size: 0.92rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
-    .stage { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #03192e; margin-bottom: 12px; border: 2px solid #bae6fd; }
-    #vidWrap, #vidWrap iframe, #aqStage { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-    .shield { position: absolute; inset: 0; z-index: 3; cursor: pointer; }
-    .lock-msg { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 9px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; text-align: center; }
-    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 14px; font-size: 0.96rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    body {
+      background: radial-gradient(circle at 50% 15%, #0b538c 0%, #052c4e 55%, #021324 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .ambient-ocean { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .side-wave {
+      position: absolute; top: 0; bottom: 0; width: 95px;
+      background: linear-gradient(180deg, rgba(0,180,216,0.2), rgba(144,224,239,0.03), rgba(0,180,216,0.18));
+      filter: blur(12px);
+      animation: sidePulse 4.5s ease-in-out infinite alternate;
+    }
+    .side-wave.left { left: -20px; }
+    .side-wave.right { right: -20px; animation-delay: 2.2s; }
+    @keyframes sidePulse { 0% { opacity: 0.4; transform: scaleY(1); } 100% { opacity: 0.95; transform: scaleY(1.07); } }
+    .bg-bubble {
+      position: absolute; bottom: -30px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(144,224,239,0.12));
+      border-radius: 50%;
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
+      20% { opacity: 0.75; }
+      100% { transform: translateY(-108vh) scale(1.25); opacity: 0; }
+    }
+    #fireworksCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; }
+    .app-container { width: 100%; max-width: 480px; z-index: 2; display: flex; flex-direction: column; gap: 12px; }
+    .header-card {
+      background: rgba(255,255,255,0.96);
+      border-radius: 20px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      border-bottom: 4px solid var(--gold-race);
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .logo-wrap { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; cursor: pointer; flex-shrink: 0; border: 2px solid #bae6fd; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-titles h1 { font-size: 1.1rem; font-weight: 800; color: var(--ocean-mid); }
+    .brand-titles span { font-size: 0.75rem; color: var(--ocean-bright); font-weight: 600; display: block; }
+    .team-badge { background: #e0f4ff; color: var(--ocean-mid); padding: 6px 10px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; max-width: 125px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #bae6fd; }
+    .progress-wrapper { background: rgba(255,255,255,0.16); backdrop-filter: blur(6px); border-radius: 14px; padding: 9px 14px; color: #fff; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; }
+    .progress-track { height: 8px; background: rgba(255,255,255,0.25); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--aqua-accent), var(--gold-race)); width: 55%; transition: width 0.4s ease; }
+    .main-card { background: var(--surface-white); border-radius: 24px; padding: 20px 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.32); animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .badge-pill { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1a1200; font-weight: 800; font-size: 0.8rem; padding: 5px 12px; border-radius: 99px; margin-bottom: 10px; }
+    h2 { font-size: 1.25rem; color: var(--ocean-deep); margin-bottom: 8px; line-height: 1.3; }
+    p.desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
+    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 14px; font-size: 0.96rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-pri { background: linear-gradient(135deg, var(--bright), var(--mid)); color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, var(--gold), #fb8500); color: #1f1400; }
-    .btn-sec { background: #e2e8f0; color: var(--dark); font-size: 0.86rem; padding: 10px; }
-    .btn-red { background: #ef4444; color: #fff; }
-    .stack { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
-    .pinhas-mini { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1.5px solid #fff; }
-    .cam-box { border: 2.5px dashed var(--bright); background: #f0f9ff; border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 12px; }
-    .prev-wrap { display: none; margin-top: 10px; border-radius: 12px; overflow: hidden; border: 3px solid var(--ok); }
-    .prev-wrap img { width: 100%; max-height: 190px; object-fit: cover; display: block; }
-    .ok-tag { background: var(--ok); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 5px; }
-    .sw-box { background: linear-gradient(135deg, #041e36, #0a365c); color: #fff; border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 12px; border: 2px solid var(--aqua); }
-    .sw-digits { font-size: 2.3rem; font-weight: 900; font-variant-numeric: tabular-nums; }
-    .locked { opacity: 0.5; pointer-events: none; }
-    .locked.open { opacity: 1; pointer-events: auto; }
-    input[type="text"], input[type="password"] { width: 100%; padding: 12px 14px; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 1rem; margin-bottom: 10px; }
-    .opt { width: 100%; text-align: right; padding: 12px 14px; background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 0.94rem; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
-    .opt.sel { border-color: var(--bright); background: #bae6fd; }
-    .err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 10px 12px; border-radius: 12px; font-size: 0.86rem; font-weight: 700; margin-top: 10px; display: none; }
-    /* Scenes */
-    .sc { width: 100%; height: 100%; position: relative; overflow: hidden; }
-    .sc-sharks { background: linear-gradient(180deg, #031120, #051c33 65%, #020912); }
-    .sc-hide { background: linear-gradient(180deg, #006d77, #023e8a 70%, #03045e); }
-    .sc-uv { background: radial-gradient(circle at 50% 30%, #24094d, #09021a 75%, #03000a); }
-    .bed { position: absolute; bottom: 0; left: 0; right: 0; height: 22px; background: #0f2336; border-top-left-radius: 50% 10px; border-top-right-radius: 50% 10px; }
-    .sw-r { position: absolute; animation: swR linear infinite; }
-    .sw-l { position: absolute; animation: swL linear infinite; }
-    @keyframes swR { 0% { left: -140px; } 100% { left: calc(100% + 140px); } }
-    @keyframes swL { 0% { right: -140px; } 100% { right: calc(100% + 140px); } }
-    .hide-fish { position: absolute; animation: hideCycle 6s ease-in-out infinite; }
-    @keyframes hideCycle { 0%, 100% { transform: translate(0,0) scale(1); opacity: 1; } 45%, 60% { transform: translate(var(--hx), var(--hy)) scale(0.2); opacity: 0; } }
-    .uv-beam { position: absolute; top: -15%; width: 150px; height: 145%; background: linear-gradient(180deg, rgba(216,180,254,0.85), rgba(147,51,234,0.35) 60%, transparent); clip-path: polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%); filter: blur(3px); animation: uvMove 4.5s ease-in-out infinite alternate; z-index: 3; pointer-events: none; }
-    @keyframes uvMove { 0% { left: 0%; transform: rotate(-18deg); } 100% { left: 54%; transform: rotate(18deg); } }
-    .uv-coral { position: absolute; bottom: 18px; animation: uvGlow 4.5s ease-in-out infinite alternate; }
-    @keyframes uvGlow { 0% { filter: brightness(0.4); } 50% { filter: brightness(2.1) drop-shadow(0 0 14px var(--c)); } 100% { filter: brightness(0.5); } }
-    /* Finish & Pinhas */
-    .finish-title { font-size: 1.55rem; font-weight: 900; color: var(--deep); text-shadow: 0 0 14px rgba(255,183,3,0.85); margin: 8px 0; }
-    .rank-box { background: linear-gradient(135deg, #fef08a, #fde047); border: 2px solid #eab308; color: #713f12; padding: 12px; border-radius: 16px; font-size: 1.15rem; font-weight: 900; margin: 10px 0; }
-    .uv-card { background: #2e1065; color: #f3e8ff; border: 2px solid #a855f7; border-radius: 14px; padding: 12px; font-weight: 800; font-size: 0.95rem; margin: 10px 0; box-shadow: 0 0 18px rgba(168,85,247,0.5); }
-    .pinhas-end { background: linear-gradient(180deg, #e0f7fa, #f0f9ff); border: 2px solid #7dd3fc; border-radius: 20px; padding: 14px; margin-top: 12px; display: flex; flex-direction: column; align-items: center; }
-    .bubble { position: relative; background: #fff; border: 2px solid var(--bright); border-radius: 16px; padding: 10px 18px; font-size: 1.15rem; font-weight: 900; color: var(--deep); margin-bottom: 12px; }
-    .bubble::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); border-width: 10px 10px 0; border-style: solid; border-color: var(--bright) transparent transparent; }
-    .pinhas-float { width: 155px; height: 155px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 8px 20px rgba(0,119,182,0.25); animation: bob 2.8s ease-in-out infinite alternate; }
-    @keyframes bob { 0% { transform: translateY(0) rotate(-2deg); } 100% { transform: translateY(-8px) rotate(2deg); } }
-    .board { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 12px; margin-top: 14px; text-align: right; }
-    .board h4 { font-size: 0.9rem; color: var(--mid); margin-bottom: 8px; }
-    .b-row { display: flex; justify-content: space-between; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem; }
-    .b-row.me { background: #e0f2fe; border-radius: 8px; font-weight: 800; }
-    .reset-hide { text-align: center; margin-top: 26px; opacity: 0.22; }
-    .reset-hide button { background: none; border: none; color: #94a3b8; font-size: 0.7rem; cursor: pointer; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(2,16,30,0.85); z-index: 99; display: flex; align-items: center; justify-content: center; padding: 14px; }
-    .modal { background: #fff; border-radius: 22px; padding: 18px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; }
-    .adm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+    .btn-primary { background: linear-gradient(135deg, var(--ocean-bright), var(--ocean-mid)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1f1400; }
+    .btn-secondary { background: #e2e8f0; color: var(--text-dark); font-size: 0.86rem; padding: 10px 14px; }
+    .btn-danger { background: #ef4444; color: #fff; }
+    .btn-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+    .mini-pinhas { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid #fff; flex-shrink: 0; }
+    .media-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #03192e; margin-bottom: 12px; border: 2px solid #bae6fd; }
+    #videoContainer, #videoContainer iframe, #aquariumStage { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+    .video-shield { position: absolute; inset: 0; z-index: 3; cursor: pointer; }
+    .video-lock-notice { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 9px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; text-align: center; }
+    .aquarium-scene { width: 100%; height: 100%; position: relative; overflow: hidden; }
+    .scene-reef-sharks { background: linear-gradient(180deg, #031120, #051c33 65%, #020912); }
+    .scene-coral-hide { background: linear-gradient(180deg, #006d77, #023e8a 70%, #03045e); }
+    .scene-uv { background: radial-gradient(circle at 50% 25%, #1e0844, #09021a 75%, #020008); }
+    .seabed { position: absolute; bottom: 0; left: 0; right: 0; height: 22px; background: linear-gradient(180deg, #1e3a52, #0f2336); border-top-left-radius: 50% 10px; border-top-right-radius: 50% 10px; }
+    .swim-right { position: absolute; animation: swimRight linear infinite; }
+    .swim-left { position: absolute; animation: swimLeft linear infinite; }
+    @keyframes swimRight { 0% { left: -140px; } 100% { left: calc(100% + 140px); } }
+    @keyframes swimLeft { 0% { right: -140px; } 100% { right: calc(100% + 140px); } }
+    .reef-fish-hide { position: absolute; animation: hideAndSeek 6s ease-in-out infinite; }
+    @keyframes hideAndSeek { 0%, 100% { transform: translate(0,0) scale(1); opacity: 1; } 45%, 60% { transform: translate(var(--hx), var(--hy)) scale(0.2); opacity: 0; } }
+    .uv-beam { position: absolute; top: -15%; width: 145px; height: 145%; background: linear-gradient(180deg, rgba(216,180,254,0.85), rgba(168,85,247,0.38) 60%, transparent); clip-path: polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%); filter: blur(3px); animation: uvSweep 4.5s ease-in-out infinite alternate; pointer-events: none; z-index: 3; }
+    @keyframes uvSweep { 0% { left: 2%; transform: rotate(-16deg); } 100% { left: 54%; transform: rotate(16deg); } }
+    .uv-coral { position: absolute; bottom: 18px; animation: uvGlowPulse 4.5s ease-in-out infinite alternate; }
+    @keyframes uvGlowPulse { 0% { filter: brightness(0.4); } 50% { filter: brightness(2.1) drop-shadow(0 0 14px var(--glow)); } 100% { filter: brightness(0.45); } }
+    .options-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+    .option-btn { width: 100%; text-align: right; padding: 12px 14px; background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 0.94rem; font-weight: 700; color: var(--text-dark); cursor: pointer; }
+    .option-btn.selected { border-color: var(--ocean-bright); background: #bae6fd; }
+    .camera-box { border: 2.5px dashed var(--ocean-bright); background: #f0f9ff; border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 12px; }
+    .photo-preview-wrap { display: none; margin-top: 10px; border-radius: 12px; overflow: hidden; border: 3px solid var(--success); }
+    .photo-preview-wrap img { width: 100%; max-height: 200px; object-fit: cover; display: block; background: #000; }
+    .photo-verified-tag { background: var(--success); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 5px; text-align: center; }
+    .stopwatch-card { background: linear-gradient(135deg, #041e36, #0a365c); color: #fff; border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 12px; border: 2px solid var(--aqua-accent); }
+    .pulse-instruction { display: inline-block; font-size: 0.98rem; font-weight: 800; color: var(--gold-race); padding: 4px 12px; border-radius: 99px; background: rgba(255,183,3,0.16); margin-bottom: 6px; animation: pulseGlow 1.4s infinite alternate; }
+    @keyframes pulseGlow { 0% { opacity: 1; } 100% { opacity: 0.5; } }
+    .timer-digits { font-size: 2.3rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .locked-question-box { opacity: 0.5; pointer-events: none; margin-top: 10px; }
+    .locked-question-box.unlocked { opacity: 1; pointer-events: auto; }
+    input[type="text"], input[type="password"] { width: 100%; padding: 13px 15px; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 1rem; outline: none; background: #f8fafc; margin-bottom: 10px; }
+    .feedback-box { padding: 11px 13px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; margin-top: 10px; display: none; }
+    .feedback-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .pinhas-finish-box { display: flex; flex-direction: column; align-items: center; background: linear-gradient(180deg, #e0f7fa, #f0f9ff); border: 2px solid #7dd3fc; border-radius: 20px; padding: 14px; margin: 12px 0; }
+    .speech-bubble { position: relative; background: #fff; border: 2px solid var(--ocean-bright); border-radius: 18px; padding: 10px 16px; font-size: 1.15rem; font-weight: 900; color: var(--ocean-deep); margin-bottom: 12px; }
+    .speech-bubble::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); border-width: 10px 10px 0; border-style: solid; border-color: var(--ocean-bright) transparent transparent; }
+    .pinhas-photo-anim { width: 145px; height: 175px; object-fit: cover; border-radius: 22px; border: 3px solid #38bdf8; box-shadow: 0 10px 24px rgba(0,119,182,0.3); animation: pinhasAlive 3.2s ease-in-out infinite alternate; }
+    @keyframes pinhasAlive { 0% { transform: translateY(0) scale(1) rotate(-1.5deg); } 100% { transform: translateY(-7px) scale(1.03) rotate(1.5deg); } }
+    .glow-finish-title { font-size: 1.55rem; font-weight: 900; color: var(--ocean-deep); text-shadow: 0 0 14px rgba(255,183,3,0.8); margin: 8px 0; }
+    .rank-banner { background: linear-gradient(135deg, #fef08a, #fde047); border: 2px solid #eab308; color: #713f12; padding: 12px; border-radius: 16px; font-size: 1.15rem; font-weight: 900; margin: 10px 0; }
+    .uv-hint-box { background: #2e1065; color: #f3e8ff; border: 2px solid #a855f7; border-radius: 14px; padding: 12px; font-weight: 800; font-size: 0.95rem; margin: 10px 0; box-shadow: 0 0 18px rgba(168,85,247,0.45); }
+    .live-board { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 12px; margin-top: 14px; text-align: right; }
+    .live-board h4 { font-size: 0.9rem; color: var(--ocean-mid); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .board-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem; }
+    .board-row:last-child { border-bottom: none; }
+    .board-row.me { background: #e0f2fe; border-radius: 8px; font-weight: 800; }
+    .admin-modal-overlay { position: fixed; inset: 0; background: rgba(2,16,30,0.84); z-index: 99; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .admin-modal { background: #fff; border-radius: 22px; padding: 18px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; }
+    .admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .hidden-reset-zone { text-align: center; margin-top: 26px; opacity: 0.25; }
+    .hidden-reset-zone button { background: none; border: none; color: #94a3b8; font-size: 0.7rem; cursor: pointer; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <canvas id="fwCanvas" class="hidden"></canvas>
-  <div class="ambient" id="ambient"><div class="side-wave l"></div><div class="side-wave r"></div></div>
+  <canvas id="fireworksCanvas" class="hidden"></canvas>
+  <div class="ambient-ocean" id="ambientOcean">
+    <div class="side-wave left"></div>
+    <div class="side-wave right"></div>
+  </div>
 
-  <div class="wrap">
-    <header class="header">
-      <div class="brand">
-        <div class="logo-btn" onclick="tapLogo()"><img src="logo.png" alt="לוגו" onerror="this.style.display='none'" /></div>
-        <div><h1>המירוץ לאקווריום</h1><span>אקווריום ישראל • ירושלים</span></div>
+  <div class="app-container">
+    <header class="header-card">
+      <div class="brand-group">
+        <div class="logo-wrap" onclick="handleLogoTap()">
+          <img src="logo.png" alt="אקווריום ישראל" onerror="this.style.display='none'" />
+        </div>
+        <div class="brand-titles">
+          <h1>המירוץ לאקווריום</h1>
+          <span>אקווריום ישראל • ירושלים</span>
+        </div>
       </div>
-      <div class="team-pill" id="teamBadge"></div>
+      <div class="team-badge" id="headerTeamBadge"></div>
     </header>
 
-    <div class="prog-box" id="progBox">
-      <div class="prog-top"><span id="progLbl">תחנה 6 מתוך 9</span><span id="progPct">56%</span></div>
-      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:56%"></div></div>
+    <div class="progress-wrapper" id="progressWrapper">
+      <div class="progress-top">
+        <span id="progressLabel">תחנה 6 מתוך 9</span>
+        <span id="progressPercent">56%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
 
-    <section class="card" id="stCard">
-      <div class="pill" id="stPill"></div>
+    <section class="main-card" id="screenStation">
+      <div class="badge-pill" id="stBadge"></div>
       <h2 id="stTitle"></h2>
       <p class="desc" id="stDesc"></p>
 
-      <div class="stage">
-        <div id="vidWrap"><div class="shield" onclick="toggleVid()"></div><div id="ytMount"></div></div>
-        <div id="aqStage" class="hidden"></div>
+      <div class="media-stage">
+        <div id="videoContainer">
+          <div class="video-shield" onclick="togglePlay()"></div>
+          <div id="ytPlayerMount"></div>
+        </div>
+        <div id="aquariumStage" class="hidden"></div>
       </div>
 
-      <div id="vidCtrls" class="stack">
-        <button class="btn btn-pri" onclick="toggleVid()">▶️ הפעלה / השהיה</button>
-        <div class="lock-msg" id="lockMsg">🔒 המשימה נפתחת בסוף הסרטון</div>
-        <button class="btn btn-gold hidden" id="openBtn" onclick="openTask()">המשימה נפתחה! לחצו להמשך ➔</button>
+      <div id="videoControlsArea" class="btn-stack">
+        <button class="btn btn-primary" id="playPauseBtn" onclick="togglePlay()">▶️ הפעלה / השהיה</button>
+        <div class="video-lock-notice" id="videoLockNotice">🔒 המשימה נפתחת בסוף הסרטון</div>
+        <button class="btn btn-gold hidden" id="openTaskBtn" onclick="openStationTask()"></button>
       </div>
 
-      <div id="taskBox" class="hidden"></div>
-      <div class="err" id="errBox"></div>
+      <div id="taskArea" class="hidden"></div>
+      <div class="feedback-box feedback-error" id="stationError"></div>
 
-      <div class="board">
-        <h4>📊 טבלת הקבוצות החיה</h4>
-        <div id="stBoard">טוען נתונים...</div>
-      </div>
-    </section>
-
-    <section class="card hidden" id="finCard" style="text-align:center;">
-      <div style="margin-bottom:6px;"><img src="logo.png" alt="לוגו" style="height:46px;" onerror="this.style.display='none'" /></div>
-      <div class="pill">👑🏆 סיום המירוץ 🏆👑</div>
-      <div class="finish-title">כל הכבוד! סיימתם את המרוץ!</div>
-      <p class="desc" style="margin-bottom:4px;">צוות <strong id="finTeam"></strong>, השלמתם בהצלחה את כל 9 התחנות!</p>
-      <div class="rank-box" id="rankBox">מחשב מיקום...</div>
-      <div class="uv-card">🔦 האירו עם הפנסים שקיבלתם על תצוגת האלמוגים!</div>
-
-      <div class="pinhas-end">
-        <div class="bubble">כל הכבוד! 🎉</div>
-        <img src="pinhas.png" alt="פנחס התמנון" class="pinhas-float" />
-      </div>
-
-      <div class="board">
-        <h4>🏆 דירוג המירוץ החי</h4>
-        <div id="finBoard"></div>
+      <div class="live-board">
+        <h4><span>📊 טבלת הקבוצות החיה</span><span style="font-size:0.75rem; color:#64748b;">מתעדכן אוטומטית</span></h4>
+        <div id="stationBoardRows">טוען נתונים...</div>
       </div>
     </section>
 
-    <div class="reset-hide"><button onclick="document.getElementById('rstModal').classList.remove('hidden')">איפוס נתוני קבוצה</button></div>
+    <section class="main-card hidden" id="screenFinish" style="text-align:center;">
+      <div style="margin-bottom:6px;">
+        <img src="logo.png" alt="אקווריום ישראל" style="height:46px;" onerror="this.style.display='none'" />
+      </div>
+      <div class="badge-pill">👑🏆 סיום המירוץ 🏆👑</div>
+      <div class="glow-finish-title">כל הכבוד! סיימתם את המרוץ!</div>
+      <p class="desc" style="margin-bottom:6px;">צוות <strong id="finishTeamName"></strong>, השלמתם בהצלחה את כל 9 התחנות!</p>
+      <div class="rank-banner" id="finishRankBanner">מחשב את המיקום שלכם...</div>
+      <div class="uv-hint-box">🔦 האירו עם הפנסים שקיבלתם על תצוגת האלמוגים!</div>
+
+      <div class="pinhas-finish-box">
+        <div class="speech-bubble">כל הכבוד! 🎉</div>
+        <img src="pinhas.png" alt="פנחס התמנון" class="pinhas-photo-anim" />
+      </div>
+
+      <div class="live-board">
+        <h4><span>🏆 דירוג המירוץ החי</span></h4>
+        <div id="finishBoardRows"></div>
+      </div>
+    </section>
+
+    <div class="hidden-reset-zone">
+      <button onclick="askResetConfirm()">איפוס נתוני קבוצה</button>
+    </div>
   </div>
 
-  <div class="modal-bg hidden" id="rstModal">
-    <div class="modal" style="text-align:center;">
-      <h3 style="margin-bottom:8px;">⚠️ איפוס נתונים</h3>
-      <p style="font-weight:700; margin-bottom:14px;">האם אתה בטוח?</p>
+  <div class="admin-modal-overlay hidden" id="resetConfirmModal">
+    <div class="admin-modal" style="text-align:center;">
+      <h3 style="color:var(--ocean-deep); margin-bottom:10px;">⚠️ איפוס נתונים</h3>
+      <p style="font-size:0.98rem; font-weight:700; margin-bottom:16px;">האם אתה בטוח?</p>
       <div style="display:flex; gap:10px;">
-        <button class="btn btn-red" onclick="doReset()">כן</button>
-        <button class="btn btn-sec" onclick="document.getElementById('rstModal').classList.add('hidden')">לא</button>
+        <button class="btn btn-danger" onclick="confirmResetYes()">כן</button>
+        <button class="btn btn-secondary" onclick="closeResetConfirm()">לא</button>
       </div>
     </div>
   </div>
 
-  <div class="modal-bg hidden" id="admModal">
-    <div class="modal">
-      <h3 style="margin-bottom:8px;">🔐 לוח בקרה ומנהלים</h3>
-      <div id="admLogin">
-        <input type="password" id="admPin" placeholder="קוד מנהל" inputmode="numeric" />
-        <div class="stack">
-          <button class="btn btn-pri" onclick="checkPin()">כניסה</button>
-          <button class="btn btn-sec" onclick="document.getElementById('admModal').classList.add('hidden')">סגירה</button>
+  <div class="admin-modal-overlay hidden" id="adminModalOverlay">
+    <div class="admin-modal">
+      <h3 style="color:var(--ocean-deep); margin-bottom:8px;">🔐 לוח בקרה ומנהלים</h3>
+      <div id="adminLoginView">
+        <input type="password" id="adminCodeInput" placeholder="קוד מנהל (1919)" inputmode="numeric" />
+        <div class="btn-stack">
+          <button class="btn btn-primary" onclick="verifyAdminCode()">כניסה</button>
+          <button class="btn btn-secondary" onclick="closeAdminModal()">סגירה</button>
         </div>
-        <div class="err" id="admErr">קוד שגוי</div>
+        <div class="feedback-box feedback-error" id="adminError">קוד שגוי</div>
       </div>
-      <div id="admPanel" class="hidden">
-        <div class="adm-grid">
-          <button class="btn btn-sec" onclick="goPart1(1)">1</button>
-          <button class="btn btn-sec" onclick="goPart1(2)">2</button>
-          <button class="btn btn-sec" onclick="goPart1(3)">3</button>
-          <button class="btn btn-sec" onclick="goPart1(4)">4</button>
-          <button class="btn btn-sec" onclick="goPart1(5)">5</button>
-          <button class="btn btn-sec" onclick="jumpTo(6)">6</button>
-          <button class="btn btn-sec" onclick="jumpTo(7)">7</button>
-          <button class="btn btn-sec" onclick="jumpTo(8)">8</button>
-          <button class="btn btn-sec" onclick="jumpTo(9)">9</button>
+      <div id="adminControlsView" class="hidden">
+        <p style="font-size:0.85rem; font-weight:700; color:var(--ocean-mid);">קפיצה מהירה לתחנה:</p>
+        <div class="admin-grid">
+          <button class="btn btn-secondary" onclick="jumpToPart1(1)">תחנה 1</button>
+          <button class="btn btn-secondary" onclick="jumpToPart1(2)">תחנה 2</button>
+          <button class="btn btn-secondary" onclick="jumpToPart1(3)">תחנה 3</button>
+          <button class="btn btn-secondary" onclick="jumpToPart1(4)">תחנה 4</button>
+          <button class="btn btn-secondary" onclick="jumpToPart1(5)">תחנה 5</button>
+          <button class="btn btn-secondary" onclick="loadStation(6)">תחנה 6</button>
+          <button class="btn btn-secondary" onclick="loadStation(7)">תחנה 7</button>
+          <button class="btn btn-secondary" onclick="loadStation(8)">תחנה 8</button>
+          <button class="btn btn-secondary" onclick="loadStation(9)">תחנה 9</button>
         </div>
-        <div class="stack">
-          <button class="btn btn-gold" onclick="unlockNow()">🔓 פתח נעילה נוכחית</button>
-          <button class="btn btn-sec" onclick="syncCloud('get')">🔄 רענן טבלת קבוצות</button>
-          <button class="btn btn-red" onclick="resetCloudAll()">🗑️ איפוס כל הטבלה בענן</button>
+        <div class="btn-stack">
+          <button class="btn btn-gold" onclick="adminUnlockCurrent()">🔓 פתח נעילה נוכחית</button>
+          <button class="btn btn-secondary" onclick="syncSheet('get')">🔄 רענן טבלת קבוצות</button>
+          <button class="btn btn-danger" onclick="adminResetSheetAll()">🗑️ איפוס כל הטבלה בענן</button>
         </div>
-        <div class="board"><h4>📋 כל הקבוצות</h4><div id="admTeams">טוען...</div></div>
-        <div class="stack"><button class="btn btn-pri" onclick="document.getElementById('admModal').classList.add('hidden')">סגירה</button></div>
+        <div class="live-board" style="margin-top:12px;">
+          <h4><span>📋 כל הקבוצות הפעילות</span></h4>
+          <div id="adminTeamsList">טוען...</div>
+        </div>
+        <div class="btn-stack">
+          <button class="btn btn-primary" onclick="closeAdminModal()">סגירה</button>
+        </div>
       </div>
     </div>
   </div>
@@ -205,420 +279,512 @@
   <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzgJ5tqkQ1qPTBJQRpkl6WhotU1QP9d3R1LLU98O2ICY4uLTYBpdKMZNubof-MYhu_wHg/exec';
-    const KEY = 'aquarium_race_v2';
-    let st = JSON.parse(localStorage.getItem(KEY) || '{}');
-    if (!st.teamName) { window.location.href = 'index.html'; }
-    if (!st.step || st.step < 6) st.step = 6;
-    if (!st.unlocked) st.unlocked = {};
-    if (!st.photos) st.photos = {};
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramTeam = urlParams.get('team');
+    const paramSt = parseInt(urlParams.get('st') || '0', 10);
 
-    let player = null, ytReady = false, taps = 0, tapT = null, swInt = null, selOpt = null, fwActive = false;
+    let state = {
+      team: (paramTeam && paramTeam.trim()) ? paramTeam.trim() : (localStorage.getItem('aq_team') || 'צוות החוקרים'),
+      step: (paramSt >= 6 && paramSt <= 10) ? paramSt : (parseInt(localStorage.getItem('aq_step') || '6', 10)),
+      admin: localStorage.getItem('aq_admin') === 'true'
+    };
+    if (state.step < 6) state.step = 6;
+    localStorage.setItem('aq_team', state.team);
+    localStorage.setItem('aq_step', String(state.step));
+
+    let player = null, ytReady = false, endTimer = null, swTimer = null;
+    let photoOk = false, selectedOpt = -1, teamsCache = [];
 
     const STATIONS = {
       6: {
-        pill: 'תחנה 6 מתוך 9', title: 'מעבר לתצוגה עם 5 כרישים', desc: 'צפו בסרטון כדי לפתוח את משימת הצילום.', vid: 'I5dj-ZEdEh0', type: 'photo',
-        q: 'צלמו את תצוגת הכרישים שראיתם (ודאו שהתמונה מציגה את האקווריום).',
-        scene: `<div class="sc sc-sharks"><div class="bed"></div>
-          <svg class="sw-r" style="top:14%;width:95px;animation-duration:11s" viewBox="0 0 120 45"><path d="M5,25 Q35,5 75,18 L105,6 L96,24 L112,38 L78,30 Q40,40 5,25 Z" fill="#475569"/><path d="M52,14 L64,2 L68,16 Z" fill="#334155"/><polygon points="103,7 108,11 101,13" fill="#0f172a"/></svg>
-          <svg class="sw-l" style="top:34%;width:90px;animation-duration:13s" viewBox="0 0 120 45"><path d="M115,25 Q85,5 45,18 L15,6 L24,24 L8,38 L42,30 Q80,40 115,25 Z" fill="#64748b"/><path d="M68,14 L56,2 L52,16 Z" fill="#334155"/><polygon points="17,7 12,11 19,13" fill="#0f172a"/></svg>
-          <svg class="sw-r" style="top:54%;width:85px;animation-duration:9.5s;animation-delay:-3s" viewBox="0 0 120 45"><path d="M5,25 Q35,5 75,18 L105,6 L96,24 L112,38 L78,30 Q40,40 5,25 Z" fill="#475569"/><path d="M52,14 L64,2 L68,16 Z" fill="#334155"/><polygon points="103,7 108,11 101,13" fill="#0f172a"/></svg>
-          <svg class="sw-r" style="bottom:22px;width:105px;animation-duration:15s" viewBox="0 0 130 40"><ellipse cx="55" cy="24" rx="40" ry="11" fill="#b45309"/><path d="M90,22 Q112,18 126,26 Q110,30 88,28 Z" fill="#92400e"/><circle cx="40" cy="21" r="2.2" fill="#fef08a"/><circle cx="55" cy="25" r="2.2" fill="#fef08a"/><circle cx="70" cy="22" r="2.2" fill="#fef08a"/></svg>
-          <svg class="sw-l" style="bottom:18px;width:100px;animation-duration:17s;animation-delay:-5s" viewBox="0 0 130 40"><ellipse cx="75" cy="24" rx="40" ry="11" fill="#d97706"/><path d="M40,22 Q18,18 4,26 Q20,30 42,28 Z" fill="#b45309"/><circle cx="62" cy="22" r="2.2" fill="#fef08a"/><circle cx="78" cy="25" r="2.2" fill="#fef08a"/><circle cx="92" cy="21" r="2.2" fill="#fef08a"/></svg>
-        </div>`
+        badge: 'תחנה 6 מתוך 9 • מעבר לתצוגה עם 5 כרישים',
+        title: '🦈 צילום בתצוגה עם 5 כרישים',
+        desc: 'צפו בסרטון. בסיומו תיפתח משימת צילום של התצוגה עם 5 כרישים.',
+        videoId: 'I5dj-ZEdEh0',
+        btnText: '📸 פתיחת משימת הצילום',
+        type: 'photo',
+        camLabel: 'צלמו את התצוגה עם 5 כרישים',
+        submitLabel: 'שלחו את התמונה לפנחס! 🐙',
+        scene: 'sharks5'
       },
       7: {
-        pill: 'תחנה 7 מתוך 9', title: 'ספירת דגי השונית', desc: 'צפו בסרטון כדי להתחיל את אתגר 30 השניות.', vid: 'iazqz5Bta6A', type: 'timerCount',
-        q: 'כמה דגים מצאתם?',
-        scene: `<div class="sc sc-hide"><div class="bed"></div>
-          <svg style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:130px;height:110px;z-index:2" viewBox="0 0 120 100"><path d="M60,95 L60,55 M60,70 L35,42 M60,62 L85,38 M45,52 L32,26 M75,50 L88,24 M60,55 L58,20" stroke="#f43f5e" stroke-width="11" stroke-linecap="round"/><path d="M60,95 L60,55 M60,70 L35,42 M60,62 L85,38" stroke="#fda4af" stroke-width="4" stroke-linecap="round"/></svg>
-          <svg class="hide-fish" style="top:22%;left:18%;width:38px;--hx:90px;--hy:45px" viewBox="0 0 40 24"><ellipse cx="22" cy="12" rx="13" ry="8" fill="#fbbf24"/><polygon points="9,12 1,5 1,19" fill="#f59e0b"/></svg>
-          <svg class="hide-fish" style="top:28%;right:18%;width:38px;--hx:-90px;--hy:40px;animation-delay:0.8s" viewBox="0 0 40 24"><ellipse cx="18" cy="12" rx="13" ry="8" fill="#38bdf8"/><polygon points="31,12 39,5 39,19" fill="#0284c7"/></svg>
-          <svg class="hide-fish" style="top:52%;left:22%;width:34px;--hx:80px;--hy:15px;animation-delay:1.5s" viewBox="0 0 40 24"><ellipse cx="22" cy="12" rx="12" ry="7" fill="#a855f7"/><polygon points="10,12 2,6 2,18" fill="#7e22ce"/></svg>
-          <svg class="hide-fish" style="top:48%;right:22%;width:34px;--hx:-80px;--hy:18px;animation-delay:2.1s" viewBox="0 0 40 24"><ellipse cx="18" cy="12" rx="12" ry="7" fill="#34d399"/><polygon points="30,12 38,6 38,18" fill="#059669"/></svg>
-        </div>`
+        badge: 'תחנה 7 מתוך 9 • שונית האלמוגים',
+        title: '🪸 ספירת הדגים המסתתרים באלמוג',
+        desc: 'צפו בסרטון. בסיומו יופיע סטופר של 30 שניות לספירת הדגים!',
+        videoId: 'iazqz5Bta6A',
+        btnText: '⏱️ פתיחת סטופר ספירת הדגים',
+        type: 'stopwatch_count',
+        scene: 'coral_hide'
       },
       8: {
-        pill: 'תחנה 8 מתוך 9', title: 'תצוגת האלמוגים', desc: 'צפו בסרטון, צלמו את האלמוגים וענו על השאלה.', vid: 'u6GG8VP50qg', type: 'photoAndMcq',
-        q: 'מי מהבאים הוא בעל חיים?', opts: ['חסה', 'מספריים', 'אלמוג', 'משרוקית'], ans: 2,
-        scene: `<div class="sc sc-sharks"><div class="bed"></div>
-          <svg style="position:absolute;bottom:16px;left:22%;width:85px" viewBox="0 0 90 80"><path d="M45,75 Q25,45 15,20 M45,75 Q45,40 45,12 M45,75 Q65,45 75,20" stroke="#fb7185" stroke-width="9" stroke-linecap="round" fill="none"/></svg>
-          <svg style="position:absolute;bottom:16px;right:22%;width:85px" viewBox="0 0 90 80"><circle cx="45" cy="48" r="26" fill="#38bdf8"/><path d="M25,45 Q45,30 65,45 M25,55 Q45,40 65,55" stroke="#0369a1" stroke-width="3" fill="none"/></svg>
-        </div>`
+        badge: 'תחנה 8 מתוך 9 • תצוגת האלמוגים',
+        title: '🪸 חידת האלמוג הזוהר',
+        desc: 'צפו בסרטון. בסיומו צלמו את אקווריום האלמוגים החשוך וענו על השאלה!',
+        videoId: 'u6GG8VP50qg',
+        btnText: '📸 פתיחת משימת האלמוגים',
+        type: 'photo_mcq',
+        camLabel: 'צלמו את אקווריום האלמוגים החשוך',
+        question: 'מי מהבאים הוא בעל חיים?',
+        options: ['חסה', 'מספריים', 'אלמוג', 'משרוקית'],
+        correct: 2,
+        submitLabel: 'שלחו את התמונה והתשובה לפנחס! 🐙',
+        scene: 'coral_hide'
       },
       9: {
-        pill: 'תחנה 9 מתוך 9 • תחנה אחרונה!', title: 'האלמוגים הזוהרים', desc: 'צפו בסרטון הסיום של פנחס התמנון!', vid: 'MIkgEBRPDRU', type: 'finalUv',
-        scene: `<div class="sc sc-uv"><div class="uv-beam"></div><div class="bed"></div>
-          <svg class="uv-coral" style="left:12%;width:85px;--c:#f43f5e" viewBox="0 0 90 80"><path d="M45,75 L45,40 M45,55 L22,30 M45,50 L68,28" stroke="#fb7185" stroke-width="10" stroke-linecap="round"/></svg>
-          <svg class="uv-coral" style="left:41%;width:90px;--c:#22c55e;animation-delay:-1.5s" viewBox="0 0 90 80"><ellipse cx="45" cy="52" rx="32" ry="22" fill="#4ade80"/></svg>
-          <svg class="uv-coral" style="right:12%;width:85px;--c:#38bdf8;animation-delay:-3s" viewBox="0 0 90 80"><path d="M30,75 L25,25 M45,75 L45,18 M60,75 L65,25" stroke="#38bdf8" stroke-width="9" stroke-linecap="round"/></svg>
-        </div>`
+        badge: 'תחנה 9 מתוך 9 • קו הסיום!',
+        title: '🔦 סוד האלמוגים וקו הסיום',
+        desc: 'צפו בסרטון הסיום! מיד בסיומו מחכה לכם הפתעת סיום זוהרת.',
+        videoId: 'MIkgEBRPDRU',
+        btnText: '🎉 סיום המירוץ והדלקת הפנסים!',
+        type: 'finish_uv',
+        scene: 'uv_reef'
       }
     };
 
-    function save() { localStorage.setItem(KEY, JSON.stringify(st)); }
-    function onYouTubeIframeAPIReady() { ytReady = true; render(); }
-
     function initBubbles() {
-      const amb = document.getElementById('ambient');
+      const box = document.getElementById('ambientOcean');
       for (let i = 0; i < 16; i++) {
         const b = document.createElement('div');
         b.className = 'bg-bubble';
-        const sz = 6 + Math.random() * 14;
-        b.style.width = sz + 'px'; b.style.height = sz + 'px';
+        const s = 6 + Math.random() * 14;
+        b.style.width = s + 'px'; b.style.height = s + 'px';
         b.style.left = (Math.random() * 100) + '%';
-        b.style.animationDuration = (7 + Math.random() * 9) + 's';
-        b.style.animationDelay = (-Math.random() * 10) + 's';
-        amb.appendChild(b);
+        b.style.animationDuration = (6 + Math.random() * 8) + 's';
+        b.style.animationDelay = (Math.random() * 5) + 's';
+        box.appendChild(b);
       }
     }
 
-    function render() {
-      document.getElementById('teamBadge').textContent = 'צוות ' + st.teamName;
-      clearInterval(swInt);
-      if (st.step >= 10) {
-        showFinish();
+    function onYouTubeIframeAPIReady() { ytReady = true; }
+
+    function createYT(vid) {
+      clearInterval(endTimer);
+      const vc = document.getElementById('videoContainer');
+      const aq = document.getElementById('aquariumStage');
+      aq.classList.add('hidden');
+      vc.classList.remove('hidden');
+      vc.innerHTML = '<div class="video-shield" onclick="togglePlay()"></div><div id="ytPlayerMount"></div>';
+
+      if (!ytReady || typeof YT === 'undefined') {
+        setTimeout(() => createYT(vid), 300);
         return;
       }
-      document.getElementById('stCard').classList.remove('hidden');
-      document.getElementById('finCard').classList.add('hidden');
-      document.getElementById('progBox').classList.remove('hidden');
-
-      const s = STATIONS[st.step];
-      const pct = Math.round(((st.step - 1) / 9) * 100);
-      document.getElementById('progLbl').textContent = s.pill;
-      document.getElementById('progPct').textContent = pct + '%';
-      document.getElementById('progFill').style.width = pct + '%';
-
-      document.getElementById('stPill').textContent = s.pill;
-      document.getElementById('stTitle').textContent = s.title;
-      document.getElementById('stDesc').textContent = s.desc;
-      document.getElementById('errBox').style.display = 'none';
-
-      document.getElementById('vidWrap').classList.remove('hidden');
-      document.getElementById('aqStage').classList.add('hidden');
-      document.getElementById('vidCtrls').classList.remove('hidden');
-      document.getElementById('taskBox').classList.add('hidden');
-
-      if (st.unlocked[st.step]) {
-        document.getElementById('lockMsg').classList.add('hidden');
-        document.getElementById('openBtn').classList.remove('hidden');
-      } else {
-        document.getElementById('lockMsg').classList.remove('hidden');
-        document.getElementById('openBtn').classList.add('hidden');
-      }
-
-      loadYt(s.vid);
-      syncCloud('get');
-    }
-
-    function loadYt(vidId) {
-      if (!ytReady) return;
-      if (player && player.destroy) { try { player.destroy(); } catch(e){} }
-      document.getElementById('ytMount').innerHTML = '<div id="ytFrame"></div>';
-      player = new YT.Player('ytFrame', {
-        videoId: vidId,
-        playerVars: { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+      player = new YT.Player('ytPlayerMount', {
+        videoId: vid,
+        playerVars: { autoplay: 1, controls: 0, disablekb: 1, rel: 0, playsinline: 1, modestbranding: 1 },
         events: {
+          onReady: (e) => {
+            e.target.playVideo();
+            endTimer = setInterval(() => {
+              if (!player || typeof player.getDuration !== 'function') return;
+              const d = player.getDuration(), c = player.getCurrentTime();
+              if (d > 0 && d - c <= 1.2) { clearInterval(endTimer); unlockVideoBtn(); }
+            }, 600);
+          },
           onStateChange: (e) => {
-            if (e.data === YT.PlayerState.ENDED) {
-              st.unlocked[st.step] = true; save();
-              document.getElementById('lockMsg').classList.add('hidden');
-              document.getElementById('openBtn').classList.remove('hidden');
-            }
+            if (e.data === YT.PlayerState.ENDED) { clearInterval(endTimer); unlockVideoBtn(); }
           }
         }
       });
     }
 
-    function toggleVid() {
-      if (!player || !player.getPlayerState) return;
+    function togglePlay() {
+      if (!player || typeof player.getPlayerState !== 'function') return;
       player.getPlayerState() === YT.PlayerState.PLAYING ? player.pauseVideo() : player.playVideo();
     }
 
-    function openTask() {
-      if (player && player.pauseVideo) { try { player.pauseVideo(); } catch(e){} }
-      const s = STATIONS[st.step];
-      if (s.type === 'finalUv') {
-        st.step = 10; save();
-        syncCloud('update');
-        showFinish();
-        return;
-      }
-      document.getElementById('vidWrap').classList.add('hidden');
-      document.getElementById('vidCtrls').classList.add('hidden');
-      const aq = document.getElementById('aqStage');
-      aq.innerHTML = s.scene;
+    function unlockVideoBtn() {
+      document.getElementById('videoLockNotice').classList.add('hidden');
+      document.getElementById('openTaskBtn').classList.remove('hidden');
+    }
+
+    function renderAquarium(type) {
+      const vc = document.getElementById('videoContainer');
+      const aq = document.getElementById('aquariumStage');
+      if (player && typeof player.stopVideo === 'function') player.stopVideo();
+      vc.classList.add('hidden');
       aq.classList.remove('hidden');
 
-      const tb = document.getElementById('taskBox');
-      tb.classList.remove('hidden');
-      selOpt = null;
-      const sendBtnHtml = `<img src="pinhas.png" class="pinhas-mini" alt=""/> שליחה לפנחס התמנון`;
-
-      if (s.type === 'photo') {
-        const hasP = !!st.photos[st.step];
-        tb.innerHTML = `
-          <div class="cam-box">
-            <p style="font-weight:800;margin-bottom:8px;">📸 ${s.q}</p>
-            <input type="file" id="camIn" accept="image/*" capture="environment" class="hidden" onchange="verifyImg(this)" />
-            <button class="btn btn-pri" onclick="document.getElementById('camIn').click()">📷 פתיחת מצלמה לצילום</button>
-            <div class="prev-wrap" id="prevWrap" style="display:${hasP?'block':'none'}">
-              <img id="prevImg" src="${st.photos[st.step]||''}" />
-              <div class="ok-tag">✓ התמונה אומתה בהצלחה!</div>
-            </div>
-          </div>
-          <button class="btn btn-gold" id="subBtn" ${hasP?'':'disabled'} onclick="nextStep()">${sendBtnHtml}</button>`;
-      } else if (s.type === 'timerCount') {
-        if (!st.s7End) { st.s7End = Date.now() + 30000; save(); }
-        tb.innerHTML = `
-          <div class="sw-box">
-            <div style="font-weight:800;color:var(--gold);margin-bottom:4px;">⏳ ספרו כמה דגים מסתתרים באלמוג!</div>
-            <div class="sw-digits" id="swDigits">00:30</div>
-          </div>
-          <div id="qLock" class="locked">
-            <p style="font-weight:800;margin-bottom:6px;">❓ ${s.q}</p>
-            <input type="text" id="cntIn" placeholder="הקלידו מספר (בספרות או במילים)..." disabled />
-            <button class="btn btn-gold" id="subBtn" disabled onclick="checkCount()">${sendBtnHtml}</button>
+      if (type === 'sharks5') {
+        aq.innerHTML = `
+          <div class="aquarium-scene scene-reef-sharks">
+            <div class="swim-right" style="top:18%; animation-duration:10s; font-size:2rem;">🦈</div>
+            <div class="swim-left" style="top:34%; animation-duration:12s; font-size:1.8rem;">🦈</div>
+            <div class="swim-right" style="top:52%; animation-duration:9s; animation-delay:2s; font-size:2.1rem;">🦈</div>
+            <div class="swim-left" style="top:65%; animation-duration:11s; animation-delay:1s; font-size:1.7rem;">🦈</div>
+            <div class="swim-right" style="top:28%; animation-duration:14s; animation-delay:3s; font-size:1.9rem;">🦈</div>
+            <div class="seabed"></div>
           </div>`;
-        runTimer();
-      } else if (s.type === 'photoAndMcq') {
-        const hasP = !!st.photos[st.step];
-        let optsHtml = s.opts.map((o, i) => `<button class="opt" onclick="pickOpt(this, ${i})">${o}</button>`).join('');
-        tb.innerHTML = `
-          <div class="cam-box">
-            <p style="font-weight:800;margin-bottom:8px;">📸 צלמו את תצוגת האלמוגים החשוכה</p>
-            <input type="file" id="camIn" accept="image/*" capture="environment" class="hidden" onchange="verifyImg(this)" />
-            <button class="btn btn-pri" onclick="document.getElementById('camIn').click()">📷 פתיחת מצלמה</button>
-            <div class="prev-wrap" id="prevWrap" style="display:${hasP?'block':'none'}">
-              <img id="prevImg" src="${st.photos[st.step]||''}" />
-              <div class="ok-tag">✓ תצוגת האלמוגים אומתה!</div>
-            </div>
-          </div>
-          <p style="font-weight:800;margin-bottom:8px;">❓ ${s.q}</p>
-          ${optsHtml}
-          <button class="btn btn-gold" id="subBtn" onclick="checkPhotoMcq()">${sendBtnHtml}</button>`;
+      } else if (type === 'coral_hide') {
+        aq.innerHTML = `
+          <div class="aquarium-scene scene-coral-hide">
+            <div style="position:absolute; bottom:18px; left:42%; font-size:3.2rem; z-index:2;">🪸</div>
+            <div class="reef-fish-hide" style="top:26%; left:22%; --hx:65px; --hy:45px; font-size:1.5rem;">🐠</div>
+            <div class="reef-fish-hide" style="top:32%; right:22%; --hx:-65px; --hy:40px; animation-delay:1.5s; font-size:1.5rem;">🐡</div>
+            <div class="reef-fish-hide" style="top:20%; left:46%; --hx:0px; --hy:55px; animation-delay:3s; font-size:1.4rem;">🐟</div>
+            <div class="seabed"></div>
+          </div>`;
+      } else if (type === 'uv_reef') {
+        aq.innerHTML = `
+          <div class="aquarium-scene scene-uv">
+            <div class="uv-beam"></div>
+            <div class="uv-coral" style="left:14%; --glow:#ff007f; font-size:2.7rem;">🪸</div>
+            <div class="uv-coral" style="left:38%; --glow:#00ff87; animation-delay:1.2s; font-size:3.1rem;">🪸</div>
+            <div class="uv-coral" style="left:64%; --glow:#00e5ff; animation-delay:2.4s; font-size:2.8rem;">🪸</div>
+            <div class="uv-coral" style="left:82%; --glow:#fde047; animation-delay:3.2s; font-size:2.4rem;">🪸</div>
+            <div class="seabed"></div>
+          </div>`;
       }
     }
 
-    function verifyImg(inp) {
-      const f = inp.files && inp.files[0];
-      if (!f) return;
-      const err = document.getElementById('errBox');
+    function loadStation(num) {
+      if (num < 6) { jumpToPart1(num); return; }
+      if (num >= 10) { showFinish(); return; }
+      state.step = num;
+      localStorage.setItem('aq_step', String(num));
+      syncSheet('update');
+
+      document.getElementById('screenFinish').classList.add('hidden');
+      document.getElementById('screenStation').classList.remove('hidden');
+      document.getElementById('headerTeamBadge').textContent = state.team;
+      document.getElementById('progressLabel').textContent = `תחנה ${num} מתוך 9`;
+      const pct = Math.round(((num - 1) / 9) * 100);
+      document.getElementById('progressPercent').textContent = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
+
+      const st = STATIONS[num];
+      document.getElementById('stBadge').textContent = st.badge;
+      document.getElementById('stTitle').textContent = st.title;
+      document.getElementById('stDesc').textContent = st.desc;
+      document.getElementById('openTaskBtn').textContent = st.btnText;
+      document.getElementById('stationError').style.display = 'none';
+      document.getElementById('taskArea').classList.add('hidden');
+      document.getElementById('videoControlsArea').classList.remove('hidden');
+
+      if (state.admin) {
+        document.getElementById('videoLockNotice').classList.add('hidden');
+        document.getElementById('openTaskBtn').classList.remove('hidden');
+      } else {
+        document.getElementById('videoLockNotice').classList.remove('hidden');
+        document.getElementById('openTaskBtn').classList.add('hidden');
+      }
+      createYT(st.videoId);
+    }
+
+    function openStationTask() {
+      const st = STATIONS[state.step];
+      if (st.type === 'finish_uv') {
+        showFinish();
+        return;
+      }
+      document.getElementById('videoControlsArea').classList.add('hidden');
+      renderAquarium(st.scene);
+      const area = document.getElementById('taskArea');
+      area.classList.remove('hidden');
+      photoOk = false;
+      selectedOpt = -1;
+
+      if (st.type === 'photo') {
+        area.innerHTML = `
+          <div class="camera-box">
+            <p style="font-weight:800; color:var(--ocean-mid); margin-bottom:8px;">${st.camLabel}</p>
+            <input type="file" id="camInput" accept="image/*" capture="environment" class="hidden" onchange="verifyAquariumPhoto(this)" />
+            <button class="btn btn-primary" onclick="document.getElementById('camInput').click()">📷 פתיחת מצלמה לצילום</button>
+            <div class="photo-preview-wrap" id="photoWrap">
+              <img id="photoImg" />
+              <div class="photo-verified-tag">✅ תמונת התצוגה אומתה!</div>
+            </div>
+          </div>
+          <button class="btn btn-gold" onclick="submitTask()"><img src="pinhas.png" class="mini-pinhas" /> ${st.submitLabel}</button>
+        `;
+      } else if (st.type === 'stopwatch_count') {
+        area.innerHTML = `
+          <div class="stopwatch-card">
+            <div class="pulse-instruction" id="swHint">לחצו הפעל וספרו כמה דגים מתחבאים באלמוג</div>
+            <div class="timer-digits" id="swDigits">00:30</div>
+            <button class="btn btn-gold" id="swStartBtn" style="margin-top:8px;" onclick="run30SecStopwatch()">▶️ הפעל סטופר (30 שניות)</button>
+          </div>
+          <div class="locked-question-box ${state.admin ? 'unlocked' : ''}" id="countLockBox">
+            <label style="font-weight:800; display:block; margin-bottom:6px;">כמה דגים מצאתם?</label>
+            <input type="text" id="fishCountInput" placeholder="הקלידו מספר (לדוגמה: 5 או חמישה)" />
+            <button class="btn btn-gold" onclick="submitTask()"><img src="pinhas.png" class="mini-pinhas" /> שלחו את המספר לפנחס! 🐙</button>
+          </div>
+        `;
+      } else if (st.type === 'photo_mcq') {
+        const optsHtml = st.options.map((o, idx) => `<button class="option-btn" id="optBtn_${idx}" onclick="pickOpt(${idx})">${o}</button>`).join('');
+        area.innerHTML = `
+          <div class="camera-box">
+            <p style="font-weight:800; color:var(--ocean-mid); margin-bottom:8px;">${st.camLabel}</p>
+            <input type="file" id="camInput" accept="image/*" capture="environment" class="hidden" onchange="verifyAquariumPhoto(this)" />
+            <button class="btn btn-primary" onclick="document.getElementById('camInput').click()">📷 צילום אקווריום האלמוגים</button>
+            <div class="photo-preview-wrap" id="photoWrap">
+              <img id="photoImg" />
+              <div class="photo-verified-tag">✅ תמונת האקווריום אומתה!</div>
+            </div>
+          </div>
+          <p style="font-weight:800; margin-bottom:8px;">${st.question}</p>
+          <div class="options-list">${optsHtml}</div>
+          <button class="btn btn-gold" onclick="submitTask()"><img src="pinhas.png" class="mini-pinhas" /> ${st.submitLabel}</button>
+        `;
+      }
+    }
+
+    function verifyAquariumPhoto(input) {
+      const err = document.getElementById('stationError');
       err.style.display = 'none';
+      if (!input.files || !input.files[0]) return;
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
           const c = document.createElement('canvas');
-          c.width = 80; c.height = 80;
+          c.width = 64; c.height = 64;
           const ctx = c.getContext('2d');
-          ctx.drawImage(img, 0, 0, 80, 80);
-          const d = ctx.getImageData(0, 0, 80, 80).data;
-          let sumB = 0, blueDom = 0, darkPx = 0, brightPx = 0;
-          const total = 6400;
+          ctx.drawImage(img, 0, 0, 64, 64);
+          const d = ctx.getImageData(0, 0, 64, 64).data;
+          let sum = 0, blueBias = 0, darkPx = 0;
           for (let i = 0; i < d.length; i += 4) {
             const r = d[i], g = d[i+1], b = d[i+2];
-            const lum = (r + g + b) / 3;
-            sumB += lum;
+            const lum = 0.299*r + 0.587*g + 0.114*b;
+            sum += lum;
             if (lum < 115) darkPx++;
-            if (lum > 185) brightPx++;
-            if (b > r + 10 || (b > g && lum < 130)) blueDom++;
+            if (b >= r + 6 || g >= r + 8) blueBias++;
           }
-          const avgLum = sumB / total;
+          const total = d.length / 4;
+          const avgLum = sum / total;
           const darkRatio = darkPx / total;
-          const blueRatio = blueDom / total;
-          const brightRatio = brightPx / total;
+          const blueRatio = blueBias / total;
 
-          // Reject bright room/wall photos; accept underwater dark/blue/aquarium scenes
-          if (brightRatio > 0.38 || (avgLum > 145 && blueRatio < 0.25) || (darkRatio < 0.28 && blueRatio < 0.22)) {
-            err.textContent = '❌ התמונה מוארת מדי או לא נראית כמו אקווריום! כוונו את המצלמה לתצוגת המים החשוכה וצלמו שוב.';
+          if (avgLum > 148 && blueRatio < 0.25) {
+            photoOk = false;
+            document.getElementById('photoWrap').style.display = 'none';
+            err.textContent = '⚠️ התמונה מוארת מדי (נראית כמו חדר או קיר). צלמו מקרוב את האקווריום החשוך / המים הכחולים!';
             err.style.display = 'block';
-            inp.value = '';
             return;
           }
-          const smallC = document.createElement('canvas');
-          smallC.width = 320; smallC.height = Math.round(320 * (img.height / img.width));
-          smallC.getContext('2d').drawImage(img, 0, 0, smallC.width, smallC.height);
-          const dataUrl = smallC.toDataURL('image/jpeg', 0.7);
-          st.photos[st.step] = dataUrl; save();
-          document.getElementById('prevImg').src = dataUrl;
-          document.getElementById('prevWrap').style.display = 'block';
-          if (st.step === 6) document.getElementById('subBtn').disabled = false;
+          if (darkRatio < 0.22 && blueRatio < 0.22) {
+            photoOk = false;
+            document.getElementById('photoWrap').style.display = 'none';
+            err.textContent = '⚠️ לא זוהו גווני מים כחולים או תצוגה חשוכה. כוונו את המצלמה אל תוך האקווריום!';
+            err.style.display = 'block';
+            return;
+          }
+          photoOk = true;
+          document.getElementById('photoImg').src = e.target.result;
+          document.getElementById('photoWrap').style.display = 'block';
         };
         img.src = e.target.result;
       };
-      reader.readAsDataURL(f);
+      reader.readAsDataURL(input.files[0]);
     }
 
-    function runTimer() {
-      clearInterval(swInt);
-      const tick = () => {
-        const rem = Math.max(0, Math.ceil((st.s7End - Date.now()) / 1000));
-        const el = document.getElementById('swDigits');
-        if (el) el.textContent = '00:' + String(rem).padStart(2, '0');
-        if (rem <= 0) {
-          clearInterval(swInt);
-          const ql = document.getElementById('qLock');
-          if (ql) {
-            ql.classList.add('open');
-            document.getElementById('cntIn').disabled = false;
-            document.getElementById('subBtn').disabled = false;
-          }
+    function run30SecStopwatch() {
+      const btn = document.getElementById('swStartBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ סופרים דגים באלמוג...';
+      let left = 30;
+      clearInterval(swTimer);
+      swTimer = setInterval(() => {
+        left--;
+        document.getElementById('swDigits').textContent = '00:' + String(left).padStart(2, '0');
+        if (left <= 0) {
+          clearInterval(swTimer);
+          document.getElementById('swHint').textContent = '✅ הזמן הסתיים! הזינו כמה דגים מצאתם';
+          btn.textContent = '✅ הספירה הושלמה';
+          document.getElementById('countLockBox').classList.add('unlocked');
         }
-      };
-      tick();
-      swInt = setInterval(tick, 300);
+      }, 1000);
     }
 
-    function checkCount() {
-      const val = (document.getElementById('cntIn').value || '').trim();
-      const err = document.getElementById('errBox');
-      const numWords = ['אפס','אחד','אחת','שניים','שתיים','שני','שתי','שלוש','שלושה','ארבע','ארבעה','חמש','חמישה','שש','שישה','שבע','שבעה','שמונה','תשע','תשעה','עשר','עשרה','עשרים','שלושים','ארבעים','חמישים','מאה','הרבה','מלא'];
-      const hasDigit = /\d+/.test(val);
-      const hasWord = numWords.some(w => val.includes(w));
-      if (!val || (!hasDigit && !hasWord)) {
-        err.textContent = 'כתבו את מספר הדגים!';
-        err.style.display = 'block';
-        return;
-      }
-      nextStep();
+    function pickOpt(idx) {
+      selectedOpt = idx;
+      document.querySelectorAll('.option-btn').forEach((b, i) => b.classList.toggle('selected', i === idx));
     }
 
-    function pickOpt(btn, idx) {
-      selOpt = idx;
-      document.querySelectorAll('.opt').forEach(b => b.classList.remove('sel'));
-      btn.classList.add('sel');
+    function isHebrewOrDigitNumber(val) {
+      const clean = val.trim().replace(/[^֐-׿0-9]/g, '');
+      if (!clean) return false;
+      if (/\d+/.test(clean)) return true;
+      const numWords = ['אפס','אחד','אחת','שניים','שתיים','שני','שתי','שלוש','שלושה','ארבע','ארבעה','חמש','חמישה','שש','שישה','שבע','שבעה','שמונה','תשע','תשעה','עשר','עשרה','אחת עשרה','שנים עשר','שתים עשרה','עשרים','שלושים','ארבעים','חמישים','הרבה'];
+      return numWords.some(w => clean.includes(w));
     }
 
-    function checkPhotoMcq() {
-      const err = document.getElementById('errBox');
-      if (!st.photos[8]) {
-        err.textContent = 'יש לצלם קודם את תצוגת האלמוגים!';
-        err.style.display = 'block';
-        return;
-      }
-      if (selOpt === null) {
-        err.textContent = 'בחרו תשובה לשאלה!';
-        err.style.display = 'block';
-        return;
-      }
-      if (selOpt !== STATIONS[8].ans) {
-        err.textContent = 'לא מדויק — נסו שוב! רמז: הוא חי בים ובונה שוניות.';
-        err.style.display = 'block';
-        return;
-      }
-      nextStep();
-    }
+    function submitTask() {
+      const st = STATIONS[state.step];
+      const err = document.getElementById('stationError');
+      err.style.display = 'none';
 
-    function nextStep() {
-      st.step++;
-      save();
-      syncCloud('update');
-      render();
+      if (st.type === 'photo') {
+        if (!photoOk) { err.textContent = 'יש לצלם תחילה את תצוגת הכרישים!'; err.style.display = 'block'; return; }
+        loadStation(7);
+      } else if (st.type === 'stopwatch_count') {
+        const val = document.getElementById('fishCountInput').value || '';
+        if (!isHebrewOrDigitNumber(val)) {
+          err.textContent = 'כתבו את מספר הדגים!';
+          err.style.display = 'block';
+          return;
+        }
+        loadStation(8);
+      } else if (st.type === 'photo_mcq') {
+        if (!photoOk) { err.textContent = 'יש לצלם תחילה את אקווריום האלמוגים החשוך!'; err.style.display = 'block'; return; }
+        if (selectedOpt !== st.correct) { err.textContent = 'תשובה לא נכונה, נסו שוב! רמז: האלמוג חי וגדל בים.'; err.style.display = 'block'; return; }
+        loadStation(9);
+      }
     }
 
     function showFinish() {
-      document.getElementById('stCard').classList.add('hidden');
-      document.getElementById('progBox').classList.add('hidden');
-      document.getElementById('finCard').classList.remove('hidden');
-      document.getElementById('finTeam').textContent = st.teamName;
-      startFireworks();
-      syncCloud('update');
+      state.step = 10;
+      localStorage.setItem('aq_step', '10');
+      document.getElementById('screenStation').classList.add('hidden');
+      document.getElementById('progressWrapper').classList.add('hidden');
+      document.getElementById('screenFinish').classList.remove('hidden');
+      document.getElementById('finishTeamName').textContent = state.team;
+      launchFullScreenFireworks();
+      syncSheet('update');
     }
 
-    async function syncCloud(action) {
-      try {
-        const url = `${SHEET_URL}?action=${action}&team=${encodeURIComponent(st.teamName)}&step=${st.step}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data && data.teams) renderBoards(data.teams);
-      } catch (e) {}
-    }
+    function launchFullScreenFireworks() {
+      const canvas = document.getElementById('fireworksCanvas');
+      canvas.classList.remove('hidden');
+      const ctx = canvas.getContext('2d');
+      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
 
-    function renderBoards(teams) {
-      const sorted = [...teams].sort((a, b) => {
-        if (b.step !== a.step) return b.step - a.step;
-        if (a.finishedAt && b.finishedAt) return a.finishedAt.localeCompare(b.finishedAt);
-        return 0;
-      });
-      const rowsHtml = sorted.map((t, i) => {
-        const isMe = t.team === st.teamName;
-        const status = t.step >= 10 ? '🏆 סיימו!' : `תחנה ${t.step} / 9`;
-        return `<div class="b-row ${isMe?'me':''}"><span>${i+1}. ${t.team}</span><span>${status}</span></div>`;
-      }).join('') || '<div style="font-size:0.82rem;color:#64748b;">אין נתונים עדיין</div>';
+      const particles = [];
+      const icons = ['👑', '🍬', '🍭', '✨', '🎉'];
+      const colors = ['#ffb703', '#00b4d8', '#ff007f', '#10b981', '#a855f7', '#fde047'];
 
-      const sb = document.getElementById('stBoard'); if (sb) sb.innerHTML = rowsHtml;
-      const fb = document.getElementById('finBoard'); if (fb) fb.innerHTML = rowsHtml;
-      const al = document.getElementById('admTeams'); if (al) al.innerHTML = rowsHtml;
-
-      const myIdx = sorted.findIndex(t => t.team === st.teamName);
-      if (myIdx >= 0 && document.getElementById('rankBox')) {
-        document.getElementById('rankBox').textContent = `🏅 סיימתם במקום ה-${myIdx + 1}!`;
-      }
-    }
-
-    function startFireworks() {
-      if (fwActive) return;
-      fwActive = true;
-      const cv = document.getElementById('fwCanvas');
-      cv.classList.remove('hidden');
-      const ctx = cv.getContext('2d');
-      cv.width = window.innerWidth; cv.height = window.innerHeight;
-      let parts = [];
-      const emojis = ['👑', '🍬', '🍭', '✨', '🎉'];
-      setInterval(() => {
-        const cx = Math.random() * cv.width, cy = Math.random() * (cv.height * 0.65);
-        const hue = Math.floor(Math.random() * 360);
-        for (let i = 0; i < 36; i++) {
-          const ang = (Math.PI * 2 * i) / 36, spd = 2 + Math.random() * 4.5;
-          parts.push({ x: cx, y: cy, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, a: 1, col: `hsl(${hue},95%,60%)`, em: i % 7 === 0 ? emojis[Math.floor(Math.random()*emojis.length)] : null });
+      function burst() {
+        const x = Math.random() * canvas.width;
+        const y = 60 + Math.random() * (canvas.height * 0.55);
+        for (let i = 0; i < 42; i++) {
+          const ang = (Math.PI * 2 * i) / 42;
+          const spd = 2 + Math.random() * 5.5;
+          particles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            alpha: 1,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            icon: i % 9 === 0 ? icons[Math.floor(Math.random() * icons.length)] : null
+          });
         }
-      }, 650);
+      }
+      burst();
+      setInterval(burst, 1100);
+
       function loop() {
-        ctx.clearRect(0, 0, cv.width, cv.height);
-        parts.forEach(p => {
-          p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.a -= 0.014;
-          if (p.a > 0) {
-            ctx.globalAlpha = p.a;
-            if (p.em) { ctx.font = '20px Arial'; ctx.fillText(p.em, p.x, p.y); }
-            else { ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI*2); ctx.fill(); }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.alpha -= 0.014;
+          if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+          ctx.globalAlpha = p.alpha;
+          if (p.icon) {
+            ctx.font = '22px Arial';
+            ctx.fillText(p.icon, p.x, p.y);
+          } else {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+            ctx.fill();
           }
-        });
-        parts = parts.filter(p => p.a > 0);
+        }
+        ctx.globalAlpha = 1;
         requestAnimationFrame(loop);
       }
       loop();
     }
 
-    function tapLogo() {
-      taps++; clearTimeout(tapT);
-      tapT = setTimeout(() => taps = 0, 2000);
-      if (taps >= 5) {
-        taps = 0;
-        document.getElementById('admModal').classList.remove('hidden');
-        document.getElementById('admLogin').classList.remove('hidden');
-        document.getElementById('admPanel').classList.add('hidden');
+    async function syncSheet(action) {
+      try {
+        const u = `${SHEET_URL}?action=${action}&team=${encodeURIComponent(state.team)}&step=${state.step}`;
+        const res = await fetch(u);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.teams)) {
+          teamsCache = data.teams;
+          renderBoards();
+        }
+      } catch (e) {}
+    }
+
+    function renderBoards() {
+      const sorted = [...teamsCache].sort((a, b) => {
+        if (b.step !== a.step) return b.step - a.step;
+        if (a.finishedAt && b.finishedAt) return new Date(a.finishedAt) - new Date(b.finishedAt);
+        return new Date(a.lastUpdate) - new Date(b.lastUpdate);
+      });
+
+      const html = sorted.map((t, idx) => {
+        const stLabel = t.step >= 10 ? '🏆 סיימו!' : `תחנה ${t.step}/9`;
+        const isMe = t.team === state.team;
+        return `<div class="board-row ${isMe ? 'me' : ''}"><span>${idx+1}. ${t.team}</span><span>${stLabel}</span></div>`;
+      }).join('') || '<div style="font-size:0.82rem; color:#64748b;">אין נתונים עדיין</div>';
+
+      const sb = document.getElementById('stationBoardRows');
+      const fb = document.getElementById('finishBoardRows');
+      const ab = document.getElementById('adminTeamsList');
+      if (sb) sb.innerHTML = html;
+      if (fb) fb.innerHTML = html;
+      if (ab) ab.innerHTML = html;
+
+      const myIdx = sorted.findIndex(t => t.team === state.team);
+      const rb = document.getElementById('finishRankBanner');
+      if (rb && myIdx >= 0) {
+        rb.textContent = `🏅 סיימתם במקום ה-${myIdx + 1} מתוך ${sorted.length} קבוצות!`;
       }
     }
-    function checkPin() {
-      if (document.getElementById('admPin').value.trim() === '1919') {
-        document.getElementById('admLogin').classList.add('hidden');
-        document.getElementById('admPanel').classList.remove('hidden');
-        syncCloud('get');
-      } else { document.getElementById('admErr').style.display = 'block'; }
+
+    let logoTaps = 0, logoTapTimer = null;
+    function handleLogoTap() {
+      logoTaps++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 1600);
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        document.getElementById('adminModalOverlay').classList.remove('hidden');
+        if (state.admin) {
+          document.getElementById('adminLoginView').classList.add('hidden');
+          document.getElementById('adminControlsView').classList.remove('hidden');
+          syncSheet('get');
+        }
+      }
     }
-    function jumpTo(n) { st.step = n; save(); document.getElementById('admModal').classList.add('hidden'); render(); }
-    function goPart1(n) { st.step = n; save(); window.location.href = 'part1.html'; }
-    function unlockNow() {
-      st.unlocked[st.step] = true;
-      if (st.step === 7) { st.s7End = Date.now() - 1000; runTimer(); }
-      save(); document.getElementById('admModal').classList.add('hidden'); render();
+
+    function verifyAdminCode() {
+      if (document.getElementById('adminCodeInput').value.trim() === '1919') {
+        state.admin = true;
+        localStorage.setItem('aq_admin', 'true');
+        document.getElementById('adminError').style.display = 'none';
+        document.getElementById('adminLoginView').classList.add('hidden');
+        document.getElementById('adminControlsView').classList.remove('hidden');
+        syncSheet('get');
+      } else {
+        document.getElementById('adminError').style.display = 'block';
+      }
     }
-    function resetCloudAll() { syncCloud('resetAll'); }
-    function doReset() { localStorage.removeItem(KEY); window.location.href = 'index.html'; }
+
+    function closeAdminModal() { document.getElementById('adminModalOverlay').classList.add('hidden'); }
+    function adminUnlockCurrent() { unlockVideoBtn(); closeAdminModal(); }
+    function jumpToPart1(st) { window.location.href = `part1.html?team=${encodeURIComponent(state.team)}&st=${st}`; }
+    async function adminResetSheetAll() { await syncSheet('resetAll'); alert('הטבלה בענן אופסה!'); }
+
+    function askResetConfirm() { document.getElementById('resetConfirmModal').classList.remove('hidden'); }
+    function closeResetConfirm() { document.getElementById('resetConfirmModal').classList.add('hidden'); }
+    function confirmResetYes() {
+      localStorage.removeItem('aq_team');
+      localStorage.removeItem('aq_step');
+      window.location.href = 'index.html';
+    }
 
     initBubbles();
-    render();
+    setInterval(() => syncSheet('get'), 12000);
+    if (state.step >= 10) showFinish();
+    else loadStation(state.step);
   </script>
 </body>
 </html>
