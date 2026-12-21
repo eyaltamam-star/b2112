@@ -4,245 +4,697 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>המירוץ לאקווריום - אקווריום ישראל</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ocean-deep: #041e36;
-      --ocean-mid: #0a4275;
-      --ocean-bright: #0077b6;
-      --aqua-accent: #00b4d8;
-      --gold-race: #ffb703;
-      --gold-dark: #fb8500;
-      --surface-white: rgba(255, 255, 255, 0.96);
-      --text-dark: #0f2942;
-      --text-muted: #4a6b82;
+      --ocean-deep: #022c43;
+      --ocean-mid: #053f5e;
+      --ocean-light: #115173;
+      --accent-cyan: #00d2ff;
+      --accent-gold: #ffd700;
+      --bg-card: rgba(255, 255, 255, 0.96);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --danger: #e11d48;
+      --success: #059669;
+      --uv-purple: #a855f7;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
-      background: radial-gradient(circle at 50% 15%, #0b538c 0%, #052c4e 55%, #021324 100%);
-      color: var(--text-dark);
+      font-family: 'Assistant', sans-serif;
+      background: linear-gradient(180deg, #011f33 0%, #033d5c 45%, #075985 100%);
+      color: var(--text-main);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 14px;
-      position: relative;
       overflow-x: hidden;
+      position: relative;
+      padding-bottom: 40px;
     }
-    .ambient-ocean { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .side-wave {
-      position: absolute; top: 0; bottom: 0; width: 95px;
-      background: linear-gradient(180deg, rgba(0,180,216,0.18), rgba(144,224,239,0.04), rgba(0,180,216,0.16));
-      filter: blur(12px);
-      animation: sidePulse 5s ease-in-out infinite alternate;
+
+    h1, h2, h3, .badge-pill, .btn, .timer-digits { font-family: 'Rubik', sans-serif; }
+
+    .bg-bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
     }
-    .side-wave.left { left: -20px; }
-    .side-wave.right { right: -20px; animation-delay: 2.5s; }
-    @keyframes sidePulse { 0% { opacity: 0.45; transform: scaleY(1); } 100% { opacity: 0.95; transform: scaleY(1.06); } }
     .bg-bubble {
-      position: absolute; bottom: -30px;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5), rgba(144,224,239,0.12));
+      position: absolute;
+      bottom: -40px;
       border-radius: 50%;
-      animation: rise linear infinite;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(0,210,255,0.12));
+      border: 1px solid rgba(255,255,255,0.25);
+      animation: floatUp linear infinite;
     }
-    @keyframes rise {
-      0% { transform: translateY(0) scale(0.9); opacity: 0; }
-      20% { opacity: 0.8; }
-      100% { transform: translateY(-108vh) scale(1.25); opacity: 0; }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+      15% { opacity: 0.75; }
+      50% { transform: translateY(-50vh) translateX(14px) scale(1); }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) translateX(-12px) scale(1.1); opacity: 0; }
     }
-    .app-container { width: 100%; max-width: 480px; z-index: 2; display: flex; flex-direction: column; gap: 12px; }
-    .header-card {
-      background: rgba(255,255,255,0.96);
-      border-radius: 20px;
-      padding: 12px 16px;
+
+    .app-header {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
-      border-bottom: 4px solid var(--gold-race);
+      padding: 12px 16px;
+      background: rgba(1, 25, 41, 0.72);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
     }
-    .brand-group { display: flex; align-items: center; gap: 10px; }
-    .logo-wrap { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; cursor: pointer; flex-shrink: 0; border: 2px solid #bae6fd; background: #fff; display: flex; align-items: center; justify-content: center; }
-    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-titles h1 { font-size: 1.12rem; font-weight: 800; color: var(--ocean-mid); }
-    .brand-titles span { font-size: 0.76rem; color: var(--ocean-bright); font-weight: 600; display: block; }
-    .main-card { background: var(--surface-white); border-radius: 24px; padding: 20px 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.32); animation: fadeIn 0.3s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .badge-pill { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1a1200; font-weight: 800; font-size: 0.8rem; padding: 5px 12px; border-radius: 99px; margin-bottom: 10px; }
-    h2 { font-size: 1.28rem; color: var(--ocean-deep); margin-bottom: 8px; line-height: 1.3; }
-    p.desc { font-size: 0.93rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
-    .pinhas-stage {
-      display: flex; flex-direction: column; align-items: center;
-      background: linear-gradient(180deg, #073b63, #042540);
-      border: 2px solid #38bdf8;
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 16px;
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .header-brand img {
+      height: 40px;
+      width: auto;
+      background: #fff;
+      padding: 3px 6px;
+      border-radius: 8px;
+    }
+    .header-title-wrap h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.15; }
+    .header-title-wrap span { font-size: 0.76rem; color: #7dd3fc; display: block; }
+    .team-badge {
+      background: rgba(0, 210, 255, 0.18);
+      border: 1px solid rgba(0, 210, 255, 0.45);
+      color: #e0f2fe;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .progress-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+      color: #fff;
+      display: none;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #bae6fd;
+    }
+    .progress-track {
+      height: 9px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00d2ff, #ffd700);
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    #appRoot {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      margin: 14px auto;
+      padding: 0 14px;
+    }
+
+    .main-card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 16px 38px rgba(0, 12, 24, 0.45);
+      border: 1px solid rgba(255,255,255,0.7);
       position: relative;
       overflow: hidden;
+    }
+
+    .screen-logo-wrap { text-align: center; margin-bottom: 10px; }
+    .screen-logo-wrap img { height: 58px; width: auto; }
+
+    .badge-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--ocean-mid);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h2 { font-size: 1.32rem; color: var(--ocean-deep); margin-bottom: 8px; line-height: 1.3; }
+    .desc { font-size: 0.96rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
+
+    /* Pinhas Mascot & Speech Bubble */
+    .pinhas-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 8px 0 14px;
+    }
+    .pinhas-avatar-wrap {
+      position: relative;
+      width: 175px;
+      height: 175px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #38bdf8, #0369a1 65%, #082f49 100%);
+      padding: 6px;
+      box-shadow: 0 10px 26px rgba(2, 44, 67, 0.35), inset 0 0 16px rgba(255,255,255,0.45);
+      animation: pinhasFloat 3.6s ease-in-out infinite;
+    }
+    .pinhas-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    @keyframes pinhasFloat {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg) scale(1); }
+      50% { transform: translateY(-7px) rotate(1.8deg) scale(1.02); }
     }
     .speech-bubble {
       position: relative;
-      background: #fff;
-      border: 2px solid var(--ocean-bright);
+      background: #f0f9ff;
+      border: 2px solid #38bdf8;
       border-radius: 18px;
-      padding: 14px 16px;
-      font-size: 0.96rem;
+      padding: 13px 15px;
+      margin-top: 12px;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--ocean-deep);
-      line-height: 1.55;
+      line-height: 1.48;
       text-align: center;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.22);
-      margin-bottom: 14px;
-      z-index: 2;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.14);
     }
-    .speech-bubble::after {
-      content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
-      border-width: 10px 10px 0; border-style: solid; border-color: var(--ocean-bright) transparent transparent;
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 0 10px 11px 10px;
+      border-style: solid;
+      border-color: transparent transparent #38bdf8 transparent;
     }
-    .pinhas-frame {
+    .pinhas-mini-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      vertical-align: middle;
+      margin-left: 6px;
+      border: 1.5px solid #fff;
+    }
+
+    /* Media & Aquarium Scenes */
+    .media-stage {
       position: relative;
-      width: 210px;
-      height: 255px;
-      border-radius: 18px;
+      width: 100%;
+      border-radius: 16px;
       overflow: hidden;
-      border: 3px solid rgba(125,211,252,0.65);
-      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
-      animation: pinhasBreath 3.2s ease-in-out infinite alternate;
+      background: #021826;
+      border: 2px solid #bae6fd;
+      margin-bottom: 14px;
     }
-    .pinhas-frame img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      animation: pinhasSwimMorph 4.4s ease-in-out infinite alternate;
-      transform-origin: 50% 45%;
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
     }
-    .water-shimmer {
-      position: absolute; inset: 0;
-      background: linear-gradient(115deg, transparent 25%, rgba(125,211,252,0.24) 48%, transparent 72%);
-      background-size: 200% 200%;
-      animation: shimmerSweep 3.5s linear infinite;
+    .video-box iframe, .video-box > div[id^="player"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .video-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .aquarium-scene {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0369a1 0%, #075985 55%, #0c4a6e 100%);
+    }
+    .scene-shark-night, .scene-reef-night {
+      background: linear-gradient(180deg, #061426 0%, #0b223d 60%, #0f294a 100%);
+    }
+    .scene-sleep {
+      background: linear-gradient(180deg, #07192e 0%, #0d2b4a 65%, #113559 100%);
+    }
+    .scene-kinneret {
+      background: linear-gradient(180deg, #0d9488 0%, #115e59 60%, #134e4a 100%);
+    }
+    .scene-uv-reef {
+      background: radial-gradient(circle at 50% 25%, #2e1065 0%, #170836 60%, #090317 100%);
+    }
+    .light-rays {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(115deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 18px, transparent 18px, transparent 48px);
+      animation: raysMove 8s linear infinite;
       pointer-events: none;
     }
-    @keyframes pinhasBreath {
-      0% { transform: translateY(0px) rotate(-1.5deg); }
-      100% { transform: translateY(-7px) rotate(1.5deg); }
+    @keyframes raysMove {
+      0% { transform: translateX(-25px); }
+      50% { transform: translateX(25px); }
+      100% { transform: translateX(-25px); }
     }
-    @keyframes pinhasSwimMorph {
-      0% { transform: scale(1.02, 0.98) skewX(-1deg); }
-      50% { transform: scale(1.05, 1.03) skewX(0deg); }
-      100% { transform: scale(0.99, 1.04) skewX(1deg); }
+    .seabed {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      background: linear-gradient(180deg, #d6b887, #b08d57);
+      border-top: 2px solid #e7d0a9;
+      z-index: 2;
     }
-    @keyframes shimmerSweep {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+    .scene-shark-night .seabed, .scene-reef-night .seabed, .scene-sleep .seabed {
+      background: linear-gradient(180deg, #1e293b, #0f172a);
+      border-top-color: #334155;
     }
-    .input-group { margin-bottom: 14px; }
-    .input-group label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: var(--ocean-mid); }
-    input[type="text"], input[type="password"] { width: 100%; padding: 13px 15px; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 1rem; outline: none; background: #f8fafc; }
-    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 14px; font-size: 0.98rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s; }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
-    .btn-primary { background: linear-gradient(135deg, var(--ocean-bright), var(--ocean-mid)); color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1f1400; }
-    .btn-secondary { background: #e2e8f0; color: var(--text-dark); font-size: 0.88rem; padding: 10px 14px; }
-    .btn-danger { background: #ef4444; color: #fff; }
-    .btn-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
-    .feedback-box { padding: 11px 13px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; margin-top: 10px; display: none; }
-    .feedback-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .live-board { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 12px; margin-top: 14px; }
-    .live-board h4 { font-size: 0.9rem; color: var(--ocean-mid); margin-bottom: 8px; display: flex; justify-content: space-between; }
-    .board-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem; }
-    .board-row:last-child { border-bottom: none; }
-    .admin-modal-overlay { position: fixed; inset: 0; background: rgba(2,16,30,0.84); z-index: 99; display: flex; align-items: center; justify-content: center; padding: 14px; }
-    .admin-modal { background: #fff; border-radius: 22px; padding: 18px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; }
-    .admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-    .hidden-reset-zone { text-align: center; margin-top: 28px; opacity: 0.25; }
-    .hidden-reset-zone button { background: none; border: none; color: #94a3b8; font-size: 0.7rem; cursor: pointer; }
+    .scene-uv-reef .seabed {
+      background: linear-gradient(180deg, #3b0764, #1e0536);
+      border-top-color: #6b21a8;
+    }
+
+    .swim-right {
+      position: absolute;
+      left: -160px;
+      animation: swimRight linear infinite;
+    }
+    .swim-left {
+      position: absolute;
+      right: -160px;
+      animation: swimLeft linear infinite;
+    }
+    @keyframes swimRight {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(680px); }
+    }
+    @keyframes swimLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-680px); }
+    }
+
+    .sleep-bob {
+      position: absolute;
+      animation: sleepBob 3.5s ease-in-out infinite;
+    }
+    @keyframes sleepBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .zzz-float {
+      position: absolute;
+      color: #bae6fd;
+      font-weight: 800;
+      font-family: 'Rubik', sans-serif;
+      opacity: 0;
+      animation: zzzRise 2.8s ease-out infinite;
+    }
+    @keyframes zzzRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      30% { opacity: 0.95; }
+      100% { transform: translateY(-28px) scale(1.2); opacity: 0; }
+    }
+
+    .coral-hide-fish {
+      position: absolute;
+      animation: coralPeek 4.2s ease-in-out infinite;
+      z-index: 2;
+    }
+    @keyframes coralPeek {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 1; }
+      45%, 65% { transform: translate(var(--hx), var(--hy)) scale(0.72); opacity: 0.25; }
+    }
+
+    /* UV Torch Animation */
+    .uv-torch-head {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 34px;
+      height: 16px;
+      background: #475569;
+      border: 2px solid #c084fc;
+      border-radius: 6px;
+      transform: translateX(-50%);
+      z-index: 4;
+      animation: uvSweep 4.5s ease-in-out infinite;
+    }
+    .uv-beam {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      width: 190px;
+      height: 185px;
+      background: linear-gradient(180deg, rgba(192,132,252,0.55) 0%, rgba(168,85,247,0.14) 85%, transparent 100%);
+      clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+      transform-origin: top center;
+      transform: translateX(-50%) rotate(-24deg);
+      pointer-events: none;
+      z-index: 3;
+      animation: uvBeamSweep 4.5s ease-in-out infinite;
+    }
+    @keyframes uvSweep {
+      0%, 100% { transform: translateX(-50%) rotate(-24deg); }
+      50% { transform: translateX(-50%) rotate(24deg); }
+    }
+    @keyframes uvBeamSweep {
+      0%, 100% { transform: translateX(-50%) rotate(-24deg); }
+      50% { transform: translateX(-50%) rotate(24deg); }
+    }
+    .uv-coral { position: absolute; bottom: 18px; z-index: 2; transition: filter 0.3s; }
+    .uv-c1 { left: 10%; animation: uvGlow1 4.5s ease-in-out infinite; }
+    .uv-c2 { left: 41%; animation: uvGlow2 4.5s ease-in-out infinite; }
+    .uv-c3 { right: 10%; animation: uvGlow3 4.5s ease-in-out infinite; }
+    @keyframes uvGlow1 {
+      0%, 100% { filter: drop-shadow(0 0 14px #22d3ee) brightness(1.45); }
+      50% { filter: brightness(0.45); }
+    }
+    @keyframes uvGlow2 {
+      0%, 100% { filter: brightness(0.55); }
+      25%, 75% { filter: drop-shadow(0 0 16px #fb7185) brightness(1.5); }
+    }
+    @keyframes uvGlow3 {
+      0%, 100% { filter: brightness(0.45); }
+      50% { filter: drop-shadow(0 0 15px #4ade80) brightness(1.45); }
+    }
+
+    /* Controls & Forms */
+    .btn-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; box-shadow: 0 6px 16px rgba(2,132,199,0.28); }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 6px 16px rgba(217,119,6,0.3); }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+
+    .video-lock-notice {
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 9px 12px;
+      border-radius: 12px;
+    }
+
+    .input-group { margin: 12px 0; text-align: right; }
+    .input-group label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--ocean-deep); }
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-size: 1rem;
+      font-family: 'Assistant', sans-serif;
+      outline: none;
+    }
+    .input-group input:focus { border-color: #0284c7; }
+
+    .options-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .option-btn.selected {
+      border-color: #0284c7;
+      background: #e0f2fe;
+      color: var(--ocean-deep);
+      font-weight: 700;
+    }
+
+    .camera-box {
+      background: #f0f9ff;
+      border: 2px dashed #7dd3fc;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .photo-preview-wrap { display: none; margin-top: 12px; }
+    .photo-preview-wrap img, .photo-preview-wrap video {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #38bdf8;
+    }
+    .photo-verified-tag {
+      margin-top: 7px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .stopwatch-card {
+      background: linear-gradient(135deg, #082f49, #0c4a6e);
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .pulse-instruction { font-size: 0.95rem; font-weight: 700; color: #7dd3fc; margin-bottom: 4px; }
+    .timer-digits { font-size: 2.35rem; font-weight: 900; letter-spacing: 2px; color: var(--accent-gold); }
+    .timer-sub { font-size: 0.82rem; color: #bae6fd; margin-top: 4px; }
+    .locked-question-box { opacity: 0.65; transition: opacity 0.3s; }
+    .locked-question-box.unlocked { opacity: 1; }
+
+    .feedback-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .feedback-error { background: #ffe4e6; color: var(--danger); border: 1px solid #fda4af; }
+
+    /* Leaderboard & Finish Celebration */
+    .live-board-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: right;
+    }
+    .live-board-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ocean-deep);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .live-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.88rem;
+    }
+    .live-row:last-child { border-bottom: none; }
+    .live-row.is-me { background: #e0f2fe; border-radius: 8px; font-weight: 700; }
+
+    .rank-banner {
+      background: linear-gradient(135deg, #fef08a, #fde047);
+      border: 2px solid #eab308;
+      color: #713f12;
+      font-size: 1.15rem;
+      font-weight: 900;
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin: 10px 0;
+    }
+    .glow-win-title {
+      font-size: 1.48rem;
+      color: #0369a1;
+      text-shadow: 0 0 12px rgba(56,189,248,0.45);
+    }
+    .uv-callout-banner {
+      background: linear-gradient(135deg, #581c87, #7e22ce);
+      color: #f3e8ff;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin: 10px 0 12px;
+      border: 1.5px solid #d8b4fe;
+    }
+
+    #fullFireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Hidden Reset & Modals */
+    .subtle-footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: 26px;
+      padding-bottom: 12px;
+    }
+    .subtle-reset-link {
+      background: transparent;
+      border: none;
+      color: rgba(186, 230, 253, 0.35);
+      font-size: 0.72rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 18, 30, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 86vh;
+      overflow-y: auto;
+      text-align: center;
+    }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="ambient-ocean" id="ambientOcean">
-    <div class="side-wave left"></div>
-    <div class="side-wave right"></div>
-  </div>
+  <div class="bg-bubbles" id="bgBubbles"></div>
+  <canvas id="fullFireworksCanvas" class="hidden"></canvas>
 
-  <div class="app-container">
-    <header class="header-card">
-      <div class="brand-group">
-        <div class="logo-wrap" onclick="handleLogoTap()">
-          <img src="logo.png" alt="אקווריום ישראל" onerror="this.style.display='none'" />
-        </div>
-        <div class="brand-titles">
-          <h1>המירוץ לאקווריום</h1>
-          <span>אקווריום ישראל • ירושלים</span>
-        </div>
+  <header class="app-header">
+    <div class="header-brand" onclick="handleLogoTap()">
+      <img src="logo.png" alt="לוגו אקווריום ישראל" />
+      <div class="header-title-wrap">
+        <h1>המירוץ לאקווריום</h1>
+        <span>אקווריום ישראל • ירושלים</span>
       </div>
-    </header>
+    </div>
+    <div class="team-badge hidden" id="headerTeamBadge"></div>
+  </header>
 
-    <section class="main-card" id="screenPinhasIntro">
-      <div style="text-align:center; margin-bottom:8px;">
-        <img src="logo.png" alt="אקווריום ישראל" style="height:44px;" onerror="this.style.display='none'" />
-      </div>
-      <div class="pinhas-stage">
-        <div class="speech-bubble">
-          שלום, אני פנחס התמנון ואני המדריך שלכם היום.<br/>
-          אתם תשלחו אליי את התמונות והתשובות שלכם.
-        </div>
-        <div class="pinhas-frame">
-          <img src="pinhas.png" alt="פנחס התמנון המדריך" />
-          <div class="water-shimmer"></div>
-        </div>
-      </div>
-      <button class="btn btn-gold" onclick="showTeamSetup()">קדימה, בואו נתחיל! 🐙</button>
-    </section>
-
-    <section class="main-card hidden" id="screenStart">
-      <div class="badge-pill">🏁 הזנקת המירוץ</div>
-      <h2>הזינו את שם הקבוצה שלכם</h2>
-      <p class="desc">בחרו שם מנצח לקבוצה וצאו לדרך בין תצוגות האקווריום!</p>
-      <div class="input-group">
-        <label for="teamNameInput">שם הקבוצה:</label>
-        <input type="text" id="teamNameInput" placeholder="לדוגמה: הכרישים של ירושלים" maxlength="28" />
-      </div>
-      <button class="btn btn-gold" onclick="startGame()">צאו לדרך! 🚀</button>
-      <div class="feedback-box feedback-error" id="startError">יש להזין שם קבוצה כדי להתחיל.</div>
-
-      <div class="live-board">
-        <h4><span>📊 קבוצות במירוץ עכשיו</span><span style="font-size:0.75rem; color:#64748b;">חי</span></h4>
-        <div id="introBoardRows">טוען נתונים...</div>
-      </div>
-    </section>
-
-    <div class="hidden-reset-zone">
-      <button onclick="askResetConfirm()">איפוס נתוני קבוצה</button>
+  <div class="progress-wrapper" id="progressWrapper">
+    <div class="progress-meta">
+      <span id="progressLabel">תחנה 1 מתוך 9</span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
     </div>
   </div>
 
-  <div class="admin-modal-overlay hidden" id="resetConfirmModal">
-    <div class="admin-modal" style="text-align:center;">
-      <h3 style="color:var(--ocean-deep); margin-bottom:10px;">⚠️ איפוס נתונים</h3>
-      <p style="font-size:0.98rem; font-weight:700; margin-bottom:16px;">האם אתה בטוח?</p>
+  <main id="appRoot"></main>
+
+  <footer class="subtle-footer">
+    <button class="subtle-reset-link" onclick="openResetConfirm()">איפוס נתוני קבוצה</button>
+  </footer>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-overlay hidden" id="resetConfirmModal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:10px; color:var(--ocean-deep);">איפוס נתוני קבוצה</h3>
+      <p style="margin-bottom:16px; color:var(--text-muted); font-weight:600;">האם אתה בטוח?</p>
       <div style="display:flex; gap:10px;">
-        <button class="btn btn-danger" onclick="confirmResetYes()">כן</button>
+        <button class="btn btn-gold" onclick="confirmResetYes()">כן</button>
         <button class="btn btn-secondary" onclick="closeResetConfirm()">לא</button>
       </div>
     </div>
   </div>
 
-  <div class="admin-modal-overlay hidden" id="adminModalOverlay">
-    <div class="admin-modal">
-      <h3 style="color:var(--ocean-deep); margin-bottom:8px;">🔐 לוח בקרה ומנהלים</h3>
+  <!-- Admin Modal -->
+  <div class="modal-overlay hidden" id="adminModalOverlay">
+    <div class="modal-box">
       <div id="adminLoginView">
+        <h3 style="margin-bottom:10px;">🔐 גישת מנהלים</h3>
         <div class="input-group">
           <label for="adminCodeInput">הזינו קוד מנהל:</label>
-          <input type="password" id="adminCodeInput" placeholder="••••" inputmode="numeric" />
+          <input type="password" id="adminCodeInput" inputmode="numeric" autocomplete="off" placeholder="****" />
         </div>
-        <div class="btn-stack">
+        <div style="display:flex; gap:8px;">
           <button class="btn btn-primary" onclick="verifyAdminCode()">כניסה</button>
           <button class="btn btn-secondary" onclick="closeAdminModal()">סגירה</button>
         </div>
         <div class="feedback-box feedback-error" id="adminError">קוד שגוי</div>
       </div>
+
       <div id="adminControlsView" class="hidden">
-        <p style="font-size:0.85rem; font-weight:700; color:var(--ocean-mid);">קפיצה מהירה לתחנה:</p>
+        <h3 style="margin-bottom:6px;">🛠️ לוח בקרה ומעקב קבוצות</h3>
+        <p style="font-size:0.84rem; color:var(--success); font-weight:700; margin-bottom:10px;">מצב מנהל פעיל — כל הסרטונים פתוחים</p>
         <div class="admin-grid">
           <button class="btn btn-secondary" onclick="adminJump(1)">תחנה 1</button>
           <button class="btn btn-secondary" onclick="adminJump(2)">תחנה 2</button>
@@ -254,134 +706,36 @@
           <button class="btn btn-secondary" onclick="adminJump(8)">תחנה 8</button>
           <button class="btn btn-secondary" onclick="adminJump(9)">תחנה 9</button>
         </div>
-        <div class="btn-stack">
-          <button class="btn btn-secondary" onclick="fetchBoard()">🔄 רענן טבלת קבוצות</button>
-          <button class="btn btn-danger" onclick="adminResetAll()">🗑️ איפוס כל הטבלה בענן</button>
+        <button class="btn btn-gold" style="margin-bottom:12px;" onclick="adminUnlockCurrent()">🔓 פתח שלב וטיימר נוכחי</button>
+
+        <div class="live-board-box">
+          <div class="live-board-title">
+            <span>📊 מצב כל הקבוצות בשטח</span>
+            <button style="border:none; background:#e0f2fe; color:#0369a1; padding:3px 8px; border-radius:6px; font-weight:700; cursor:pointer;" onclick="fetchLiveLeaderboard(true)">רענן 🔄</button>
+          </div>
+          <div id="adminTeamsList" style="font-size:0.86rem; color:var(--text-muted);">טוען נתונים...</div>
         </div>
-        <div class="live-board" style="margin-top:12px;">
-          <h4><span>📋 כל הקבוצות הפעילות</span></h4>
-          <div id="adminTeamsList">טוען...</div>
-        </div>
-        <div class="btn-stack">
-          <button class="btn btn-primary" onclick="closeAdminModal()">סגירה</button>
-        </div>
+
+        <button class="btn btn-secondary" style="margin-top:8px;" onclick="closeAdminModal()">סגירה</button>
       </div>
     </div>
   </div>
 
+  <script src="stations.js"></script>
+  <script src="app-core.js"></script>
+  <script src="app-sheets.js"></script>
   <script>
-    const SHEET_URL = "https://script.google.com/macros/s/AKfycbzgJ5tqkQ1qPTBJQRpkl6WhotU1QP9d3R1LLU98O2ICY4uLTYBpdKMZNubof-MYhu_wHg/exec";
-    const STORE_KEY = "aquarium_race_v2";
-    let logoTaps = 0, tapTimer = null;
-
-    function initBubbles() {
-      const box = document.getElementById("ambientOcean");
-      for (let i = 0; i < 16; i++) {
-        const b = document.createElement("div");
-        b.className = "bg-bubble";
-        const s = 6 + Math.random() * 14;
-        b.style.width = s + "px";
-        b.style.height = s + "px";
-        b.style.left = (Math.random() * 100) + "%";
-        b.style.animationDuration = (7 + Math.random() * 9) + "s";
-        b.style.animationDelay = (Math.random() * 6) + "s";
-        box.appendChild(b);
-      }
-    }
-
-    function showTeamSetup() {
-      document.getElementById("screenPinhasIntro").classList.add("hidden");
-      document.getElementById("screenStart").classList.remove("hidden");
-      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-      if (saved.teamName) {
-        document.getElementById("teamNameInput").value = saved.teamName;
-      }
-      fetchBoard();
-    }
-
-    function startGame() {
-      const name = document.getElementById("teamNameInput").value.trim();
-      const err = document.getElementById("startError");
-      if (!name) {
-        err.style.display = "block";
-        return;
-      }
-      err.style.display = "none";
-      const state = { teamName: name, step: 1 };
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) {}
-      fetch(SHEET_URL + "?action=update&team=" + encodeURIComponent(name) + "&step=1").catch(() => {});
-      window.location.href = "part1.html?team=" + encodeURIComponent(name) + "&step=1";
-    }
-
-    function formatStepLabel(s) {
-      if (s >= 10) return "🏆 סיימו!";
-      return "תחנה " + s + " / 9";
-    }
-
-    function fetchBoard() {
-      fetch(SHEET_URL + "?action=get")
-        .then(r => r.json())
-        .then(res => {
-          if (!res || !res.teams) return;
-          const sorted = [...res.teams].sort((a, b) => {
-            if (b.step !== a.step) return b.step - a.step;
-            if (a.finishedAt && b.finishedAt) return a.finishedAt.localeCompare(b.finishedAt);
-            return 0;
-          });
-          const html = sorted.length
-            ? sorted.map((t, idx) => `<div class="board-row"><span>${idx + 1}. ${t.team}</span><span>${formatStepLabel(t.step)}</span></div>`).join("")
-            : "<div style='font-size:0.82rem;color:#64748b;'>עדיין אין קבוצות פעילות</div>";
-          document.getElementById("introBoardRows").innerHTML = html;
-          document.getElementById("adminTeamsList").innerHTML = html;
-        })
-        .catch(() => {
-          document.getElementById("introBoardRows").innerHTML = "<div style='font-size:0.8rem;color:#64748b;'>טבלת מעקב מחוברת</div>";
-        });
-    }
-
-    function askResetConfirm() { document.getElementById("resetConfirmModal").classList.remove("hidden"); }
-    function closeResetConfirm() { document.getElementById("resetConfirmModal").classList.add("hidden"); }
-    function confirmResetYes() {
-      try { localStorage.removeItem(STORE_KEY); } catch(e) {}
-      closeResetConfirm();
-      location.reload();
-    }
-
-    function handleLogoTap() {
-      logoTaps++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { logoTaps = 0; }, 1600);
-      if (logoTaps >= 5) {
-        logoTaps = 0;
-        document.getElementById("adminModalOverlay").classList.remove("hidden");
-        document.getElementById("adminLoginView").classList.remove("hidden");
-        document.getElementById("adminControlsView").classList.add("hidden");
-        document.getElementById("adminCodeInput").value = "";
-        document.getElementById("adminError").style.display = "none";
-      }
-    }
-    function closeAdminModal() { document.getElementById("adminModalOverlay").classList.add("hidden"); }
-    function verifyAdminCode() {
-      if (document.getElementById("adminCodeInput").value.trim() === "1919") {
-        document.getElementById("adminLoginView").classList.add("hidden");
-        document.getElementById("adminControlsView").classList.remove("hidden");
-        fetchBoard();
-      } else {
-        document.getElementById("adminError").style.display = "block";
-      }
-    }
-    function adminJump(s) {
-      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-      const team = saved.teamName || "צוות בדיקה";
-      try { localStorage.setItem(STORE_KEY, JSON.stringify({ teamName: team, step: s })); } catch(e) {}
-      const target = s <= 5 ? "part1.html" : "part2.html";
-      window.location.href = target + "?team=" + encodeURIComponent(team) + "&step=" + s + "&admin=1";
-    }
-    function adminResetAll() {
-      fetch(SHEET_URL + "?action=resetAll").then(() => fetchBoard()).catch(() => {});
-    }
-
-    initBubbles();
+    fetch('app-pinhas.txt')
+      .then(r => r.text())
+      .then(code => {
+        const s = document.createElement('script');
+        s.textContent = code;
+        document.body.appendChild(s);
+        if (typeof loadState === 'function') loadState();
+      })
+      .catch(() => {
+        if (typeof loadState === 'function') loadState();
+      });
   </script>
 </body>
 </html>
