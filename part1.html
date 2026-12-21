@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>המירוץ לאקווריום - תחנות 1-5</title>
+  <style>
+    :root {
+      --ocean-deep: #041e36;
+      --ocean-mid: #0a4275;
+      --ocean-bright: #0077b6;
+      --aqua-accent: #00b4d8;
+      --gold-race: #ffb703;
+      --gold-dark: #fb8500;
+      --surface-white: rgba(255, 255, 255, 0.96);
+      --text-dark: #0f2942;
+      --text-muted: #4a6b82;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body {
+      background: radial-gradient(circle at 50% 15%, #0b538c 0%, #052c4e 55%, #021324 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .ambient-ocean { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .side-wave {
+      position: absolute; top: 0; bottom: 0; width: 85px;
+      background: linear-gradient(180deg, rgba(0,180,216,0.18), rgba(144,224,239,0.04), rgba(0,180,216,0.16));
+      filter: blur(12px);
+      animation: sidePulse 5s ease-in-out infinite alternate;
+    }
+    .side-wave.left { left: -20px; }
+    .side-wave.right { right: -20px; animation-delay: 2.5s; }
+    @keyframes sidePulse { 0% { opacity: 0.45; } 100% { opacity: 0.95; } }
+    .bg-bubble {
+      position: absolute; bottom: -30px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(144,224,239,0.1));
+      border-radius: 50%;
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.9); opacity: 0; }
+      20% { opacity: 0.75; }
+      100% { transform: translateY(-108vh) scale(1.25); opacity: 0; }
+    }
+    .app-container { width: 100%; max-width: 480px; z-index: 2; display: flex; flex-direction: column; gap: 12px; }
+    .header-card {
+      background: rgba(255,255,255,0.96);
+      border-radius: 20px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      border-bottom: 4px solid var(--gold-race);
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .logo-wrap { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; cursor: pointer; flex-shrink: 0; border: 2px solid #bae6fd; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-titles h1 { font-size: 1.08rem; font-weight: 800; color: var(--ocean-mid); }
+    .brand-titles span { font-size: 0.75rem; color: var(--ocean-bright); font-weight: 600; display: block; }
+    .team-badge { background: #e0f4ff; color: var(--ocean-mid); padding: 6px 10px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; max-width: 125px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #bae6fd; }
+    .progress-wrapper { background: rgba(255,255,255,0.16); backdrop-filter: blur(6px); border-radius: 14px; padding: 9px 14px; color: #fff; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; }
+    .progress-track { height: 8px; background: rgba(255,255,255,0.25); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--aqua-accent), var(--gold-race)); transition: width 0.4s ease; }
+    .main-card { background: var(--surface-white); border-radius: 24px; padding: 20px 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.32); }
+    .badge-pill { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1a1200; font-weight: 800; font-size: 0.8rem; padding: 5px 12px; border-radius: 99px; margin-bottom: 10px; }
+    h2 { font-size: 1.25rem; color: var(--ocean-deep); margin-bottom: 8px; line-height: 1.3; }
+    p.desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; }
+    .media-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #03192e; margin-bottom: 12px; border: 2px solid #bae6fd; }
+    #videoContainer, #videoContainer iframe, #aquariumStage { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+    .video-shield { position: absolute; inset: 0; z-index: 3; cursor: pointer; }
+    .video-lock-notice { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 9px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; text-align: center; }
+    .aquarium-scene { width: 100%; height: 100%; position: relative; overflow: hidden; }
+    .scene-clownfish { background: linear-gradient(180deg, #0077b6, #023e8a 65%, #03045e); }
+    .scene-big-tank { background: linear-gradient(180deg, #072540, #041526 60%, #020b14); }
+    .scene-shark-night { background: linear-gradient(180deg, #031324, #06213d 65%, #020a14); }
+    .scene-kinneret { background: linear-gradient(180deg, #1b6ca8, #145374 65%, #0b3954); }
+    .scene-sleep { background: linear-gradient(180deg, #091d36, #051224 70%, #020812); }
+    .seabed { position: absolute; bottom: 0; left: 0; right: 0; height: 22px; background: linear-gradient(180deg, #1e3a52, #0f2336); border-top-left-radius: 50% 10px; border-top-right-radius: 50% 10px; }
+    .swim-right { position: absolute; animation: swimRight linear infinite; }
+    .swim-left { position: absolute; animation: swimLeft linear infinite; }
+    @keyframes swimRight { 0% { left: -140px; } 100% { left: calc(100% + 140px); } }
+    @keyframes swimLeft { 0% { right: -140px; } 100% { right: calc(100% + 140px); } }
+    .sleep-bob { position: absolute; animation: bobFloat 3s ease-in-out infinite alternate; }
+    @keyframes bobFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-7px); } }
+    .zzz-float { position: absolute; color: #90e0ef; font-weight: 900; opacity: 0; animation: zzzRise 3s infinite ease-out; }
+    @keyframes zzzRise { 0% { transform: translate(0,0) scale(0.7); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(14px,-32px) scale(1.2); opacity: 0; } }
+    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 14px; font-size: 0.96rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--ocean-bright), var(--ocean-mid)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1f1400; }
+    .btn-secondary { background: #e2e8f0; color: var(--text-dark); font-size: 0.88rem; padding: 10px 14px; }
+    .btn-danger { background: #ef4444; color: #fff; }
+    .btn-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+    .pinhas-mini { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1.5px solid #fff; flex-shrink: 0; }
+    .options-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+    .option-btn { width: 100%; text-align: right; padding: 12px 14px; background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 0.93rem; font-weight: 700; color: var(--text-dark); cursor: pointer; }
+    .option-btn.selected { border-color: var(--ocean-bright); background: #bae6fd; }
+    .camera-box { border: 2.5px dashed var(--ocean-bright); background: #f0f9ff; border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 12px; }
+    .photo-preview-wrap { display: none; margin-top: 10px; border-radius: 12px; overflow: hidden; border: 3px solid var(--success); }
+    .photo-preview-wrap img, .photo-preview-wrap video { width: 100%; max-height: 200px; object-fit: cover; display: block; background: #000; }
+    .photo-verified-tag { background: var(--success); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 5px; text-align: center; }
+    .stopwatch-card { background: linear-gradient(135deg, #041e36, #0a365c); color: #fff; border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 12px; border: 2px solid var(--aqua-accent); }
+    .pulse-instruction { display: inline-block; font-size: 0.96rem; font-weight: 800; color: var(--gold-race); padding: 4px 12px; border-radius: 99px; background: rgba(255,183,3,0.16); margin-bottom: 6px; animation: pulseGlow 1.4s infinite alternate; }
+    @keyframes pulseGlow { 0% { opacity: 1; } 100% { opacity: 0.5; } }
+    .timer-digits { font-size: 2.3rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .locked-question-box { opacity: 0.55; pointer-events: none; }
+    .locked-question-box.unlocked { opacity: 1; pointer-events: auto; }
+    input[type="text"], input[type="password"] { width: 100%; padding: 13px 15px; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 1rem; outline: none; background: #f8fafc; margin-bottom: 10px; }
+    .feedback-box { padding: 11px 13px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; margin-top: 10px; display: none; }
+    .feedback-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .live-board { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 12px; margin-top: 14px; }
+    .live-board h4 { font-size: 0.88rem; color: var(--ocean-mid); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .board-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; font-size: 0.83rem; }
+    .board-row:last-child { border-bottom: none; }
+    .board-row.me { background: #e0f2fe; border-radius: 8px; font-weight: 800; }
+    .admin-modal-overlay { position: fixed; inset: 0; background: rgba(2,16,30,0.84); z-index: 99; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .admin-modal { background: #fff; border-radius: 22px; padding: 18px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; }
+    .admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .hidden-reset-zone { text-align: center; margin-top: 26px; opacity: 0.25; }
+    .hidden-reset-zone button { background: none; border: none; color: #94a3b8; font-size: 0.7rem; cursor: pointer; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="ambient-ocean" id="ambientOcean">
+    <div class="side-wave left"></div>
+    <div class="side-wave right"></div>
+  </div>
+
+  <div class="app-container">
+    <header class="header-card">
+      <div class="brand-group">
+        <div class="logo-wrap" onclick="handleLogoTap()">
+          <img src="logo.png" alt="אקווריום ישראל" onerror="this.style.display='none'" />
+        </div>
+        <div class="brand-titles">
+          <h1>המירוץ לאקווריום</h1>
+          <span>אקווריום ישראל • ירושלים</span>
+        </div>
+      </div>
+      <div class="team-badge" id="headerTeamBadge"></div>
+    </header>
+
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="progressLabel">תחנה 1 מתוך 9</span>
+        <span id="progressPercent">11%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:11%"></div></div>
+    </div>
+
+    <section class="main-card">
+      <div class="badge-pill" id="stBadge"></div>
+      <h2 id="stTitle"></h2>
+      <p class="desc" id="stDesc"></p>
+
+      <div class="media-stage">
+        <div id="videoContainer">
+          <div class="video-shield" onclick="togglePlay()"></div>
+          <div id="ytPlayerMount"></div>
+        </div>
+        <div id="aquariumStage" class="hidden"></div>
+      </div>
+
+      <div id="videoControlsArea" class="btn-stack">
+        <button class="btn btn-primary" id="playPauseBtn" onclick="togglePlay()">▶️ הפעלה / השהיה</button>
+        <div class="video-lock-notice" id="videoLockNotice">🔒 המשימה נפתחת בסוף הסרטון</div>
+        <button class="btn btn-gold hidden" id="openTaskBtn" onclick="openStationTask()"></button>
+      </div>
+
+      <div id="taskArea" class="hidden"></div>
+      <div class="feedback-box feedback-error" id="stationError"></div>
+
+      <div class="live-board">
+        <h4><span>📊 טבלת הקבוצות החיה</span><span style="font-size:0.74rem; color:#64748b;">מתעדכן אוטומטית</span></h4>
+        <div id="stationBoardRows">טוען נתונים...</div>
+      </div>
+    </section>
+
+    <div class="hidden-reset-zone">
+      <button onclick="askResetConfirm()">איפוס נתוני קבוצה</button>
+    </div>
+  </div>
+
+  <div class="admin-modal-overlay hidden" id="resetConfirmModal">
+    <div class="admin-modal" style="text-align:center;">
+      <h3 style="color:var(--ocean-deep); margin-bottom:10px;">⚠️ איפוס נתונים</h3>
+      <p style="font-size:0.98rem; font-weight:700; margin-bottom:16px;">האם אתה בטוח?</p>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-danger" onclick="confirmResetYes()">כן</button>
+        <button class="btn btn-secondary" onclick="closeResetConfirm()">לא</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-modal-overlay hidden" id="adminModalOverlay">
+    <div class="admin-modal">
+      <h3 style="color:var(--ocean-deep); margin-bottom:8px;">🔐 לוח בקרה ומנהלים</h3>
+      <div id="adminLoginView">
+        <input type="password" id="adminCodeInput" placeholder="הזינו קוד מנהל" inputmode="numeric" />
+        <div class="btn-stack">
+          <button class="btn btn-primary" onclick="verifyAdminCode()">כניסה</button>
+          <button class="btn btn-secondary" onclick="closeAdminModal()">סגירה</button>
+        </div>
+        <div class="feedback-box feedback-error" id="adminError">קוד שגוי</div>
+      </div>
+      <div id="adminControlsView" class="hidden">
+        <p style="font-size:0.85rem; font-weight:700; color:var(--ocean-mid);">קפיצה מהירה לתחנה:</p>
+        <div class="admin-grid">
+          <button class="btn btn-secondary" onclick="adminJump(1)">תחנה 1</button>
+          <button class="btn btn-secondary" onclick="adminJump(2)">תחנה 2</button>
+          <button class="btn btn-secondary" onclick="adminJump(3)">תחנה 3</button>
+          <button class="btn btn-secondary" onclick="adminJump(4)">תחנה 4</button>
+          <button class="btn btn-secondary" onclick="adminJump(5)">תחנה 5</button>
+          <button class="btn btn-secondary" onclick="adminJump(6)">תחנה 6</button>
+          <button class="btn btn-secondary" onclick="adminJump(7)">תחנה 7</button>
+          <button class="btn btn-secondary" onclick="adminJump(8)">תחנה 8</button>
+          <button class="btn btn-secondary" onclick="adminJump(9)">תחנה 9</button>
+        </div>
+        <div class="btn-stack">
+          <button class="btn btn-gold" onclick="adminUnlockCurrent()">🔓 פתח נעילה נוכחית</button>
+          <button class="btn btn-secondary" onclick="syncSheet('get')">🔄 רענן טבלת קבוצות</button>
+        </div>
+        <div class="live-board" style="margin-top:12px;">
+          <h4><span>📋 כל הקבוצות הפעילות</span></h4>
+          <div id="adminTeamsList">טוען...</div>
+        </div>
+        <div class="btn-stack">
+          <button class="btn btn-primary" onclick="closeAdminModal()">סגירה</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzgJ5tqkQ1qPTBJQRpkl6WhotU1QP9d3R1LLU98O2ICY4uLTYBpdKMZNubof-MYhu_wHg/exec';
+    const ADMIN_PIN = '1919';
+    const STORAGE_KEY = 'aquarium_race_v3';
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (!state.teamName) {
+      window.location.href = 'index.html';
+    }
+    if (!state.step || state.step < 1) state.step = 1;
+    if (state.step > 5) window.location.href = 'part2.html';
+
+    let ytPlayer = null, ytReady = false, watchTimer = null, s3Interval = null;
+    let selectedOpt = null, mediaVerified = false, logoTaps = 0, logoTapTimer = null;
+
+    const STATIONS = {
+      1: {
+        badge: 'תחנה 1 מתוך 9 • שושנון וטריגון',
+        title: 'שושנת הים, השושנון והטריגון',
+        desc: 'צפו בסרטון עד סופו כדי לפתוח את המשימה.',
+        videoId: 'bT_pN66hV2Q',
+        btnText: 'מעבר לשאלה ולצילום 🎯',
+        scene: () => `<div class="aquarium-scene scene-clownfish">
+          <div class="swim-right" style="top:24%;animation-duration:10s;"><svg width="64" height="36" viewBox="0 0 80 45"><ellipse cx="38" cy="22" rx="26" ry="15" fill="#ff6b00"/><path d="M62 22 L78 10 L74 22 L78 34 Z" fill="#ff6b00"/><path d="M26 8 Q30 22 26 36" stroke="#fff" stroke-width="5" fill="none"/><path d="M44 10 Q48 22 44 34" stroke="#fff" stroke-width="4" fill="none"/><circle cx="20" cy="19" r="2.5" fill="#111"/></svg></div>
+          <div class="swim-left" style="top:54%;animation-duration:13s;"><svg width="54" height="32" viewBox="0 0 80 45"><ellipse cx="42" cy="22" rx="26" ry="15" fill="#ff6b00"/><path d="M18 22 L2 10 L6 22 L2 34 Z" fill="#ff6b00"/><path d="M54 8 Q50 22 54 36" stroke="#fff" stroke-width="5" fill="none"/><circle cx="60" cy="19" r="2.5" fill="#111"/></svg></div>
+          <div class="seabed"></div></div>`,
+        renderTask: () => `
+          <div class="camera-box">
+            <p style="font-weight:800; color:var(--ocean-deep); margin-bottom:8px;">📸 משימה 1: צלמו את דגי השושנון באקווריום!</p>
+            <input type="file" id="camInput" accept="image/*" capture="environment" class="hidden" onchange="verifyAquaticPhoto(this)" />
+            <button class="btn btn-primary" onclick="document.getElementById('camInput').click()">📷 פתיחת מצלמה לצילום השושנון</button>
+            <div class="photo-preview-wrap" id="photoWrap"><img id="photoImg" /><div class="photo-verified-tag">✅ צילום אקווריום אושר!</div></div>
+          </div>
+          <p style="font-weight:800; color:var(--ocean-deep); margin-bottom:8px;">❓ שאלה: מה הקשר בין שושנת הים לדג השושנון והטריגון?</p>
+          <div class="options-list">
+            <button class="option-btn" onclick="pickOpt(this, false)">א. הטריגון טורף את שושנת הים</button>
+            <button class="option-btn" onclick="pickOpt(this, true)">ב. השושנון מוגן בתוך שושנת הים הארסית ומנקה אותה</button>
+            <button class="option-btn" onclick="pickOpt(this, false)">ג. שלושתם חיים רק במים מתוקים</button>
+          </div>
+          <button class="btn btn-gold" onclick="submitS1()"><img src="pinhas.png" class="pinhas-mini" onerror="this.style.display='none'"/> שלחו לפנחס והמשיכו לתחנה 2 ➔</button>`
+      },
+      2: {
+        badge: 'תחנה 2 מתוך 9 • המיכל הגדול',
+        title: 'הכרישים, הטריגונים ולהקות הדגים',
+        desc: 'צפו בסרטון עד סופו כדי לפתוח את משימת הצילום.',
+        videoId: 'vI5A8B_H2O0',
+        btnText: 'מעבר למשימת הצילום 📸',
+        scene: () => `<div class="aquarium-scene scene-big-tank">
+          <div class="swim-right" style="top:20%;animation-duration:15s;"><svg width="110" height="44" viewBox="0 0 140 55"><path d="M15 28 Q50 10 105 24 L132 10 L122 28 L134 44 L105 33 Q55 44 15 28 Z" fill="#64748b"/><path d="M58 18 L70 3 L80 20 Z" fill="#475569"/><circle cx="30" cy="25" r="2.2" fill="#fff"/></svg></div>
+          <div class="swim-left" style="top:58%;animation-duration:12s;"><svg width="85" height="36" viewBox="0 0 110 45"><path d="M95 24 Q65 8 25 22 L4 24 L25 28 Q65 40 95 24 Z" fill="#334155"/></svg></div>
+          <div class="seabed"></div></div>`,
+        renderTask: () => `
+          <div class="camera-box">
+            <p style="font-weight:800; color:var(--ocean-deep); margin-bottom:8px;">📸 צלמו את המיכל הגדול עם הכרישים והדגים!</p>
+            <input type="file" id="camInput" accept="image/*" capture="environment" class="hidden" onchange="verifyAquaticPhoto(this)" />
+            <button class="btn btn-primary" onclick="document.getElementById('camInput').click()">📷 פתיחת מצלמה</button>
+            <div class="photo-preview-wrap" id="photoWrap"><img id="photoImg" /><div class="photo-verified-tag">✅ התמונה אושרה!</div></div>
+          </div>
+          <button class="btn btn-gold" onclick="submitPhotoOnly()"><img src="pinhas.png" class="pinhas-mini" onerror="this.style.display='none'"/> שלחו לפנחס והמשיכו לתחנה 3 ➔</button>`
+      },
+      3: {
+        badge: 'תחנה 3 מתוך 9 • תצפית כרישים',
+        title: 'ספירת הכרישים בתצוגה',
+        desc: 'צפו בסרטון עד סופו כדי לפתוח את הסטופר.',
+        videoId: '8p_m0g8Z5mI',
+        btnText: 'מעבר למשימת הספירה ⏱️',
+        scene: () => `<div class="aquarium-scene scene-shark-night">
+          <div class="swim-right" style="top:34%;animation-duration:14s;"><svg width="130" height="52" viewBox="0 0 150 60"><path d="M14 30 Q55 10 112 25 L142 8 L130 30 L144 48 L112 35 Q55 48 14 30 Z" fill="#475569"/><path d="M62 19 L76 2 L86 21 Z" fill="#334155"/><circle cx="30" cy="27" r="2.5" fill="#e2e8f0"/></svg></div>
+          <div class="seabed"></div></div>`,
+        renderTask: () => `
+          <div class="stopwatch-card">
+            <div class="pulse-instruction" id="s3Pulse">👀 הסתכלו על האקווריום וספרו כמה כרישים אתם רואים!</div>
+            <div class="timer-digits" id="s3Digits">00:30</div>
+          </div>
+          <div class="locked-question-box" id="s3LockedBox">
+            <p style="font-weight:800; color:var(--ocean-deep); margin-bottom:8px;">❓ כמה כרישים ספרתם?</p>
+            <div class="options-list">
+              <button class="option-btn" onclick="pickOpt(this, false)">א. כריש 1 בלבד</button>
+              <button class="option-btn" onclick="pickOpt(this, true)">ב. בין 2 ל-6 כרישים</button>
+              <button class="option-btn" onclick="pickOpt(this, false)">ג. יותר מ-20 כרישים</button>
+            </div>
+            <button class="btn btn-gold" onclick="submitChoiceOnly()"><img src="pinhas.png" class="pinhas-mini" onerror="this.style.display='none'"/> שלחו לפנחס והמשיכו לתחנה 4 ➔</button>
+          </div>`
+      },
+      4: {
+        badge: 'תחנה 4 מתוך 9 • אגם הכנרת',
+        title: 'הדגים של הכנרת',
+        desc: 'צפו בסרטון עד סופו כדי לפתוח את המשימה.',
+        videoId: 'pB2zT0W2q8k',
+        btnText: 'מעבר למשימת הכנרת 🐟',
+        scene: () => `<div class="aquarium-scene scene-kinneret">
+          <div class="swim-right" style="top:28%;animation-duration:11s;"><svg width="75" height="36" viewBox="0 0 90 42"><ellipse cx="42" cy="21" rx="28" ry="14" fill="#94a3b8"/><path d="M68 21 L86 10 L82 21 L86 32 Z" fill="#64748b"/><circle cx="22" cy="18" r="2.5" fill="#111"/></svg></div>
+          <div class="swim-left" style="top:62%;animation-duration:14s;"><svg width="95" height="34" viewBox="0 0 110 40"><path d="M92 20 Q60 8 25 18 L6 12 L12 20 L6 28 L25 22 Q60 32 92 20 Z" fill="#57534e"/><path d="M92 20 L108 15 M92 22 L106 26" stroke="#57534e" stroke-width="2"/></svg></div>
+          <div class="seabed"></div></div>`,
+        renderTask: () => `
+          <div class="camera-box">
+            <p style="font-weight:800; color:var(--ocean-deep); margin-bottom:8px;">📸 צלמו את אקווריום דגי הכנרת!</p>
+            <input type="file" id="camInput" accept="image/*" capture="environment" class="hidden" onchange="verifyAquaticPhoto(this)" />
+            <button class="btn btn-primary" onclick="document.getElementById('camInput').click()">📷 פתיחת מצלמה</button>
+            <div class="photo-preview-wrap" id="photoWrap"><img id="photoImg" /><div class="photo-verified-tag">✅ התמונה אושרה!</div></div>
+          </div>
+          <p style="font-weight:800; color:var(--ocean-deep); margin-bottom:6px;">❓ באיזה אגם בישראל חיים דגים אלו?</p>
+          <input type="text" id="kinneretInput" placeholder="הקלידו את שם האגם..." />
+          <button class="btn btn-gold" onclick="submitS4()"><img src="pinhas.png" class="pinhas-mini" onerror="this.style.display='none'"/> שלחו לפנחס והמשיכו לתחנה 5 ➔</button>`
+      },
+      5: {
+        badge: 'תחנה 5 מתוך 9 • איך דגים ישנים?',
+        title: 'הדגים הישנים במים',
+        desc: 'צפו בסרטון עד סופו כדי לפתוח את משימת הווידאו.',
+        videoId: 'n3B_6y1q_7A',
+        btnText: 'מעבר לצילום וידאו 🎥',
+        scene: () => `<div class="aquarium-scene scene-sleep">
+          <div class="zzz-float" style="top:24%;left:38%;">Zzz</div>
+          <div class="zzz-float" style="top:46%;left:58%;animation-delay:1.4s;">Zzz</div>
+          <div class="sleep-bob" style="top:34%;left:26%;"><svg width="75" height="36" viewBox="0 0 90 42"><ellipse cx="42" cy="21" rx="28" ry="14" fill="#64748b"/><path d="M68 21 L86 10 L82 21 L86 32 Z" fill="#475569"/><path d="M18 19 Q22 22 26 19" stroke="#0f172a" stroke-width="2.5" fill="none"/></svg></div>
+          <div class="sleep-bob" style="top:56%;left:48%;animation-delay:1s;"><svg width="90" height="34" viewBox="0 0 110 40"><path d="M92 20 Q60 8 25 18 L6 12 L12 20 L6 28 L25 22 Q60 32 92 20 Z" fill="#44403c"/><path d="M80 18 Q84 21 88 18" stroke="#0f172a" stroke-width="2.5" fill="none"/></svg></div>
+          <div class="seabed"></div></div>`,
+        renderTask: () => `
+          <div class="camera-box">
+            <p style="font-weight:800; color:var(--ocean-deep); margin-bottom:8px;">🎥 צלמו סרטון קצר (עד 20 שניות) של עצמכם מדגימים איך דגים ישנים!</p>
+            <input type="file" id="vidInput" accept="video/*" capture="user" class="hidden" onchange="verifyVideoClip(this)" />
+            <button class="btn btn-primary" onclick="document.getElementById('vidInput').click()">🎬 פתיחת מצלמת וידאו</button>
+            <div class="photo-preview-wrap" id="photoWrap"><video id="vidPreview" controls playsinline></video><div class="photo-verified-tag">✅ הסרטון נשמר ומוכן!</div></div>
+          </div>
+          <button class="btn btn-gold" onclick="submitS5()"><img src="pinhas.png" class="pinhas-mini" onerror="this.style.display='none'"/> שלחו לפנחס והמשיכו לחלק הבא ➔</button>`
+      }
+    };
+
+    function initBubbles() {
+      const box = document.getElementById('ambientOcean');
+      for (let i = 0; i < 14; i++) {
+        const b = document.createElement('div');
+        b.className = 'bg-bubble';
+        const s = 6 + Math.random() * 14;
+        b.style.width = s + 'px';
+        b.style.height = s + 'px';
+        b.style.left = (Math.random() * 100) + '%';
+        b.style.animationDuration = (7 + Math.random() * 9) + 's';
+        b.style.animationDelay = (Math.random() * 6) + 's';
+        box.appendChild(b);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function renderStation() {
+      const s = state.step;
+      const cfg = STATIONS[s];
+      document.getElementById('headerTeamBadge').textContent = state.teamName;
+      document.getElementById('progressLabel').textContent = `תחנה ${s} מתוך 9`;
+      const pct = Math.round((s / 9) * 100);
+      document.getElementById('progressPercent').textContent = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
+
+      document.getElementById('stBadge').textContent = cfg.badge;
+      document.getElementById('stTitle').textContent = cfg.title;
+      document.getElementById('stDesc').textContent = cfg.desc;
+      document.getElementById('openTaskBtn').textContent = cfg.btnText;
+
+      selectedOpt = null;
+      mediaVerified = false;
+      clearInterval(s3Interval);
+      hideError();
+
+      document.getElementById('videoContainer').classList.remove('hidden');
+      document.getElementById('aquariumStage').classList.add('hidden');
+      document.getElementById('videoControlsArea').classList.remove('hidden');
+      document.getElementById('taskArea').classList.add('hidden');
+
+      const unlocked = state['v' + s] === true;
+      document.getElementById('videoLockNotice').classList.toggle('hidden', unlocked);
+      document.getElementById('openTaskBtn').classList.toggle('hidden', !unlocked);
+
+      loadYouTube(cfg.videoId, s);
+      syncSheet('update');
+    }
+
+    function loadYouTube(videoId, s) {
+      clearInterval(watchTimer);
+      if (ytPlayer && ytReady && ytPlayer.loadVideoById) {
+        ytPlayer.loadVideoById(videoId);
+        startWatchPoll(s);
+        return;
+      }
+      window.onYouTubeIframeAPIReady = () => {
+        ytPlayer = new YT.Player('ytPlayerMount', {
+          videoId: videoId,
+          playerVars: { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 0 },
+          events: {
+            onReady: () => { ytReady = true; startWatchPoll(s); },
+            onStateChange: (e) => { if (e.data === 0) unlockVideo(s); }
+          }
+        });
+      };
+      if (!document.getElementById('ytScript')) {
+        const tag = document.createElement('script');
+        tag.id = 'ytScript';
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+    }
+
+    function startWatchPoll(s) {
+      watchTimer = setInterval(() => {
+        if (!ytPlayer || !ytReady || !ytPlayer.getDuration) return;
+        const d = ytPlayer.getDuration(), c = ytPlayer.getCurrentTime();
+        if (d > 0 && c >= d - 1.5) unlockVideo(s);
+      }, 800);
+    }
+
+    function togglePlay() {
+      if (!ytPlayer || !ytReady) return;
+      if (ytPlayer.getPlayerState() === 1) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
+    }
+
+    function unlockVideo(s) {
+      state['v' + s] = true;
+      saveState();
+      document.getElementById('videoLockNotice').classList.add('hidden');
+      document.getElementById('openTaskBtn').classList.remove('hidden');
+    }
+
+    function openStationTask() {
+      if (ytPlayer && ytReady && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+      const s = state.step;
+      const cfg = STATIONS[s];
+      document.getElementById('videoContainer').classList.add('hidden');
+      document.getElementById('videoControlsArea').classList.add('hidden');
+
+      const stage = document.getElementById('aquariumStage');
+      stage.innerHTML = cfg.scene();
+      stage.classList.remove('hidden');
+
+      const task = document.getElementById('taskArea');
+      task.innerHTML = cfg.renderTask();
+      task.classList.remove('hidden');
+
+      if (s === 3) startS3Timer();
+    }
+
+    function startS3Timer() {
+      if (!state.s3End) { state.s3End = Date.now() + 30000; saveState(); }
+      clearInterval(s3Interval);
+      const tick = () => {
+        const left = Math.max(0, Math.ceil((state.s3End - Date.now()) / 1000));
+        document.getElementById('s3Digits').textContent = '00:' + String(left).padStart(2, '0');
+        if (left <= 0) {
+          clearInterval(s3Interval);
+          document.getElementById('s3Pulse').textContent = '✅ הזמן הסתיים! בחרו את התשובה למטה';
+          document.getElementById('s3LockedBox').classList.add('unlocked');
+        }
+      };
+      tick();
+      s3Interval = setInterval(tick, 400);
+    }
+
+    function pickOpt(btn, isCorrect) {
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedOpt = isCorrect;
+      hideError();
+    }
+
+    function verifyAquaticPhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      hideError();
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = 64; c.height = 64;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, 64, 64);
+          const data = ctx.getImageData(0, 0, 64, 64).data;
+          let sumLum = 0, aquaticPixels = 0, total = 64 * 64;
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i], g = data[i + 1], b = data[i + 2];
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            sumLum += lum;
+            if ((b >= r && b >= g * 0.85 && lum < 185) || lum < 95) aquaticPixels++;
+          }
+          const avgLum = sumLum / total;
+          const aquaticRatio = aquaticPixels / total;
+          if (avgLum > 165 || aquaticRatio < 0.38) {
+            mediaVerified = false;
+            document.getElementById('photoWrap').style.display = 'none';
+            input.value = '';
+            showError('התמונה נראית מוארת מדי או לא מתוך תצוגת האקווריום. צלמו מקרוב את המים והדגים בתצוגה.');
+            return;
+          }
+          mediaVerified = true;
+          document.getElementById('photoImg').src = e.target.result;
+          document.getElementById('photoWrap').style.display = 'block';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function verifyVideoClip(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      hideError();
+      const url = URL.createObjectURL(file);
+      const vid = document.getElementById('vidPreview');
+      vid.onloadedmetadata = () => {
+        if (vid.duration > 23) {
+          mediaVerified = false;
+          document.getElementById('photoWrap').style.display = 'none';
+          input.value = '';
+          showError('הסרטון ארוך מ-20 שניות. צלמו סרטון קצר יותר.');
+          return;
+        }
+        mediaVerified = true;
+        document.getElementById('photoWrap').style.display = 'block';
+      };
+      vid.src = url;
+    }
+
+    function nextStep() {
+      if (state.step < 5) {
+        state.step++;
+        saveState();
+        renderStation();
+      } else {
+        state.step = 6;
+        saveState();
+        window.location.href = 'part2.html';
+      }
+    }
+
+    function submitS1() {
+      if (!mediaVerified) return showError('יש לצלם קודם את דגי השושנון באקווריום.');
+      if (selectedOpt === null) return showError('בחרו תשובה לשאלה.');
+      if (!selectedOpt) return showError('תשובה לא נכונה, נסו שוב!');
+      nextStep();
+    }
+
+    function submitPhotoOnly() {
+      if (!mediaVerified) return showError('יש לצלם את תצוגת האקווריום כדי להמשיך.');
+      nextStep();
+    }
+
+    function submitChoiceOnly() {
+      if (selectedOpt === null) return showError('בחרו תשובה.');
+      if (!selectedOpt) return showError('נסו לספור שוב ולבחור תשובה נכונה.');
+      nextStep();
+    }
+
+    function submitS4() {
+      if (!mediaVerified) return showError('יש לצלם קודם את אקווריום הכנרת.');
+      const val = (document.getElementById('kinneretInput').value || '').trim().replace(/["'״׳]/g, '');
+      const valid = ['כנרת', 'הכנרת', 'ים כנרת', 'ים הכנרת', 'כינרת', 'הכינרת', 'ים כינרת', 'ים הכינרת'];
+      if (!valid.includes(val)) return showError('נסו שוב! רמז: אגם המים המתוקים הגדול בצפון ישראל.');
+      nextStep();
+    }
+
+    function submitS5() {
+      if (!mediaVerified) return showError('יש לצלם סרטון קצר (עד 20 שניות) כדי להמשיך.');
+      nextStep();
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('stationError');
+      el.textContent = '⚠️ ' + msg;
+      el.style.display = 'block';
+    }
+    function hideError() { document.getElementById('stationError').style.display = 'none'; }
+
+    async function syncSheet(action) {
+      try {
+        const url = `${SHEET_URL}?action=${action}&team=${encodeURIComponent(state.teamName)}&step=${state.step}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data.teams) renderBoards(data.teams);
+      } catch (e) {}
+    }
+
+    function renderBoards(teams) {
+      const sorted = [...teams].sort((a, b) => b.step - a.step);
+      const html = sorted.length ? sorted.map((t, i) => {
+        const stLabel = t.step >= 10 ? '🏆 סיימו!' : `תחנה ${t.step} מתוך 9`;
+        const isMe = t.team === state.teamName ? ' me' : '';
+        return `<div class="board-row${isMe}"><span>${i + 1}. ${t.team}</span><span>${stLabel}</span></div>`;
+      }).join('') : '<div style="font-size:0.82rem;color:#64748b;">ממתין לקבוצות...</div>';
+      document.getElementById('stationBoardRows').innerHTML = html;
+      const adm = document.getElementById('adminTeamsList');
+      if (adm) adm.innerHTML = html;
+    }
+
+    function askResetConfirm() { document.getElementById('resetConfirmModal').classList.remove('hidden'); }
+    function closeResetConfirm() { document.getElementById('resetConfirmModal').classList.add('hidden'); }
+    function confirmResetYes() { localStorage.removeItem(STORAGE_KEY); window.location.href = 'index.html'; }
+
+    function handleLogoTap() {
+      logoTaps++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 2000);
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        document.getElementById('adminCodeInput').value = '';
+        document.getElementById('adminError').style.display = 'none';
+        document.getElementById('adminLoginView').classList.remove('hidden');
+        document.getElementById('adminControlsView').classList.add('hidden');
+        document.getElementById('adminModalOverlay').classList.remove('hidden');
+      }
+    }
+    function verifyAdminCode() {
+      if (document.getElementById('adminCodeInput').value.trim() === ADMIN_PIN) {
+        document.getElementById('adminLoginView').classList.add('hidden');
+        document.getElementById('adminControlsView').classList.remove('hidden');
+        syncSheet('get');
+      } else {
+        document.getElementById('adminError').style.display = 'block';
+      }
+    }
+    function closeAdminModal() { document.getElementById('adminModalOverlay').classList.add('hidden'); }
+    function adminJump(n) {
+      state.step = n;
+      saveState();
+      closeAdminModal();
+      if (n <= 5) renderStation();
+      else window.location.href = 'part2.html';
+    }
+    function adminUnlockCurrent() {
+      unlockVideo(state.step);
+      if (state.step === 3) { state.s3End = Date.now() - 1000; startS3Timer(); }
+      closeAdminModal();
+    }
+
+    initBubbles();
+    renderStation();
+    setInterval(() => syncSheet('get'), 12000);
+  </script>
+</body>
+</html>

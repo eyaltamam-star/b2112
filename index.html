@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>המירוץ לאקווריום - אקווריום ישראל</title>
+  <style>
+    :root {
+      --ocean-deep: #041e36;
+      --ocean-mid: #0a4275;
+      --ocean-bright: #0077b6;
+      --aqua-accent: #00b4d8;
+      --gold-race: #ffb703;
+      --gold-dark: #fb8500;
+      --text-dark: #0f2942;
+      --text-muted: #4a6b82;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body {
+      background: radial-gradient(circle at 50% 15%, #0b538c 0%, #052c4e 55%, #021324 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .ambient-ocean { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .side-wave {
+      position: absolute; top: 0; bottom: 0; width: 85px;
+      background: linear-gradient(180deg, rgba(0,180,216,0.18), rgba(144,224,239,0.03), rgba(0,180,216,0.16));
+      filter: blur(12px);
+      animation: sidePulse 4.5s ease-in-out infinite alternate;
+    }
+    .side-wave.left { left: -20px; }
+    .side-wave.right { right: -20px; animation-delay: 2.2s; }
+    @keyframes sidePulse { 0% { opacity: 0.4; transform: scaleY(1); } 100% { opacity: 0.95; transform: scaleY(1.07); } }
+    .bg-bubble {
+      position: absolute; bottom: -30px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.48), rgba(144,224,239,0.1));
+      border-radius: 50%;
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.9); opacity: 0; }
+      20% { opacity: 0.8; }
+      100% { transform: translateY(-108vh) scale(1.25); opacity: 0; }
+    }
+    .app-container { width: 100%; max-width: 480px; z-index: 2; display: flex; flex-direction: column; gap: 12px; }
+    .header-card {
+      background: rgba(255,255,255,0.96);
+      border-radius: 20px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      border-bottom: 4px solid var(--gold-race);
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .logo-wrap { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; cursor: pointer; flex-shrink: 0; border: 2px solid #bae6fd; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-titles h1 { font-size: 1.12rem; font-weight: 800; color: var(--ocean-mid); }
+    .brand-titles span { font-size: 0.76rem; color: var(--ocean-bright); font-weight: 600; display: block; }
+    .main-card { background: rgba(255,255,255,0.96); border-radius: 24px; padding: 20px 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.32); animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .badge-pill { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1a1200; font-weight: 800; font-size: 0.8rem; padding: 5px 12px; border-radius: 99px; margin-bottom: 10px; }
+    h2 { font-size: 1.28rem; color: var(--ocean-deep); margin-bottom: 8px; }
+    p.desc { font-size: 0.93rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
+    .pinhas-stage {
+      display: flex; flex-direction: column; align-items: center;
+      background: linear-gradient(180deg, #073b66, #042542);
+      border: 2px solid #38bdf8;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .speech-bubble {
+      position: relative; background: #fff; border: 2px solid var(--gold-race);
+      border-radius: 18px; padding: 14px 16px; font-size: 0.98rem; font-weight: 800;
+      color: var(--ocean-deep); line-height: 1.55; text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25); margin-bottom: 16px; z-index: 2;
+    }
+    .speech-bubble::after {
+      content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+      border-width: 10px 10px 0; border-style: solid; border-color: var(--gold-race) transparent transparent;
+    }
+    .pinhas-photo-wrap {
+      width: 210px; height: 240px; border-radius: 22px; overflow: hidden;
+      border: 3px solid rgba(125, 211, 252, 0.7);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+      animation: pinhasUnderwater 3.2s ease-in-out infinite alternate;
+      position: relative; z-index: 2;
+    }
+    .pinhas-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @keyframes pinhasUnderwater {
+      0% { transform: translateY(0px) rotate(-1.8deg) scale(1); }
+      50% { transform: translateY(-6px) rotate(0.8deg) scale(1.015); }
+      100% { transform: translateY(-2px) rotate(2deg) scale(1); }
+    }
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: var(--ocean-mid); }
+    input[type="text"], input[type="password"] { width: 100%; padding: 13px 15px; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 1rem; outline: none; background: #f8fafc; }
+    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 14px; font-size: 1rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, var(--ocean-bright), var(--ocean-mid)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1f1400; }
+    .btn-secondary { background: #e2e8f0; color: var(--text-dark); font-size: 0.88rem; padding: 10px 14px; }
+    .btn-danger { background: #ef4444; color: #fff; }
+    .btn-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+    .feedback-box { padding: 11px 13px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; margin-top: 10px; display: none; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .live-board { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 12px; margin-top: 14px; }
+    .live-board h4 { font-size: 0.9rem; color: var(--ocean-mid); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .board-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem; }
+    .board-row:last-child { border-bottom: none; }
+    .admin-modal-overlay { position: fixed; inset: 0; background: rgba(2,16,30,0.84); z-index: 99; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .admin-modal { background: #fff; border-radius: 22px; padding: 18px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; }
+    .admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .hidden-reset-zone { text-align: center; margin-top: 32px; opacity: 0.22; }
+    .hidden-reset-zone button { background: none; border: none; color: #94a3b8; font-size: 0.68rem; cursor: pointer; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="ambient-ocean" id="ambientOcean">
+    <div class="side-wave left"></div>
+    <div class="side-wave right"></div>
+  </div>
+
+  <div class="app-container">
+    <header class="header-card">
+      <div class="brand-group">
+        <div class="logo-wrap" onclick="handleLogoTap()">
+          <img src="logo.png" alt="אקווריום ישראל" onerror="this.style.display='none'" />
+        </div>
+        <div class="brand-titles">
+          <h1>המירוץ לאקווריום</h1>
+          <span>אקווריום ישראל • ירושלים</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="main-card" id="screenPinhasIntro">
+      <div style="text-align:center; margin-bottom:10px;">
+        <img src="logo.png" alt="אקווריום ישראל" style="height:44px;" onerror="this.style.display='none'" />
+      </div>
+      <div class="pinhas-stage">
+        <div class="speech-bubble">
+          שלום, אני פנחס התמנון ואני המדריך שלכם היום.<br/>
+          אתם תשלחו אליי את התמונות והתשובות שלכם.
+        </div>
+        <div class="pinhas-photo-wrap">
+          <img src="pinhas.png" alt="פנחס התמנון המדריך" />
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="showTeamSetup()">קדימה, בואו נתחיל! 🐙</button>
+    </section>
+
+    <section class="main-card hidden" id="screenStart">
+      <div class="badge-pill">🏁 הזנקת המירוץ</div>
+      <h2>הזינו את שם הקבוצה שלכם</h2>
+      <p class="desc">בחרו שם מנצח לקבוצה וצאו לדרך בין תצוגות האקווריום!</p>
+      <div class="input-group">
+        <label for="teamNameInput">שם הקבוצה:</label>
+        <input type="text" id="teamNameInput" placeholder="לדוגמה: הכרישים של ירושלים" maxlength="28" />
+      </div>
+      <button class="btn btn-gold" onclick="startRace()">צאו לדרך! 🚀</button>
+      <div class="feedback-box" id="startError">יש להזין שם קבוצה כדי להתחיל.</div>
+
+      <div class="live-board">
+        <h4><span>📊 קבוצות שכבר במירוץ</span><span style="font-size:0.75rem; color:#64748b;">חי</span></h4>
+        <div id="introBoardRows">טוען נתונים...</div>
+      </div>
+    </section>
+
+    <div class="hidden-reset-zone">
+      <button onclick="openResetConfirm()">איפוס נתוני קבוצה</button>
+    </div>
+  </div>
+
+  <div class="admin-modal-overlay hidden" id="resetConfirmModal">
+    <div class="admin-modal" style="text-align:center;">
+      <h3 style="color:var(--ocean-deep); margin-bottom:10px;">⚠️ איפוס נתונים</h3>
+      <p style="font-size:0.98rem; font-weight:700; margin-bottom:16px;">האם אתה בטוח?</p>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-danger" onclick="confirmResetYes()">כן</button>
+        <button class="btn btn-secondary" onclick="closeResetConfirm()">לא</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-modal-overlay hidden" id="adminModalOverlay">
+    <div class="admin-modal">
+      <h3 style="color:var(--ocean-deep); margin-bottom:8px;">🔐 לוח בקרה ומנהלים</h3>
+      <div id="adminLoginView">
+        <div class="input-group">
+          <label for="adminCodeInput">הזינו קוד מנהל:</label>
+          <input type="password" id="adminCodeInput" placeholder="••••" inputmode="numeric" />
+        </div>
+        <div class="btn-stack">
+          <button class="btn btn-primary" onclick="verifyAdminCode()">כניסה</button>
+          <button class="btn btn-secondary" onclick="closeAdminModal()">סגירה</button>
+        </div>
+        <div class="feedback-box" id="adminError">קוד שגוי</div>
+      </div>
+      <div id="adminControlsView" class="hidden">
+        <p style="font-size:0.85rem; font-weight:700; color:var(--ocean-mid);">קפיצה מהירה לתחנה:</p>
+        <div class="admin-grid">
+          <button class="btn btn-secondary" onclick="adminJump(1)">תחנה 1</button>
+          <button class="btn btn-secondary" onclick="adminJump(2)">תחנה 2</button>
+          <button class="btn btn-secondary" onclick="adminJump(3)">תחנה 3</button>
+          <button class="btn btn-secondary" onclick="adminJump(4)">תחנה 4</button>
+          <button class="btn btn-secondary" onclick="adminJump(5)">תחנה 5</button>
+          <button class="btn btn-secondary" onclick="adminJump(6)">תחנה 6</button>
+          <button class="btn btn-secondary" onclick="adminJump(7)">תחנה 7</button>
+          <button class="btn btn-secondary" onclick="adminJump(8)">תחנה 8</button>
+          <button class="btn btn-secondary" onclick="adminJump(9)">תחנה 9</button>
+        </div>
+        <div class="btn-stack">
+          <button class="btn btn-secondary" onclick="loadLiveBoard()">🔄 רענן טבלת קבוצות</button>
+          <button class="btn btn-danger" onclick="adminResetAllSheet()">🗑️ איפוס כל הטבלה בענן</button>
+        </div>
+        <div class="live-board" style="margin-top:12px;">
+          <h4><span>📋 מצב כל הקבוצות</span></h4>
+          <div id="adminTeamsList">טוען...</div>
+        </div>
+        <div class="btn-stack">
+          <button class="btn btn-primary" onclick="closeAdminModal()">סגירה</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzgJ5tqkQ1qPTBJQRpkl6WhotU1QP9d3R1LLU98O2ICY4uLTYBpdKMZNubof-MYhu_wHg/exec';
+    const STORAGE_KEY = 'israel_aquarium_race_v8';
+    const ADMIN_PIN = '1919';
+
+    function initBubbles() {
+      const container = document.getElementById('ambientOcean');
+      for (let i = 0; i < 16; i++) {
+        const b = document.createElement('div');
+        b.className = 'bg-bubble';
+        const s = 8 + Math.random() * 18;
+        b.style.width = s + 'px';
+        b.style.height = s + 'px';
+        b.style.left = (Math.random() * 100) + '%';
+        b.style.animationDuration = (7 + Math.random() * 10) + 's';
+        b.style.animationDelay = (Math.random() * 6) + 's';
+        container.appendChild(b);
+      }
+    }
+
+    function checkExistingSession() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && saved.teamName && saved.step >= 1) {
+          window.location.href = 'game.html';
+        }
+      } catch(e) {}
+    }
+
+    function showTeamSetup() {
+      document.getElementById('screenPinhasIntro').classList.add('hidden');
+      document.getElementById('screenStart').classList.remove('hidden');
+      loadLiveBoard();
+    }
+
+    function startRace() {
+      const name = document.getElementById('teamNameInput').value.trim();
+      const err = document.getElementById('startError');
+      if (!name) {
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+      const state = { teamName: name, step: 1, isAdmin: false };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      fetch(SHEET_URL + '?action=update&team=' + encodeURIComponent(name) + '&step=1').catch(() => {});
+      setTimeout(() => { window.location.href = 'game.html'; }, 250);
+    }
+
+    function loadLiveBoard() {
+      fetch(SHEET_URL + '?action=get')
+        .then(r => r.json())
+        .then(data => {
+          const teams = (data.teams || []).sort((a, b) => b.step - a.step);
+          const html = teams.length ? teams.map(t => {
+            const status = t.step >= 10 ? '🏆 סיימו!' : 'תחנה ' + t.step + ' / 9';
+            return '<div class="board-row"><span>' + escapeHtml(t.team) + '</span><span>' + status + '</span></div>';
+          }).join('') : '<div style="font-size:0.82rem; color:#64748b;">עדיין אין קבוצות פעילות</div>';
+          const b1 = document.getElementById('introBoardRows');
+          const b2 = document.getElementById('adminTeamsList');
+          if (b1) b1.innerHTML = html;
+          if (b2) b2.innerHTML = html;
+        })
+        .catch(() => {});
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function openResetConfirm() { document.getElementById('resetConfirmModal').classList.remove('hidden'); }
+    function closeResetConfirm() { document.getElementById('resetConfirmModal').classList.add('hidden'); }
+    function confirmResetYes() {
+      localStorage.removeItem(STORAGE_KEY);
+      closeResetConfirm();
+      location.reload();
+    }
+
+    let tapCount = 0, tapTimer = null;
+    function handleLogoTap() {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 2200);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        document.getElementById('adminLoginView').classList.remove('hidden');
+        document.getElementById('adminControlsView').classList.add('hidden');
+        document.getElementById('adminCodeInput').value = '';
+        document.getElementById('adminError').style.display = 'none';
+        document.getElementById('adminModalOverlay').classList.remove('hidden');
+      }
+    }
+
+    function verifyAdminCode() {
+      if (document.getElementById('adminCodeInput').value.trim() === ADMIN_PIN) {
+        document.getElementById('adminLoginView').classList.add('hidden');
+        document.getElementById('adminControlsView').classList.remove('hidden');
+        loadLiveBoard();
+      } else {
+        document.getElementById('adminError').style.display = 'block';
+      }
+    }
+
+    function closeAdminModal() { document.getElementById('adminModalOverlay').classList.add('hidden'); }
+
+    function adminJump(stepNum) {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      const state = { teamName: saved.teamName || 'צוות בדיקה', step: stepNum, isAdmin: true };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      window.location.href = 'game.html';
+    }
+
+    function adminResetAllSheet() {
+      fetch(SHEET_URL + '?action=resetAll')
+        .then(() => loadLiveBoard())
+        .catch(() => {});
+    }
+
+    initBubbles();
+    checkExistingSession();
+  </script>
+</body>
+</html>
