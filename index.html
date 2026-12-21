@@ -12,6 +12,7 @@
       --aqua-accent: #00b4d8;
       --gold-race: #ffb703;
       --gold-dark: #fb8500;
+      --surface-white: rgba(255, 255, 255, 0.96);
       --text-dark: #0f2942;
       --text-muted: #4a6b82;
     }
@@ -29,28 +30,28 @@
     }
     .ambient-ocean { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .side-wave {
-      position: absolute; top: 0; bottom: 0; width: 85px;
+      position: absolute; top: 0; bottom: 0; width: 95px;
       background: linear-gradient(180deg, rgba(0,180,216,0.18), rgba(144,224,239,0.03), rgba(0,180,216,0.16));
       filter: blur(12px);
-      animation: sidePulse 4.5s ease-in-out infinite alternate;
+      animation: sidePulse 5s ease-in-out infinite alternate;
     }
     .side-wave.left { left: -20px; }
-    .side-wave.right { right: -20px; animation-delay: 2.2s; }
-    @keyframes sidePulse { 0% { opacity: 0.4; transform: scaleY(1); } 100% { opacity: 0.95; transform: scaleY(1.07); } }
+    .side-wave.right { right: -20px; animation-delay: 2.5s; }
+    @keyframes sidePulse { 0% { opacity: 0.45; transform: scaleY(1); } 100% { opacity: 0.95; transform: scaleY(1.06); } }
     .bg-bubble {
       position: absolute; bottom: -30px;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.48), rgba(144,224,239,0.1));
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5), rgba(144,224,239,0.12));
       border-radius: 50%;
       animation: rise linear infinite;
     }
     @keyframes rise {
-      0% { transform: translateY(0) scale(0.9); opacity: 0; }
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
       20% { opacity: 0.8; }
       100% { transform: translateY(-108vh) scale(1.25); opacity: 0; }
     }
     .app-container { width: 100%; max-width: 480px; z-index: 2; display: flex; flex-direction: column; gap: 12px; }
     .header-card {
-      background: rgba(255,255,255,0.96);
+      background: var(--surface-white);
       border-radius: 20px;
       padding: 12px 16px;
       display: flex;
@@ -64,64 +65,125 @@
     .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .brand-titles h1 { font-size: 1.12rem; font-weight: 800; color: var(--ocean-mid); }
     .brand-titles span { font-size: 0.76rem; color: var(--ocean-bright); font-weight: 600; display: block; }
-    .main-card { background: rgba(255,255,255,0.96); border-radius: 24px; padding: 20px 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.32); animation: fadeIn 0.35s ease; }
+    .main-card { background: var(--surface-white); border-radius: 24px; padding: 20px 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.32); animation: fadeIn 0.35s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .badge-pill { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1a1200; font-weight: 800; font-size: 0.8rem; padding: 5px 12px; border-radius: 99px; margin-bottom: 10px; }
-    h2 { font-size: 1.28rem; color: var(--ocean-deep); margin-bottom: 8px; }
+    h2 { font-size: 1.28rem; color: var(--ocean-deep); margin-bottom: 8px; line-height: 1.3; }
     p.desc { font-size: 0.93rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
+    
+    /* Pinhas Living Underwater Stage */
     .pinhas-stage {
-      display: flex; flex-direction: column; align-items: center;
-      background: linear-gradient(180deg, #073b66, #042542);
-      border: 2px solid #38bdf8;
-      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: radial-gradient(circle at 50% 25%, #0e7490, #0c4a6e 70%, #082f49);
+      border: 2.5px solid #38bdf8;
+      border-radius: 22px;
       padding: 16px;
       margin-bottom: 16px;
       position: relative;
       overflow: hidden;
     }
+    .water-rays {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(115deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 18px, transparent 18px, transparent 42px);
+      animation: raysMove 6s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes raysMove { 0% { background-position: 0 0; } 100% { background-position: 120px 0; } }
     .speech-bubble {
-      position: relative; background: #fff; border: 2px solid var(--gold-race);
-      border-radius: 18px; padding: 14px 16px; font-size: 0.98rem; font-weight: 800;
-      color: var(--ocean-deep); line-height: 1.55; text-align: center;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.25); margin-bottom: 16px; z-index: 2;
+      position: relative;
+      z-index: 3;
+      background: #fff;
+      border: 2px solid var(--ocean-bright);
+      border-radius: 18px;
+      padding: 13px 15px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      line-height: 1.5;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      margin-bottom: 14px;
     }
     .speech-bubble::after {
-      content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
-      border-width: 10px 10px 0; border-style: solid; border-color: var(--gold-race) transparent transparent;
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 10px 0;
+      border-style: solid;
+      border-color: var(--ocean-bright) transparent transparent;
     }
-    .pinhas-photo-wrap {
-      width: 210px; height: 240px; border-radius: 22px; overflow: hidden;
-      border: 3px solid rgba(125, 211, 252, 0.7);
+    .pinhas-frame {
+      position: relative;
+      z-index: 2;
+      width: 215px;
+      height: 255px;
+      border-radius: 20px;
+      overflow: hidden;
       box-shadow: 0 10px 26px rgba(0,0,0,0.45);
-      animation: pinhasUnderwater 3.2s ease-in-out infinite alternate;
-      position: relative; z-index: 2;
+      border: 2px solid rgba(186,230,253,0.65);
+      animation: pinhasBreathe 3.4s ease-in-out infinite alternate;
     }
-    .pinhas-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    @keyframes pinhasUnderwater {
-      0% { transform: translateY(0px) rotate(-1.8deg) scale(1); }
-      50% { transform: translateY(-6px) rotate(0.8deg) scale(1.015); }
-      100% { transform: translateY(-2px) rotate(2deg) scale(1); }
+    .pinhas-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: 50% 60%;
+      animation: pinhasFlex 2.8s ease-in-out infinite alternate;
     }
+    .water-caustics {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(125,211,252,0.28), transparent 55%),
+                  radial-gradient(circle at 75% 70%, rgba(56,189,248,0.22), transparent 50%);
+      mix-blend-mode: screen;
+      animation: causticShift 3s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes pinhasBreathe {
+      0% { transform: translateY(0px) rotate(-1.5deg); }
+      100% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+    @keyframes pinhasFlex {
+      0% { transform: scale(1, 1) skewX(0deg); }
+      50% { transform: scale(1.03, 0.98) skewX(1.2deg); }
+      100% { transform: scale(0.99, 1.03) skewX(-1.2deg); }
+    }
+    @keyframes causticShift {
+      0% { opacity: 0.4; transform: scale(1); }
+      100% { opacity: 0.9; transform: scale(1.08); }
+    }
+
     .input-group { margin-bottom: 14px; }
-    .input-group label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: var(--ocean-mid); }
-    input[type="text"], input[type="password"] { width: 100%; padding: 13px 15px; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 1rem; outline: none; background: #f8fafc; }
-    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 14px; font-size: 1rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s; }
+    .input-group label { display: block; font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; color: var(--ocean-mid); }
+    input[type="text"], input[type="password"] {
+      width: 100%; padding: 13px 15px; border: 2px solid #cbd5e1; border-radius: 14px; font-size: 1rem; outline: none; background: #f8fafc;
+    }
+    input:focus { border-color: var(--ocean-bright); background: #fff; }
+    .btn {
+      width: 100%; padding: 14px 16px; border: none; border-radius: 14px; font-size: 1rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s;
+    }
     .btn:active { transform: scale(0.98); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1f1400; box-shadow: 0 6px 16px rgba(251,133,0,0.35); }
     .btn-primary { background: linear-gradient(135deg, var(--ocean-bright), var(--ocean-mid)); color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, var(--gold-race), var(--gold-dark)); color: #1f1400; }
     .btn-secondary { background: #e2e8f0; color: var(--text-dark); font-size: 0.88rem; padding: 10px 14px; }
     .btn-danger { background: #ef4444; color: #fff; }
     .btn-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
-    .feedback-box { padding: 11px 13px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; margin-top: 10px; display: none; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .live-board { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 12px; margin-top: 14px; }
+    .feedback-box { padding: 11px 13px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; margin-top: 10px; display: none; }
+    .feedback-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .live-board { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 12px; margin-top: 16px; }
     .live-board h4 { font-size: 0.9rem; color: var(--ocean-mid); margin-bottom: 8px; display: flex; justify-content: space-between; }
     .board-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem; }
     .board-row:last-child { border-bottom: none; }
-    .admin-modal-overlay { position: fixed; inset: 0; background: rgba(2,16,30,0.84); z-index: 99; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .hidden-reset-zone { text-align: center; margin-top: 26px; opacity: 0.25; }
+    .hidden-reset-zone button { background: none; border: none; color: #94a3b8; font-size: 0.72rem; cursor: pointer; }
+    .admin-modal-overlay { position: fixed; inset: 0; background: rgba(2,16,30,0.85); z-index: 99; display: flex; align-items: center; justify-content: center; padding: 14px; }
     .admin-modal { background: #fff; border-radius: 22px; padding: 18px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; }
-    .admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-    .hidden-reset-zone { text-align: center; margin-top: 32px; opacity: 0.22; }
-    .hidden-reset-zone button { background: none; border: none; color: #94a3b8; font-size: 0.68rem; cursor: pointer; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -144,22 +206,26 @@
       </div>
     </header>
 
+    <!-- מסך 1: פנחס התמנון המדריך -->
     <section class="main-card" id="screenPinhasIntro">
       <div style="text-align:center; margin-bottom:10px;">
-        <img src="logo.png" alt="אקווריום ישראל" style="height:44px;" onerror="this.style.display='none'" />
+        <img src="logo.png" alt="אקווריום ישראל" style="height:46px;" onerror="this.style.display='none'" />
       </div>
       <div class="pinhas-stage">
+        <div class="water-rays"></div>
         <div class="speech-bubble">
           שלום, אני פנחס התמנון ואני המדריך שלכם היום.<br/>
           אתם תשלחו אליי את התמונות והתשובות שלכם.
         </div>
-        <div class="pinhas-photo-wrap">
+        <div class="pinhas-frame">
           <img src="pinhas.png" alt="פנחס התמנון המדריך" />
+          <div class="water-caustics"></div>
         </div>
       </div>
-      <button class="btn btn-gold" onclick="showTeamSetup()">קדימה, בואו נתחיל! 🐙</button>
+      <button class="btn btn-gold" onclick="goToTeamSetup()">קדימה, בואו נתחיל! 🐙</button>
     </section>
 
+    <!-- מסך 2: הזנת שם קבוצה -->
     <section class="main-card hidden" id="screenStart">
       <div class="badge-pill">🏁 הזנקת המירוץ</div>
       <h2>הזינו את שם הקבוצה שלכם</h2>
@@ -168,24 +234,25 @@
         <label for="teamNameInput">שם הקבוצה:</label>
         <input type="text" id="teamNameInput" placeholder="לדוגמה: הכרישים של ירושלים" maxlength="28" />
       </div>
-      <button class="btn btn-gold" onclick="startRace()">צאו לדרך! 🚀</button>
-      <div class="feedback-box" id="startError">יש להזין שם קבוצה כדי להתחיל.</div>
+      <button class="btn btn-gold" id="startBtn" onclick="startGame()">צאו לדרך! 🚀</button>
+      <div class="feedback-box feedback-error" id="startError">יש להזין שם קבוצה כדי להתחיל.</div>
 
       <div class="live-board">
-        <h4><span>📊 קבוצות שכבר במירוץ</span><span style="font-size:0.75rem; color:#64748b;">חי</span></h4>
+        <h4><span>📊 קבוצות שכבר יצאו לדרך</span><span style="font-size:0.75rem; color:#64748b;">מתעדכן חי</span></h4>
         <div id="introBoardRows">טוען נתונים...</div>
       </div>
     </section>
 
     <div class="hidden-reset-zone">
-      <button onclick="openResetConfirm()">איפוס נתוני קבוצה</button>
+      <button onclick="askResetConfirm()">איפוס נתוני קבוצה</button>
     </div>
   </div>
 
+  <!-- חלונית אישור איפוס -->
   <div class="admin-modal-overlay hidden" id="resetConfirmModal">
     <div class="admin-modal" style="text-align:center;">
-      <h3 style="color:var(--ocean-deep); margin-bottom:10px;">⚠️ איפוס נתונים</h3>
-      <p style="font-size:0.98rem; font-weight:700; margin-bottom:16px;">האם אתה בטוח?</p>
+      <h3 style="color:var(--ocean-deep); margin-bottom:10px;">⚠️ איפוס נתוני קבוצה והתחלה מחדש</h3>
+      <p style="font-size:1rem; font-weight:700; margin-bottom:16px;">האם אתה בטוח?</p>
       <div style="display:flex; gap:10px;">
         <button class="btn btn-danger" onclick="confirmResetYes()">כן</button>
         <button class="btn btn-secondary" onclick="closeResetConfirm()">לא</button>
@@ -193,6 +260,7 @@
     </div>
   </div>
 
+  <!-- חלונית מנהל (1919) -->
   <div class="admin-modal-overlay hidden" id="adminModalOverlay">
     <div class="admin-modal">
       <h3 style="color:var(--ocean-deep); margin-bottom:8px;">🔐 לוח בקרה ומנהלים</h3>
@@ -205,156 +273,147 @@
           <button class="btn btn-primary" onclick="verifyAdminCode()">כניסה</button>
           <button class="btn btn-secondary" onclick="closeAdminModal()">סגירה</button>
         </div>
-        <div class="feedback-box" id="adminError">קוד שגוי</div>
+        <div class="feedback-box feedback-error" id="adminError">קוד שגוי</div>
       </div>
       <div id="adminControlsView" class="hidden">
-        <p style="font-size:0.85rem; font-weight:700; color:var(--ocean-mid);">קפיצה מהירה לתחנה:</p>
-        <div class="admin-grid">
-          <button class="btn btn-secondary" onclick="adminJump(1)">תחנה 1</button>
-          <button class="btn btn-secondary" onclick="adminJump(2)">תחנה 2</button>
-          <button class="btn btn-secondary" onclick="adminJump(3)">תחנה 3</button>
-          <button class="btn btn-secondary" onclick="adminJump(4)">תחנה 4</button>
-          <button class="btn btn-secondary" onclick="adminJump(5)">תחנה 5</button>
-          <button class="btn btn-secondary" onclick="adminJump(6)">תחנה 6</button>
-          <button class="btn btn-secondary" onclick="adminJump(7)">תחנה 7</button>
-          <button class="btn btn-secondary" onclick="adminJump(8)">תחנה 8</button>
-          <button class="btn btn-secondary" onclick="adminJump(9)">תחנה 9</button>
-        </div>
         <div class="btn-stack">
-          <button class="btn btn-secondary" onclick="loadLiveBoard()">🔄 רענן טבלת קבוצות</button>
-          <button class="btn btn-danger" onclick="adminResetAllSheet()">🗑️ איפוס כל הטבלה בענן</button>
+          <button class="btn btn-primary" onclick="location.href='part1.html'">מעבר לתחנות 1–5</button>
+          <button class="btn btn-primary" onclick="location.href='part2.html'">מעבר לתחנות 6–9</button>
+          <button class="btn btn-secondary" onclick="loadBoard()">🔄 רענן טבלת קבוצות</button>
+          <button class="btn btn-danger" onclick="resetAllCloud()">🗑️ איפוס כל הטבלה בענן</button>
         </div>
-        <div class="live-board" style="margin-top:12px;">
-          <h4><span>📋 מצב כל הקבוצות</span></h4>
+        <div class="live-board">
+          <h4><span>📋 כל הקבוצות הפעילות</span></h4>
           <div id="adminTeamsList">טוען...</div>
         </div>
         <div class="btn-stack">
-          <button class="btn btn-primary" onclick="closeAdminModal()">סגירה</button>
+          <button class="btn btn-secondary" onclick="closeAdminModal()">סגירה</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzgJ5tqkQ1qPTBJQRpkl6WhotU1QP9d3R1LLU98O2ICY4uLTYBpdKMZNubof-MYhu_wHg/exec';
-    const STORAGE_KEY = 'israel_aquarium_race_v8';
-    const ADMIN_PIN = '1919';
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbzgJ5tqkQ1qPTBJQRpkl6WhotU1QP9d3R1LLU98O2ICY4uLTYBpdKMZNubof-MYhu_wHg/exec";
+    let logoTaps = 0, logoTimer = null;
 
-    function initBubbles() {
-      const container = document.getElementById('ambientOcean');
+    // יצירת בועות ברקע
+    (function initBubbles() {
+      const box = document.getElementById("ambientOcean");
       for (let i = 0; i < 16; i++) {
-        const b = document.createElement('div');
-        b.className = 'bg-bubble';
-        const s = 8 + Math.random() * 18;
-        b.style.width = s + 'px';
-        b.style.height = s + 'px';
-        b.style.left = (Math.random() * 100) + '%';
-        b.style.animationDuration = (7 + Math.random() * 10) + 's';
-        b.style.animationDelay = (Math.random() * 6) + 's';
-        container.appendChild(b);
+        const b = document.createElement("div");
+        b.className = "bg-bubble";
+        const size = 8 + Math.random() * 18;
+        b.style.width = size + "px";
+        b.style.height = size + "px";
+        b.style.left = (Math.random() * 96) + "%";
+        b.style.animationDuration = (6 + Math.random() * 8) + "s";
+        b.style.animationDelay = (Math.random() * 6) + "s";
+        box.appendChild(b);
       }
+    })();
+
+    // אם הקבוצה כבר באמצע משחק, אפשר להציע המשך או להציג שם שמור
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedTeam = localStorage.getItem("aq_team");
+      if (savedTeam) {
+        document.getElementById("teamNameInput").value = savedTeam;
+      }
+      loadBoard();
+    });
+
+    function goToTeamSetup() {
+      document.getElementById("screenPinhasIntro").classList.add("hidden");
+      document.getElementById("screenStart").classList.remove("hidden");
+      loadBoard();
     }
 
-    function checkExistingSession() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (saved && saved.teamName && saved.step >= 1) {
-          window.location.href = 'game.html';
-        }
-      } catch(e) {}
-    }
+    async function startGame() {
+      const input = document.getElementById("teamNameInput");
+      const err = document.getElementById("startError");
+      const btn = document.getElementById("startBtn");
+      const team = input.value.trim();
 
-    function showTeamSetup() {
-      document.getElementById('screenPinhasIntro').classList.add('hidden');
-      document.getElementById('screenStart').classList.remove('hidden');
-      loadLiveBoard();
-    }
-
-    function startRace() {
-      const name = document.getElementById('teamNameInput').value.trim();
-      const err = document.getElementById('startError');
-      if (!name) {
-        err.style.display = 'block';
+      if (!team) {
+        err.style.display = "block";
         return;
       }
-      err.style.display = 'none';
-      const state = { teamName: name, step: 1, isAdmin: false };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      fetch(SHEET_URL + '?action=update&team=' + encodeURIComponent(name) + '&step=1').catch(() => {});
-      setTimeout(() => { window.location.href = 'game.html'; }, 250);
+      err.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "מתחבר למירוץ...";
+
+      localStorage.setItem("aq_team", team);
+      if (!localStorage.getItem("aq_step")) {
+        localStorage.setItem("aq_step", "1");
+      }
+
+      try {
+        await fetch(`${SHEET_URL}?action=update&team=${encodeURIComponent(team)}&step=1`);
+      } catch (e) {}
+
+      // מעבר ישיר לחלק 1 (תחנות 1-5)
+      window.location.href = "part1.html";
     }
 
-    function loadLiveBoard() {
-      fetch(SHEET_URL + '?action=get')
-        .then(r => r.json())
-        .then(data => {
-          const teams = (data.teams || []).sort((a, b) => b.step - a.step);
-          const html = teams.length ? teams.map(t => {
-            const status = t.step >= 10 ? '🏆 סיימו!' : 'תחנה ' + t.step + ' / 9';
-            return '<div class="board-row"><span>' + escapeHtml(t.team) + '</span><span>' + status + '</span></div>';
-          }).join('') : '<div style="font-size:0.82rem; color:#64748b;">עדיין אין קבוצות פעילות</div>';
-          const b1 = document.getElementById('introBoardRows');
-          const b2 = document.getElementById('adminTeamsList');
-          if (b1) b1.innerHTML = html;
-          if (b2) b2.innerHTML = html;
-        })
-        .catch(() => {});
+    async function loadBoard() {
+      try {
+        const res = await fetch(`${SHEET_URL}?action=get`);
+        const data = await res.json();
+        const teams = (data.teams || []).sort((a, b) => b.step - a.step);
+        const rowsHtml = teams.length === 0
+          ? "<div style='color:#64748b; font-size:0.82rem;'>עדיין אין קבוצות רשומות</div>"
+          : teams.map(t => {
+              const status = t.step >= 10 ? "🏆 סיימו!" : `תחנה ${t.step} מתוך 9`;
+              return `<div class="board-row"><span><strong>${escapeHtml(t.team)}</strong></span><span>${status}</span></div>`;
+            }).join("");
+        document.getElementById("introBoardRows").innerHTML = rowsHtml;
+        document.getElementById("adminTeamsList").innerHTML = rowsHtml;
+      } catch (e) {
+        document.getElementById("introBoardRows").textContent = "לא ניתן לטעון טבלה כרגע";
+      }
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
-    function openResetConfirm() { document.getElementById('resetConfirmModal').classList.remove('hidden'); }
-    function closeResetConfirm() { document.getElementById('resetConfirmModal').classList.add('hidden'); }
+    function askResetConfirm() {
+      document.getElementById("resetConfirmModal").classList.remove("hidden");
+    }
+    function closeResetConfirm() {
+      document.getElementById("resetConfirmModal").classList.add("hidden");
+    }
     function confirmResetYes() {
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.clear();
       closeResetConfirm();
       location.reload();
     }
 
-    let tapCount = 0, tapTimer = null;
     function handleLogoTap() {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { tapCount = 0; }, 2200);
-      if (tapCount >= 5) {
-        tapCount = 0;
-        document.getElementById('adminLoginView').classList.remove('hidden');
-        document.getElementById('adminControlsView').classList.add('hidden');
-        document.getElementById('adminCodeInput').value = '';
-        document.getElementById('adminError').style.display = 'none';
-        document.getElementById('adminModalOverlay').classList.remove('hidden');
+      logoTaps++;
+      clearTimeout(logoTimer);
+      logoTimer = setTimeout(() => { logoTaps = 0; }, 2000);
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        document.getElementById("adminModalOverlay").classList.remove("hidden");
       }
     }
-
     function verifyAdminCode() {
-      if (document.getElementById('adminCodeInput').value.trim() === ADMIN_PIN) {
-        document.getElementById('adminLoginView').classList.add('hidden');
-        document.getElementById('adminControlsView').classList.remove('hidden');
-        loadLiveBoard();
+      if (document.getElementById("adminCodeInput").value === "1919") {
+        document.getElementById("adminLoginView").classList.add("hidden");
+        document.getElementById("adminControlsView").classList.remove("hidden");
+        loadBoard();
       } else {
-        document.getElementById('adminError').style.display = 'block';
+        document.getElementById("adminError").style.display = "block";
       }
     }
-
-    function closeAdminModal() { document.getElementById('adminModalOverlay').classList.add('hidden'); }
-
-    function adminJump(stepNum) {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      const state = { teamName: saved.teamName || 'צוות בדיקה', step: stepNum, isAdmin: true };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      window.location.href = 'game.html';
+    function closeAdminModal() {
+      document.getElementById("adminModalOverlay").classList.add("hidden");
     }
-
-    function adminResetAllSheet() {
-      fetch(SHEET_URL + '?action=resetAll')
-        .then(() => loadLiveBoard())
-        .catch(() => {});
+    async function resetAllCloud() {
+      await fetch(`${SHEET_URL}?action=resetAll`);
+      loadBoard();
     }
-
-    initBubbles();
-    checkExistingSession();
   </script>
 </body>
 </html>
